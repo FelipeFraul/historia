@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { LogIn, UserPlus, Sparkles, BookOpen, Heart, Wand2 } from "lucide-react";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -12,6 +13,7 @@ import finalImage from "@assets/stock_images/children_reading_boo_e5c485b8.jpg";
 
 export default function Landing() {
   const parallaxRef = useRef<HTMLDivElement>(null);
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,7 +32,11 @@ export default function Landing() {
   }, []);
 
   const handleLogin = () => {
-    window.location.href = '/api/login';
+    setLocation('/login');
+  };
+
+  const handleSignup = () => {
+    setLocation('/signup');
   };
 
   return (
@@ -83,25 +89,12 @@ export default function Landing() {
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 py-16 md:py-24 overflow-hidden">
         <div className="container mx-auto px-4 relative z-10">
-          {/* Top Icon Badges */}
-          <div className="flex justify-center gap-4 mb-8">
-            <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-3xl flex items-center justify-center shadow-2xl">
-              <Sparkles className="w-10 h-10 md:w-12 md:h-12 text-purple-500" />
-            </div>
-            <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-3xl flex items-center justify-center shadow-2xl">
-              <BookOpen className="w-10 h-10 md:w-12 md:h-12 text-cyan-500" />
-            </div>
-            <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-3xl flex items-center justify-center shadow-2xl">
-              <Heart className="w-10 h-10 md:w-12 md:h-12 text-orange-500" />
-            </div>
-          </div>
-
           {/* Main Title */}
           <h1 
             className="text-7xl md:text-9xl font-bold text-center mb-8 text-white drop-shadow-2xl"
             style={{ fontFamily: 'Fredoka, sans-serif' }}
           >
-            histórIa
+            HISTOR <span className="text-cyan-300">IA</span>
           </h1>
 
           {/* White Info Card with Image */}
@@ -142,7 +135,7 @@ export default function Landing() {
                   size="lg"
                   variant="outline"
                   className="text-xl px-10 py-7 w-full sm:w-auto border-2 border-purple-500 text-purple-600 hover:bg-purple-50 shadow-lg"
-                  onClick={handleLogin}
+                  onClick={handleSignup}
                   data-testid="button-signup"
                 >
                   <UserPlus className="mr-2 w-6 h-6" />
@@ -364,7 +357,7 @@ export default function Landing() {
       {/* Footer */}
       <footer className="bg-gradient-to-r from-purple-600 to-pink-600 py-8 text-center">
         <p className="text-white text-base md:text-lg font-medium" style={{ fontFamily: 'Nunito, sans-serif' }}>
-          © 2025 histórIa — Aprender com histórias feitas para você ✨
+          © 2025 HISTOR <span className="text-cyan-300">IA</span> — Aprender com histórias feitas para você ✨
         </p>
       </footer>
     </div>
