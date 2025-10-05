@@ -1,4 +1,10 @@
 import { useState, useEffect } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+import { isUnauthorizedError } from "@/lib/authUtils";
+import type { Onboarding, Story } from "@shared/schema";
 import Header from "@/components/Header";
 import GenreSelector, { Genre } from "@/components/GenreSelector";
 import ThemeInput from "@/components/ThemeInput";
@@ -7,53 +13,7 @@ import LearningSection from "@/components/LearningSection";
 import QuestionCard from "@/components/QuestionCard";
 import StarRating from "@/components/StarRating";
 import HistoryModal, { StoryHistory } from "@/components/HistoryModal";
-import LoginPage from "@/components/LoginPage";
 import OnboardingQuestionnaire from "@/components/OnboardingQuestionnaire";
-
-//todo: remove mock functionality
-const mockStoryData = {
-  story: `Era uma vez, em um reino muito distante, uma pequena fada chamada Luna. Ela tinha um problema: suas asas brilhavam tanto que ela não conseguia dormir à noite!
-
-"O que vou fazer?" suspirou Luna, olhando para suas asas cintilantes.
-
-Um dia, ela conheceu o sábio coelho Bento, que lhe disse: "Luna, sua luz é especial! Em vez de escondê-la, use-a para ajudar os outros."
-
-Luna pensou bem e teve uma ideia incrível. Todas as noites, ela voava pela floresta iluminando o caminho para os animais que precisavam voltar para casa no escuro.
-
-"Obrigado, Luna!" diziam os animais. "Sua luz nos guia com segurança!"
-
-E assim, Luna descobriu que o que ela achava um problema era na verdade seu maior dom! Ela aprendeu que ser diferente não é ruim, e que podemos usar nossas características únicas para fazer o bem.`,
-  learning: "Aprendemos que características que parecem diferentes ou difíceis podem ser nossos maiores talentos. Em vez de esconder o que nos torna únicos, devemos encontrar maneiras de usar isso para ajudar os outros e fazer o bem.",
-  questions: [
-    "Qual era o problema da fada Luna no início da história?",
-    "Quem ajudou Luna a entender seu dom especial?",
-    "Como você se sentiria se tivesse asas que brilham no escuro?",
-    "O que Luna fez para transformar seu 'problema' em algo bom?",
-    "Quem Luna ajudou com sua luz especial?",
-    "Por que é importante aceitar nossas diferenças?",
-    "Você tem alguma característica especial que pode usar para ajudar outros?",
-    "Como os animais se sentiram quando Luna os ajudou?",
-    "O que teria acontecido se Luna tivesse escondido sua luz?",
-    "Qual é a mensagem mais importante dessa história para você?"
-  ]
-};
-
-const mockHistory: StoryHistory[] = [
-  {
-    id: "1",
-    theme: "A Fada que Brilhava Demais",
-    genre: "fairytale",
-    rating: 5,
-    date: "05/10/2025"
-  },
-  {
-    id: "2",
-    theme: "O Mistério da Fotossíntese",
-    genre: "mystery",
-    rating: 4,
-    date: "04/10/2025"
-  }
-];
 
 interface OnboardingData {
   childName: string;
@@ -63,84 +23,191 @@ interface OnboardingData {
 }
 
 export default function Home() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(false);
-  const [onboardingData, setOnboardingData] = useState<OnboardingData | null>(null);
+  const { user } = useAuth();
+  const { toast } = useToast();
   const [selectedGenre, setSelectedGenre] = useState<Genre | null>(null);
   const [theme, setTheme] = useState("");
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [hasStory, setHasStory] = useState(false);
-  const [rating, setRating] = useState(0);
+  const [currentStory, setCurrentStory] = useState<Story | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
-  const [history] = useState<StoryHistory[]>(mockHistory);
 
-  //todo: remove mock functionality - load from actual storage
-  useEffect(() => {
-    const savedOnboarding = localStorage.getItem("onboardingData");
-    if (savedOnboarding) {
-      setOnboardingData(JSON.parse(savedOnboarding));
-      setHasCompletedOnboarding(true);
-    }
-  }, []);
+  // Fetch onboarding data
+  const { data: onboarding, isLoading: onboardingLoading } = useQuery<Onboarding>({
+    queryKey: ["/api/onboarding"],
+    retry: false,
+  });
+
+  // Fetch stories history
+  const { data: stories = [] } = useQuery<Story[]>({
+    queryKey: ["/api/stories"],
+    enabled: !!onboarding,
+  });
+
+  // Save onboarding mutation
+  const saveOnboardingMutation = useMutation({
+    mutationFn: async (data: OnboardingData) => {
+      return await apiRequest("/api/onboarding", {
+        method: "POST",
+        body: JSON.stringify({
+          childName: data.childName,
+          age: parseInt(data.age),
+          favoriteSubjects: data.favoriteSubjects,
+          readingLevel: data.readingLevel,
+        }),
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/onboarding"] });
+      toast({
+        title: "Perfil salvo!",
+        description: "Agora você pode começar a criar histórias",
+      });
+    },
+    onError: (error: Error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Não autorizado",
+          description: "Fazendo login novamente...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Erro ao salvar",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Generate story mutation
+  const generateStoryMutation = useMutation({
+    mutationFn: async (data: { theme: string; genre: string }) => {
+      return await apiRequest("/api/stories/generate", {
+        method: "POST",
+        body: JSON.stringify(data),
+      });
+    },
+    onSuccess: (story: Story) => {
+      setCurrentStory(story);
+      queryClient.invalidateQueries({ queryKey: ["/api/stories"] });
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      toast({
+        title: "História criada!",
+        description: "Sua história mágica está pronta",
+      });
+    },
+    onError: (error: Error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Não autorizado",
+          description: "Fazendo login novamente...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Erro ao gerar história",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Update rating mutation
+  const updateRatingMutation = useMutation({
+    mutationFn: async ({ id, rating }: { id: string; rating: number }) => {
+      return await apiRequest(`/api/stories/${id}/rating`, {
+        method: "PATCH",
+        body: JSON.stringify({ rating }),
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/stories"] });
+      toast({
+        title: "Avaliação salva!",
+        description: "Obrigado pelo feedback",
+      });
+    },
+    onError: (error: Error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Não autorizado",
+          description: "Fazendo login novamente...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Erro ao salvar avaliação",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
 
   const handleGenerateStory = () => {
     if (!selectedGenre || !theme.trim()) return;
-    
-    console.log("Generating story for:", { theme, genre: selectedGenre });
-    setIsGenerating(true);
-    
-    //todo: remove mock functionality - replace with API call
-    setTimeout(() => {
-      setIsGenerating(false);
-      setHasStory(true);
-      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-    }, 2000);
+    generateStoryMutation.mutate({ theme, genre: selectedGenre });
   };
 
   const handleNewStory = () => {
-    setHasStory(false);
+    setCurrentStory(null);
     setTheme("");
-    setRating(0);
+    setSelectedGenre(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectFromHistory = (id: string) => {
-    console.log("Loading story from history:", id);
-    //todo: remove mock functionality - load actual story
-    setHasStory(true);
-    setSelectedGenre("fairytale");
-    setTheme("A Fada que Brilhava Demais");
-    setRating(5);
-  };
-
-  const handleLogin = () => {
-    console.log("Login triggered");
-    //todo: remove mock functionality - implement Replit Auth
-    setIsLoggedIn(true);
+    const story = stories.find(s => s.id === id);
+    if (story) {
+      setCurrentStory(story);
+      setTheme(story.theme);
+      setSelectedGenre(story.genre as Genre);
+      setHistoryOpen(false);
+    }
   };
 
   const handleLogout = () => {
-    console.log("Logout triggered");
-    setIsLoggedIn(false);
-    setHasCompletedOnboarding(false);
-    setOnboardingData(null);
-    setHasStory(false);
-    localStorage.removeItem("onboardingData");
+    window.location.href = '/api/logout';
   };
 
   const handleOnboardingComplete = (data: OnboardingData) => {
-    console.log("Onboarding complete:", data);
-    setOnboardingData(data);
-    setHasCompletedOnboarding(true);
-    //todo: remove mock functionality - save to backend
-    localStorage.setItem("onboardingData", JSON.stringify(data));
+    saveOnboardingMutation.mutate(data);
   };
 
-  if (!isLoggedIn) {
-    return <LoginPage onLogin={handleLogin} />;
+  const handleRatingChange = (rating: number) => {
+    if (currentStory) {
+      updateRatingMutation.mutate({ id: currentStory.id, rating });
+    }
+  };
+
+  // Convert stories to history format
+  const history: StoryHistory[] = stories.map(story => ({
+    id: story.id,
+    theme: story.theme,
+    genre: story.genre as Genre,
+    rating: story.rating || 0,
+    date: new Date(story.createdAt).toLocaleDateString('pt-BR'),
+  }));
+
+  if (onboardingLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-xl text-gray-500">Carregando...</div>
+      </div>
+    );
   }
 
-  if (!hasCompletedOnboarding) {
+  if (!onboarding) {
     return <OnboardingQuestionnaire onComplete={handleOnboardingComplete} />;
   }
 
@@ -149,18 +216,18 @@ export default function Home() {
       <Header 
         onHistoryClick={() => setHistoryOpen(true)}
         onNewStory={handleNewStory}
-        hasStory={hasStory}
-        childName={onboardingData?.childName}
+        hasStory={!!currentStory}
+        childName={onboarding.childName}
         onLogout={handleLogout}
       />
       
       <main className="container mx-auto px-4 md:px-6 py-8 md:py-12 space-y-8 md:space-y-12">
-        {!hasStory ? (
+        {!currentStory ? (
           <>
             <section className="max-w-6xl mx-auto">
               <div className="text-center mb-8 md:mb-12">
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground mb-4">
-                  Olá, {onboardingData?.childName}! 📚✨
+                  Olá, {onboarding.childName}! 📚✨
                 </h2>
                 <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
                   Escolha um gênero, digite um tema e veja a mágica acontecer!
@@ -179,7 +246,7 @@ export default function Home() {
                   theme={theme}
                   onThemeChange={setTheme}
                   onSubmit={handleGenerateStory}
-                  isGenerating={isGenerating}
+                  isGenerating={generateStoryMutation.isPending}
                 />
               </section>
             )}
@@ -188,14 +255,14 @@ export default function Home() {
           <>
             <section className="max-w-3xl mx-auto">
               <StoryDisplay 
-                story={mockStoryData.story}
-                theme={theme}
-                genre={selectedGenre!}
+                story={currentStory.story}
+                theme={currentStory.theme}
+                genre={currentStory.genre as Genre}
               />
             </section>
 
             <section className="max-w-3xl mx-auto">
-              <LearningSection learning={mockStoryData.learning} />
+              <LearningSection learning={currentStory.learning} />
             </section>
 
             <section className="max-w-4xl mx-auto">
@@ -203,7 +270,7 @@ export default function Home() {
                 ❓ Perguntas para refletir
               </h3>
               <div className="space-y-4">
-                {mockStoryData.questions.map((question, index) => (
+                {currentStory.questions.map((question, index) => (
                   <QuestionCard 
                     key={index}
                     question={question}
@@ -215,8 +282,8 @@ export default function Home() {
 
             <section className="max-w-2xl mx-auto">
               <StarRating 
-                rating={rating}
-                onRatingChange={setRating}
+                rating={currentStory.rating || 0}
+                onRatingChange={handleRatingChange}
               />
             </section>
           </>
