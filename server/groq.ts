@@ -1,4 +1,6 @@
 import Groq from "groq-sdk";
+import * as fs from "fs";
+import * as path from "path";
 
 if (!process.env.GROQ_API_KEY) {
   throw new Error("GROQ_API_KEY não está configurado");
@@ -14,6 +16,51 @@ export interface StoryResult {
   questions: string[];
 }
 
+interface AgeProfile {
+  ageRange: string;
+  name: string;
+  communicationStyle: {
+    vocabulary: string;
+    sentenceLength: string;
+    concepts: string;
+    narrative: string;
+    attention: string;
+    examples: string;
+  };
+}
+
+interface GenreData {
+  name: string;
+  characteristics: string[];
+  examples: string[];
+  mandatoryElements: string[];
+}
+
+const ageProfilesData = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "age-profiles.json"), "utf-8")
+);
+
+const genreExamplesData = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "genre-examples.json"), "utf-8")
+);
+
+function getAgeProfile(age: number): AgeProfile {
+  const profiles = ageProfilesData.profiles as AgeProfile[];
+  
+  for (const profile of profiles) {
+    const [min, max] = profile.ageRange.split("-").map(Number);
+    if (age >= min && age <= max) {
+      return profile;
+    }
+  }
+  
+  return profiles[1];
+}
+
+function getGenreData(genre: string): GenreData | null {
+  return genreExamplesData.genres[genre] || null;
+}
+
 export async function generateStory(
   theme: string,
   genre: string,
@@ -21,29 +68,52 @@ export async function generateStory(
   age: number,
   readingLevel: string
 ): Promise<StoryResult> {
-  const genreDescriptions: Record<string, string> = {
-    adventure: "aventura emocionante",
-    fantasy: "fantasia mágica",
-    scifi: "ficção científica futurista",
-    mystery: "mistério intrigante",
-    comedy: "comédia divertida",
-    fable: "fábula com animais",
-    realism: "realismo do dia a dia",
-    fairytale: "conto de fadas encantador",
-    manga: "estilo mangá japonês com ação e emoção",
-  };
-
+  const ageProfile = getAgeProfile(age);
+  const genreData = getGenreData(genre);
+  
   const levelAdjust: Record<string, string> = {
-    beginner: "Use frases curtas (máximo 10-12 palavras), vocabulário MUITO simples do dia a dia, e parágrafos curtos. A história deve ter cerca de 400 palavras. Evite palavras difíceis - se precisar usar uma palavra menos comum, explique ela na frase.",
-    intermediate: "Use frases de tamanho médio (12-15 palavras), vocabulário equilibrado com POUCAS palavras desafiadoras (e explique-as no contexto). A história deve ter cerca de 500 palavras. Torne interessante mas não complexo demais.",
-    advanced: "Use vocabulário mais rico e estruturas narrativas um pouco mais elaboradas, mas ainda APROPRIADO para crianças de ${age} anos. A história deve ter cerca de 600 palavras. Pode incluir algumas palavras desafiadoras mas sempre no contexto.",
+    beginner: `Use frases curtas (máximo 10-12 palavras), vocabulário MUITO simples do dia a dia, e parágrafos curtos. A história deve ter cerca de 400 palavras. Evite palavras difíceis - se precisar usar uma palavra menos comum, explique ela na frase.`,
+    intermediate: `Use frases de tamanho médio (12-15 palavras), vocabulário equilibrado com POUCAS palavras desafiadoras (e explique-as no contexto). A história deve ter cerca de 500 palavras. Torne interessante mas não complexo demais.`,
+    advanced: `Use vocabulário mais rico e estruturas narrativas um pouco mais elaboradas, mas ainda APROPRIADO para crianças de ${age} anos. A história deve ter cerca de 600 palavras. Pode incluir algumas palavras desafiadoras mas sempre no contexto.`,
   };
 
-  const prompt = `Você é um professor contador de histórias especializado em ENSINAR conceitos para crianças de ${age} anos através de narrativas envolventes.
+  let genreInstructions = "";
+  
+  if (genreData) {
+    genreInstructions = `
+📚 CARACTERÍSTICAS OBRIGATÓRIAS DO GÊNERO ${genreData.name.toUpperCase()}:
+
+${genreData.characteristics.map((char, i) => `${i + 1}. ${char}`).join("\n")}
+
+🎯 ELEMENTOS OBRIGATÓRIOS QUE SUA HISTÓRIA DEVE TER:
+${genreData.mandatoryElements.map((elem, i) => `✓ ${elem}`).join("\n")}
+
+💡 EXEMPLOS DE COMO ESCREVER NESTE GÊNERO:
+
+${genreData.examples.map((ex, i) => `Exemplo ${i + 1}:\n"${ex}"\n`).join("\n")}
+
+⚠️ ATENÇÃO: Sua história PRECISA ter essas características marcantes! Não seja genérico!
+${genre === "manga" ? "🥊 PARA MANGÁ: LUTAS E AÇÃO SÃO OBRIGATÓRIAS! Descreva combates, golpes especiais, e momentos de tensão intensa!" : ""}
+${genre === "adventure" ? "🗺️ PARA AVENTURA: PERIGOS REAIS são obrigatórios! A jornada precisa ser perigosa e emocionante!" : ""}
+${genre === "fantasy" ? "✨ PARA FANTASIA: Precisa ser IMPOSSÍVEL e MÁGICO! Vá além da realidade!" : ""}
+${genre === "scifi" ? "🚀 PARA FICÇÃO CIENTÍFICA: Tecnologia avançada e conceitos científicos são essenciais!" : ""}
+`;
+  }
+
+  const prompt = `Você é um professor contador de histórias especializado em ENSINAR conceitos para crianças de ${age} anos através de narrativas envolventes do gênero ${genreData?.name || genre}.
+
+PERFIL DA CRIANÇA:
+📊 Idade: ${age} anos (Faixa: ${ageProfile.name})
+📖 Nível de Leitura: ${readingLevel}
+
+🎯 ADAPTAÇÃO PARA A IDADE (${age} anos):
+${Object.entries(ageProfile.communicationStyle).map(([key, value]) => `• ${key.toUpperCase()}: ${value}`).join("\n")}
 
 TÓPICO PARA ENSINAR: ${theme}
-GÊNERO: ${genreDescriptions[genre] || genre}
+GÊNERO: ${genreData?.name || genre}
 NÍVEL DE LEITURA: ${levelAdjust[readingLevel] || levelAdjust.intermediate}
+
+${genreInstructions}
 
 ⚠️ OBJETIVO PRINCIPAL: A criança deve APRENDER e ENTENDER o tópico "${theme}" de forma clara e completa após ler sua história. O tópico é o PONTO CENTRAL de tudo.
 
@@ -54,7 +124,7 @@ INSTRUÇÕES OBRIGATÓRIAS:
    - MEIO: ENSINE O TÓPICO de forma clara através de:
      * Explicações diretas e simples dos personagens
      * Exemplos concretos e visualizáveis
-     * Comparações com coisas do dia a dia da criança
+     * Comparações com coisas do dia a dia da criança de ${age} anos
      * Se for um conceito (ex: fração, fotossíntese), EXPLIQUE o que é, como funciona, e por que é importante
    - FIM: Reforce o aprendizado mostrando os personagens usando o conhecimento
 
@@ -63,7 +133,7 @@ INSTRUÇÕES OBRIGATÓRIAS:
    - Se for CIÊNCIAS: Explique o fenômeno, como acontece, e onde vemos na natureza
    - Se for HISTÓRIA/GEOGRAFIA: Conte os fatos importantes, datas, lugares, pessoas
    - Se for PORTUGUÊS: Explique a gramática, dê exemplos de uso correto
-   - SEMPRE use exemplos práticos que a criança possa imaginar e entender
+   - SEMPRE use exemplos práticos que a criança de ${age} anos possa imaginar e entender
    - Use diálogos para os personagens ENSINAREM uns aos outros
    - Seja DIDÁTICO: explique termos importantes de forma simples
 
@@ -73,7 +143,7 @@ INSTRUÇÕES OBRIGATÓRIAS:
 
 4. SEÇÃO "O QUE APRENDEMOS":
    - Resuma em 4-6 linhas OS CONCEITOS PRINCIPAIS que foram ensinados
-   - Use uma linguagem clara e direta
+   - Use uma linguagem clara e direta apropriada para ${age} anos
    - Certifique-se de que uma criança entenda exatamente o que aprendeu
 
 5. PERGUNTAS - A criança vai RESPONDER essas perguntas por escrito:
@@ -95,7 +165,7 @@ INSTRUÇÕES OBRIGATÓRIAS:
 
 FORMATO DE RESPOSTA OBRIGATÓRIO:
 ===HISTÓRIA===
-[escreva aqui a história educativa completa que ENSINA "${theme}"]
+[escreva aqui a história educativa completa que ENSINA "${theme}" no estilo ${genreData?.name || genre} AUTÊNTICO com todas as características obrigatórias mencionadas]
 
 ===APRENDIZADO===
 [resuma em 4-6 linhas O QUE a criança aprendeu sobre "${theme}"]
@@ -113,16 +183,18 @@ FORMATO DE RESPOSTA OBRIGATÓRIO:
 10. [CONCEITO] pergunta de aplicação do conhecimento em nova situação
 
 ⚠️ LEMBRE-SE: 
-- A criança de ${age} anos vai ESCREVER as respostas, então use linguagem clara e apropriada
-- As 5 primeiras são sobre a HISTÓRIA, as 5 últimas sobre o CONCEITO
-- Não deixe a história chata - torne-a envolvente e adequada à idade!`;
+- A criança de ${age} anos vai ESCREVER as respostas
+- Use linguagem apropriada para ${ageProfile.name}
+- As 5 primeiras perguntas são sobre a HISTÓRIA, as 5 últimas sobre o CONCEITO
+- Não deixe a história chata - torne-a envolvente e AUTÊNTICA ao gênero ${genreData?.name || genre}!
+- ${genre === "manga" ? "🥊 MANGÁ PRECISA TER LUTAS E AÇÃO INTENSA!" : ""}`;
 
   try {
     const completion = await groq.chat.completions.create({
       messages: [
         {
           role: "system",
-          content: "Você é um contador de histórias educativo especializado em criar narrativas envolventes para crianças. Sempre responda no formato especificado."
+          content: "Você é um contador de histórias educativo especializado em criar narrativas AUTÊNTICAS de cada gênero literário para crianças. Você conhece profundamente as características de cada gênero e cria histórias que realmente capturam sua essência. Sempre responda no formato especificado."
         },
         {
           role: "user",
@@ -136,7 +208,6 @@ FORMATO DE RESPOSTA OBRIGATÓRIO:
 
     const response = completion.choices[0]?.message?.content || "";
     
-    // Parse the response
     const storyMatch = response.match(/===HISTÓRIA===([\s\S]*?)===APRENDIZADO===/);
     const learningMatch = response.match(/===APRENDIZADO===([\s\S]*?)===PERGUNTAS===/);
     const questionsMatch = response.match(/===PERGUNTAS===([\s\S]*?)$/);
@@ -149,7 +220,6 @@ FORMATO DE RESPOSTA OBRIGATÓRIO:
     const learning = learningMatch[1].trim();
     const questionsText = questionsMatch[1].trim();
     
-    // Parse questions
     const questions = questionsText
       .split(/\n/)
       .filter(line => /^\d+\./.test(line.trim()))
@@ -173,16 +243,22 @@ FORMATO DE RESPOSTA OBRIGATÓRIO:
 }
 
 export async function generateWordDefinition(word: string, age: number): Promise<string> {
+  const ageProfile = getAgeProfile(age);
+  
   const prompt = `Você é um dicionário infantil.
 
 PALAVRA: "${word}"
-IDADE DA CRIANÇA: ${age} anos
+IDADE DA CRIANÇA: ${age} anos (${ageProfile.name})
+
+ORIENTAÇÕES PARA A IDADE:
+${ageProfile.communicationStyle.vocabulary}
+${ageProfile.communicationStyle.sentenceLength}
 
 INSTRUÇÕES:
 - Explique o significado da palavra "${word}" de forma MUITO SIMPLES e clara para uma criança de ${age} anos
-- Use exemplos do dia a dia que a criança conheça
-- Máximo 2-3 frases curtas
-- Use linguagem apropriada para a idade
+- Use exemplos do dia a dia que a criança dessa idade conheça
+- Máximo 2-3 frases curtas apropriadas para a idade
+- Siga as orientações de comunicação para ${ageProfile.name}
 
 Responda APENAS com a definição, sem introduções ou formatação extra.`;
 
@@ -191,7 +267,7 @@ Responda APENAS com a definição, sem introduções ou formatação extra.`;
       messages: [
         {
           role: "system",
-          content: "Você é um dicionário educativo para crianças. Sempre explique palavras de forma simples e clara."
+          content: "Você é um dicionário educativo para crianças. Sempre explique palavras de forma simples e clara, adaptada à idade da criança."
         },
         {
           role: "user",
