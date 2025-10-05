@@ -1,4 +1,4 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
 import { Badge } from "./ui/badge";
 import { Genre } from "./GenreSelector";
 import { Star, Calendar } from "lucide-react";
@@ -46,11 +46,14 @@ const genreColors: Record<Genre, string> = {
 export default function HistoryModal({ open, onOpenChange, history, onSelectStory }: HistoryModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto" data-testid="modal-history">
+      <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto" data-testid="modal-history" aria-describedby="history-description">
         <DialogHeader>
           <DialogTitle className="text-2xl font-display font-bold">
             Suas Histórias
           </DialogTitle>
+          <DialogDescription id="history-description">
+            Aqui estão todas as histórias que você já criou
+          </DialogDescription>
         </DialogHeader>
         
         <div className="space-y-3 mt-4">

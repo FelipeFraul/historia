@@ -1,5 +1,6 @@
-import { type User, type UpsertUser, type Onboarding, type InsertOnboarding, type Story, type InsertStory } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { type User, type UpsertUser, type Onboarding, type InsertOnboarding, type Story, type InsertStory, users, onboarding, stories } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -15,98 +16,78 @@ export interface IStorage {
   updateStoryRating(id: string, rating: number): Promise<Story | undefined>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private onboardings: Map<string, Onboarding>;
-  private stories: Map<string, Story>;
-
-  constructor() {
-    this.users = new Map();
-    this.onboardings = new Map();
-    this.stories = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
   }
 
   async upsertUser(userData: UpsertUser): Promise<User> {
-    const existing = this.users.get(userData.id);
-    const user: User = {
-      ...userData,
-      email: userData.email ?? null,
-      firstName: userData.firstName ?? null,
-      lastName: userData.lastName ?? null,
-      profileImageUrl: userData.profileImageUrl ?? null,
-      createdAt: existing?.createdAt ?? new Date(),
-      updatedAt: new Date(),
-    };
-    this.users.set(userData.id, user);
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
     return user;
   }
 
   async getOnboardingByUserId(userId: string): Promise<Onboarding | undefined> {
-    return Array.from(this.onboardings.values()).find(
-      (onboarding) => onboarding.userId === userId,
-    );
+    const [result] = await db.select().from(onboarding).where(eq(onboarding.userId, userId));
+    return result;
   }
 
   async createOnboarding(insertOnboarding: InsertOnboarding): Promise<Onboarding> {
-    const id = randomUUID();
-    const onboarding: Onboarding = {
-      ...insertOnboarding,
-      favoriteSubjects: insertOnboarding.favoriteSubjects as any as string[],
-      id,
-      createdAt: new Date(),
-    };
-    this.onboardings.set(id, onboarding);
-    return onboarding;
+    const [result] = await db
+      .insert(onboarding)
+      .values(insertOnboarding)
+      .returning();
+    return result;
   }
 
   async updateOnboarding(userId: string, updates: Partial<InsertOnboarding>): Promise<Onboarding | undefined> {
-    const existing = await this.getOnboardingByUserId(userId);
-    if (!existing) return undefined;
-    
-    const updated: Onboarding = { 
-      ...existing, 
-      ...updates,
-      favoriteSubjects: (updates.favoriteSubjects ?? existing.favoriteSubjects) as any as string[]
-    };
-    this.onboardings.set(existing.id, updated);
-    return updated;
+    const [result] = await db
+      .update(onboarding)
+      .set(updates)
+      .where(eq(onboarding.userId, userId))
+      .returning();
+    return result;
   }
 
   async getStoriesByUserId(userId: string): Promise<Story[]> {
-    return Array.from(this.stories.values())
-      .filter((story) => story.userId === userId)
-      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+    return await db
+      .select()
+      .from(stories)
+      .where(eq(stories.userId, userId))
+      .orderBy(desc(stories.createdAt));
   }
 
   async getStory(id: string): Promise<Story | undefined> {
-    return this.stories.get(id);
+    const [story] = await db.select().from(stories).where(eq(stories.id, id));
+    return story;
   }
 
   async createStory(insertStory: InsertStory): Promise<Story> {
-    const id = randomUUID();
-    const story: Story = {
-      ...insertStory,
-      questions: insertStory.questions as any as string[],
-      id,
-      rating: 0,
-      createdAt: new Date(),
-    };
-    this.stories.set(id, story);
+    const [story] = await db
+      .insert(stories)
+      .values(insertStory)
+      .returning();
     return story;
   }
 
   async updateStoryRating(id: string, rating: number): Promise<Story | undefined> {
-    const story = this.stories.get(id);
-    if (!story) return undefined;
-    
-    const updated: Story = { ...story, rating };
-    this.stories.set(id, updated);
-    return updated;
+    const [story] = await db
+      .update(stories)
+      .set({ rating })
+      .where(eq(stories.id, id))
+      .returning();
+    return story;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
