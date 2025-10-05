@@ -3,8 +3,12 @@ import { Strategy as LocalStrategy } from "passport-local";
 import type { Express } from "express";
 import { storage } from "./storage";
 import type { User } from "@shared/schema";
+import { getSession } from "./replitAuth";
 
 export function setupLocalAuth(app: Express) {
+  app.set("trust proxy", 1);
+  app.use(getSession());
+  
   passport.use(
     new LocalStrategy(
       {

@@ -310,8 +310,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Word is required" });
       }
       
+      // Get user's onboarding to get age
+      const onboarding = await storage.getOnboardingByUserId(userId);
+      if (!onboarding) {
+        return res.status(400).json({ message: "Onboarding data not found" });
+      }
+      
       // Generate definition using Groq
-      const definition = await generateWordDefinition(word);
+      const definition = await generateWordDefinition(word, onboarding.age);
       
       const data = insertStoryWordSchema.parse({
         storyId: req.params.id,

@@ -8,6 +8,7 @@ export interface IStorage {
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(email: string, password: string, firstName: string, lastName: string): Promise<User>;
   validateUser(email: string, password: string): Promise<User | null>;
+  upsertUser(user: Partial<User> & { id: string }): Promise<User>;
 
   getOnboardingByUserId(userId: string): Promise<Onboarding | undefined>;
   createOnboarding(onboarding: InsertOnboarding): Promise<Onboarding>;
@@ -61,6 +62,38 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
+  async upsertUser(userData: Partial<User> & { id: string }): Promise<User> {
+    const existingUser = await this.getUser(userData.id);
+    
+    if (existingUser) {
+      const [updated] = await db
+        .update(users)
+        .set({
+          email: userData.email,
+          firstName: userData.firstName,
+          lastName: userData.lastName,
+          profileImageUrl: userData.profileImageUrl,
+          updatedAt: new Date(),
+        })
+        .where(eq(users.id, userData.id))
+        .returning();
+      return updated;
+    }
+    
+    const [created] = await db
+      .insert(users)
+      .values({
+        id: userData.id,
+        email: userData.email!,
+        password: "",
+        firstName: userData.firstName,
+        lastName: userData.lastName,
+        profileImageUrl: userData.profileImageUrl,
+      })
+      .returning();
+    return created;
+  }
+
   async getOnboardingByUserId(userId: string): Promise<Onboarding | undefined> {
     const [result] = await db.select().from(onboarding).where(eq(onboarding.userId, userId));
     return result;
@@ -69,15 +102,22 @@ export class DatabaseStorage implements IStorage {
   async createOnboarding(insertOnboarding: InsertOnboarding): Promise<Onboarding> {
     const [result] = await db
       .insert(onboarding)
-      .values(insertOnboarding)
+      .values({
+        ...insertOnboarding,
+        favoriteSubjects: insertOnboarding.favoriteSubjects as string[],
+      })
       .returning();
     return result;
   }
 
   async updateOnboarding(userId: string, updates: Partial<InsertOnboarding>): Promise<Onboarding | undefined> {
+    const updateData: any = { ...updates };
+    if (updates.favoriteSubjects) {
+      updateData.favoriteSubjects = updates.favoriteSubjects as string[];
+    }
     const [result] = await db
       .update(onboarding)
-      .set(updates)
+      .set(updateData)
       .where(eq(onboarding.userId, userId))
       .returning();
     return result;
@@ -99,7 +139,10 @@ export class DatabaseStorage implements IStorage {
   async createStory(insertStory: InsertStory): Promise<Story> {
     const [story] = await db
       .insert(stories)
-      .values(insertStory)
+      .values({
+        ...insertStory,
+        questions: insertStory.questions as string[],
+      })
       .returning();
     return story;
   }
@@ -124,7 +167,7 @@ export class DatabaseStorage implements IStorage {
     if (existing) {
       const [updated] = await db
         .update(storyAnswers)
-        .set({ answers: insertAnswers.answers })
+        .set({ answers: insertAnswers.answers as string[] })
         .where(eq(storyAnswers.storyId, insertAnswers.storyId))
         .returning();
       return updated;
@@ -132,7 +175,10 @@ export class DatabaseStorage implements IStorage {
     
     const [result] = await db
       .insert(storyAnswers)
-      .values(insertAnswers)
+      .values({
+        ...insertAnswers,
+        answers: insertAnswers.answers as string[],
+      })
       .returning();
     return result;
   }
