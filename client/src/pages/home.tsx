@@ -45,14 +45,11 @@ export default function Home() {
   // Save onboarding mutation
   const saveOnboardingMutation = useMutation({
     mutationFn: async (data: OnboardingData) => {
-      return await apiRequest("/api/onboarding", {
-        method: "POST",
-        body: JSON.stringify({
-          childName: data.childName,
-          age: parseInt(data.age),
-          favoriteSubjects: data.favoriteSubjects,
-          readingLevel: data.readingLevel,
-        }),
+      return await apiRequest<Onboarding>("/api/onboarding", "POST", {
+        childName: data.childName,
+        age: parseInt(data.age),
+        favoriteSubjects: data.favoriteSubjects,
+        readingLevel: data.readingLevel,
       });
     },
     onSuccess: () => {
@@ -85,10 +82,7 @@ export default function Home() {
   // Generate story mutation
   const generateStoryMutation = useMutation({
     mutationFn: async (data: { theme: string; genre: string }) => {
-      return await apiRequest("/api/stories/generate", {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
+      return await apiRequest<Story>("/api/stories/generate", "POST", data);
     },
     onSuccess: (story: Story) => {
       setCurrentStory(story);
@@ -122,10 +116,7 @@ export default function Home() {
   // Update rating mutation
   const updateRatingMutation = useMutation({
     mutationFn: async ({ id, rating }: { id: string; rating: number }) => {
-      return await apiRequest(`/api/stories/${id}/rating`, {
-        method: "PATCH",
-        body: JSON.stringify({ rating }),
-      });
+      return await apiRequest<Story>(`/api/stories/${id}/rating`, "PATCH", { rating });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/stories"] });
