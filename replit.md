@@ -80,7 +80,8 @@ Preferred communication style: Simple, everyday language.
 
 3. **onboarding** - Child profile and preferences
    - userId (foreign key to users)
-   - childName, age, favoriteSubjects (JSON array), readingLevel
+   - childName, childEmail, age, favoriteSubjects (JSON array), readingLevel
+   - parentEmail1, parentEmail2 (at least one required for progress notifications)
    - Stores personalization data for story generation
 
 4. **stories** - Generated story content
