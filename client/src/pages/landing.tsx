@@ -128,6 +128,29 @@ export default function Landing() {
               <h1 className="font-black text-white" style={{ fontFamily: 'Fredoka, sans-serif', fontSize: '6rem', lineHeight: '1' }}>
                 APRENDER<br />NUNCA FOI<br />TÃO DIVERTIDO
               </h1>
+              
+              {/* Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 items-start mt-8">
+                <Button 
+                  size="lg"
+                  className="text-lg px-12 py-6 w-full sm:w-auto bg-white hover:bg-gray-100 text-sky-500 shadow-lg rounded-full font-bold"
+                  onClick={handleLogin}
+                  data-testid="button-login"
+                >
+                  <LogIn className="mr-2 w-5 h-5" />
+                  Entrar
+                </Button>
+                <Button 
+                  size="lg"
+                  variant="outline"
+                  className="text-lg px-12 py-6 w-full sm:w-auto border-2 border-white bg-transparent text-white hover:bg-white/10 shadow-lg rounded-full font-bold"
+                  onClick={handleSignup}
+                  data-testid="button-signup"
+                >
+                  <UserPlus className="mr-2 w-5 h-5" />
+                  Cadastrar
+                </Button>
+              </div>
             </div>
 
             {/* Decorative Elements */}
@@ -143,66 +166,8 @@ export default function Landing() {
               {/* Cloud 3 */}
               <div className="absolute bottom-40 right-32 w-36 h-22 bg-white rounded-full opacity-90 blur-sm" />
               <div className="absolute bottom-44 right-38 w-28 h-18 bg-white rounded-full opacity-90 blur-sm" />
-              
-              {/* Cute Fox placeholder */}
-              <div className="absolute right-10 bottom-20 w-80 h-80 bg-gradient-to-br from-orange-400 to-orange-500 rounded-full opacity-30" />
-              <div className="absolute right-24 bottom-32 text-center pointer-events-none">
-                <div className="text-8xl">🦊</div>
-              </div>
             </div>
           </div>
-
-          {/* White Card at Bottom */}
-          <Card className="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border-0 mt-16 overflow-visible relative z-20">
-            <div className="p-8 md:p-12 relative">
-              {/* Decorative elements inside card */}
-              <div className="absolute top-8 left-8 space-y-3">
-                <div className="w-12 h-12 border-2 border-purple-300 rounded-full opacity-40" />
-                <svg className="w-16 h-16 text-purple-300 opacity-40" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="30" stroke="currentColor" strokeWidth="3" fill="none" />
-                  <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="2" fill="none" />
-                </svg>
-                <div className="text-3xl">⭐</div>
-              </div>
-
-              <div className="absolute bottom-8 left-20 space-y-2">
-                <div className="text-4xl">🌞</div>
-                <svg className="w-20 h-20 text-green-400 opacity-50" viewBox="0 0 100 100">
-                  <polygon points="50,10 90,90 10,90" fill="currentColor" />
-                </svg>
-              </div>
-
-              {/* Main Text */}
-              <div className="text-center relative z-10">
-                <h2 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-sky-500 to-sky-600 bg-clip-text text-transparent mb-6" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-                  The TV you love.<br />
-                  On your terms.
-                </h2>
-                
-                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
-                  <Button 
-                    size="lg"
-                    className="text-lg px-12 py-6 w-full sm:w-auto bg-sky-500 hover:bg-sky-600 text-white shadow-lg rounded-full font-bold"
-                    onClick={handleLogin}
-                    data-testid="button-login"
-                  >
-                    <LogIn className="mr-2 w-5 h-5" />
-                    Entrar
-                  </Button>
-                  <Button 
-                    size="lg"
-                    variant="outline"
-                    className="text-lg px-12 py-6 w-full sm:w-auto border-2 border-sky-500 bg-white text-sky-600 hover:bg-sky-50 shadow-lg rounded-full font-bold"
-                    onClick={handleSignup}
-                    data-testid="button-signup"
-                  >
-                    <UserPlus className="mr-2 w-5 h-5" />
-                    Cadastrar
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </Card>
         </div>
       </section>
 
