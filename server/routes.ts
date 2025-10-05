@@ -1,8 +1,11 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import passport from "passport";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupLocalAuth, isAuthenticated } from "./auth-local";
 import { 
+  registerUserSchema,
+  loginUserSchema,
   insertOnboardingSchema, 
   insertStorySchema,
   updateStoryRatingSchema,
@@ -13,15 +16,84 @@ import {
 import { generateStory, generateWordDefinition } from "./groq";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Setup Replit Auth (from blueprint)
-  await setupAuth(app);
+  setupLocalAuth(app);
 
-  // Auth routes (from Replit Auth blueprint)
+  // Auth routes
+  app.post('/api/register', async (req, res) => {
+    try {
+      const data = registerUserSchema.parse(req.body);
+      
+      // Check if user already exists
+      const existingUser = await storage.getUserByEmail(data.email);
+      if (existingUser) {
+        return res.status(400).json({ message: "Email já cadastrado" });
+      }
+
+      // Create user
+      const user = await storage.createUser(
+        data.email,
+        data.password,
+        data.firstName,
+        data.lastName
+      );
+
+      // Create onboarding
+      await storage.createOnboarding({
+        userId: user.id,
+        childName: data.childName,
+        childEmail: data.childEmail,
+        age: data.age,
+        favoriteSubjects: data.favoriteSubjects,
+        readingLevel: data.readingLevel,
+        parentEmail1: data.parentEmail1 || "",
+        parentEmail2: data.parentEmail2 || "",
+      });
+
+      // Login the user
+      req.login(user, (err) => {
+        if (err) {
+          return res.status(500).json({ message: "Erro ao fazer login" });
+        }
+        res.json({ user });
+      });
+    } catch (error: any) {
+      console.error("Error registering user:", error);
+      res.status(400).json({ message: error.message || "Erro ao registrar usuário" });
+    }
+  });
+
+  app.post('/api/login', (req, res, next) => {
+    try {
+      loginUserSchema.parse(req.body);
+    } catch (error: any) {
+      return res.status(400).json({ message: error.message || "Dados inválidos" });
+    }
+
+    passport.authenticate('local', (err: any, user: any, info: any) => {
+      if (err) {
+        return res.status(500).json({ message: "Erro ao fazer login" });
+      }
+      if (!user) {
+        return res.status(401).json({ message: info?.message || "Email ou senha incorretos" });
+      }
+      req.login(user, (err) => {
+        if (err) {
+          return res.status(500).json({ message: "Erro ao fazer login" });
+        }
+        res.json({ user });
+      });
+    })(req, res, next);
+  });
+
+  app.post('/api/logout', (req, res) => {
+    req.logout(() => {
+      res.json({ message: "Logout realizado com sucesso" });
+    });
+  });
+
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
+      res.json(req.user);
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
@@ -31,7 +103,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Onboarding routes
   app.get('/api/onboarding', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const onboarding = await storage.getOnboardingByUserId(userId);
       res.json(onboarding);
     } catch (error) {
@@ -42,7 +114,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/onboarding', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const data = insertOnboardingSchema.parse({ ...req.body, userId });
       
       const existing = await storage.getOnboardingByUserId(userId);
@@ -64,7 +136,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Story generation route
   app.post('/api/stories/generate', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { theme, genre } = generateStorySchema.parse(req.body);
       
       // Get user's onboarding data
@@ -102,7 +174,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Story routes
   app.get('/api/stories', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const stories = await storage.getStoriesByUserId(userId);
       res.json(stories);
     } catch (error) {
@@ -119,7 +191,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Ensure user owns this story
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       if (story.userId !== userId) {
         return res.status(403).json({ message: "Forbidden" });
       }
@@ -141,15 +213,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Ensure user owns this story
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       if (story.userId !== userId) {
         return res.status(403).json({ message: "Forbidden" });
       }
       
-      const updated = await storage.updateStoryRating(req.params.id, rating);
-      res.json(updated);
+      const updatedStory = await storage.updateStoryRating(req.params.id, rating);
+      res.json(updatedStory);
     } catch (error: any) {
-      console.error("Error updating rating:", error);
+      console.error("Error updating story rating:", error);
       res.status(400).json({ message: error.message });
     }
   });
@@ -162,7 +234,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Story not found" });
       }
       
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       if (story.userId !== userId) {
         return res.status(403).json({ message: "Forbidden" });
       }
@@ -170,8 +242,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const answers = await storage.getStoryAnswers(req.params.id);
       res.json(answers);
     } catch (error) {
-      console.error("Error fetching answers:", error);
-      res.status(500).json({ message: "Failed to fetch answers" });
+      console.error("Error fetching story answers:", error);
+      res.status(500).json({ message: "Failed to fetch story answers" });
     }
   });
 
@@ -182,20 +254,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Story not found" });
       }
       
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       if (story.userId !== userId) {
         return res.status(403).json({ message: "Forbidden" });
       }
       
-      const data = insertStoryAnswersSchema.parse({ 
-        ...req.body, 
-        storyId: req.params.id 
+      const data = insertStoryAnswersSchema.parse({
+        ...req.body,
+        storyId: req.params.id,
       });
       
-      const result = await storage.saveStoryAnswers(data);
-      res.json(result);
+      const answers = await storage.saveStoryAnswers(data);
+      res.json(answers);
     } catch (error: any) {
-      console.error("Error saving answers:", error);
+      console.error("Error saving story answers:", error);
       res.status(400).json({ message: error.message });
     }
   });
@@ -208,7 +280,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Story not found" });
       }
       
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       if (story.userId !== userId) {
         return res.status(403).json({ message: "Forbidden" });
       }
@@ -216,8 +288,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const words = await storage.getStoryWords(req.params.id);
       res.json(words);
     } catch (error) {
-      console.error("Error fetching words:", error);
-      res.status(500).json({ message: "Failed to fetch words" });
+      console.error("Error fetching story words:", error);
+      res.status(500).json({ message: "Failed to fetch story words" });
     }
   });
 
@@ -228,7 +300,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Story not found" });
       }
       
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       if (story.userId !== userId) {
         return res.status(403).json({ message: "Forbidden" });
       }
@@ -238,12 +310,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Word is required" });
       }
       
-      // Get user's onboarding for age
-      const onboarding = await storage.getOnboardingByUserId(userId);
-      const age = onboarding?.age || 10;
-      
-      // Generate definition
-      const definition = await generateWordDefinition(word, age);
+      // Generate definition using Groq
+      const definition = await generateWordDefinition(word);
       
       const data = insertStoryWordSchema.parse({
         storyId: req.params.id,
@@ -251,31 +319,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
         definition,
       });
       
-      const result = await storage.saveStoryWord(data);
-      res.json(result);
+      const wordData = await storage.saveStoryWord(data);
+      res.json(wordData);
     } catch (error: any) {
-      console.error("Error saving word:", error);
+      console.error("Error saving story word:", error);
       res.status(400).json({ message: error.message });
     }
   });
 
-  app.delete('/api/stories/:storyId/words/:wordId', isAuthenticated, async (req: any, res) => {
+  app.delete('/api/stories/:id/words/:wordId', isAuthenticated, async (req: any, res) => {
     try {
-      const story = await storage.getStory(req.params.storyId);
+      const story = await storage.getStory(req.params.id);
       if (!story) {
         return res.status(404).json({ message: "Story not found" });
       }
       
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       if (story.userId !== userId) {
         return res.status(403).json({ message: "Forbidden" });
       }
       
       await storage.deleteStoryWord(req.params.wordId);
-      res.json({ success: true });
+      res.json({ message: "Word deleted successfully" });
     } catch (error) {
-      console.error("Error deleting word:", error);
-      res.status(500).json({ message: "Failed to delete word" });
+      console.error("Error deleting story word:", error);
+      res.status(500).json({ message: "Failed to delete story word" });
     }
   });
 

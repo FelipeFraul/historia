@@ -1,10 +1,13 @@
-import { type User, type UpsertUser, type Onboarding, type InsertOnboarding, type Story, type InsertStory, type StoryAnswers, type InsertStoryAnswers, type StoryWord, type InsertStoryWord, users, onboarding, stories, storyAnswers, storyWords } from "@shared/schema";
+import { type User, type Onboarding, type InsertOnboarding, type Story, type InsertStory, type StoryAnswers, type InsertStoryAnswers, type StoryWord, type InsertStoryWord, users, onboarding, stories, storyAnswers, storyWords } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
+import bcrypt from "bcryptjs";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
-  upsertUser(user: UpsertUser): Promise<User>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  createUser(email: string, password: string, firstName: string, lastName: string): Promise<User>;
+  validateUser(email: string, password: string): Promise<User | null>;
 
   getOnboardingByUserId(userId: string): Promise<Onboarding | undefined>;
   createOnboarding(onboarding: InsertOnboarding): Promise<Onboarding>;
@@ -29,18 +32,32 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  async upsertUser(userData: UpsertUser): Promise<User> {
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
+  }
+
+  async createUser(email: string, password: string, firstName: string, lastName: string): Promise<User> {
+    const hashedPassword = await bcrypt.hash(password, 10);
     const [user] = await db
       .insert(users)
-      .values(userData)
-      .onConflictDoUpdate({
-        target: users.id,
-        set: {
-          ...userData,
-          updatedAt: new Date(),
-        },
+      .values({
+        email,
+        password: hashedPassword,
+        firstName,
+        lastName,
       })
       .returning();
+    return user;
+  }
+
+  async validateUser(email: string, password: string): Promise<User | null> {
+    const user = await this.getUserByEmail(email);
+    if (!user) return null;
+    
+    const isValid = await bcrypt.compare(password, user.password);
+    if (!isValid) return null;
+    
     return user;
   }
 
