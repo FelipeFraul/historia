@@ -93,16 +93,15 @@ export default function Landing() {
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="text-white font-black text-3xl md:text-4xl tracking-tight" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-              HISTOR<span className="text-cyan-300">IA</span>
+              FUNTYX
             </div>
 
             {/* Navigation */}
             <nav className="hidden md:flex items-center gap-8 text-white font-bold text-sm">
-              <a href="#" className="hover:opacity-80 transition-opacity">HOME</a>
-              <a href="#apresentacao" className="hover:opacity-80 transition-opacity">APRESENTAÇÃO</a>
-              <a href="#proposito" className="hover:opacity-80 transition-opacity">PROPÓSITO</a>
-              <a href="#como-funciona" className="hover:opacity-80 transition-opacity">COMO FUNCIONA</a>
-              <a href="#comece" className="hover:opacity-80 transition-opacity">COMECE AGORA</a>
+              <a href="#" className="hover:opacity-80 transition-opacity">MOVIES</a>
+              <a href="#" className="hover:opacity-80 transition-opacity">TV SHOWS</a>
+              <a href="#" className="hover:opacity-80 transition-opacity">AT HOME</a>
+              <a href="#" className="hover:opacity-80 transition-opacity">CORPORATE</a>
             </nav>
 
             {/* Social Icons */}
@@ -122,31 +121,67 @@ export default function Landing() {
 
         {/* Hero Content */}
         <div className="container mx-auto px-6 py-12 relative z-10">
-          <div className="flex items-center justify-center min-h-[600px]">
-            {/* Centered Title */}
-            <div className="text-center space-y-8 max-w-4xl">
-              <h1 className="text-7xl md:text-9xl font-black text-white leading-tight" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-                APRENDER<br />NUNCA FOI<br />TÃO DIVERTIDO
+          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
+            {/* Left Column */}
+            <div className="space-y-6">
+              {/* Rating & Badge */}
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2 text-white">
+                  <Star className="w-7 h-7" fill="currentColor" />
+                  <span className="text-3xl font-bold">9.1</span>
+                </div>
+                <span className="text-white opacity-60 text-lg">|</span>
+                <span className="text-white font-semibold text-lg">NEW SEASON</span>
+              </div>
+
+              {/* Title */}
+              <h1 className="text-7xl md:text-8xl font-black text-white leading-none" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+                TOCO<br />& MUKU
               </h1>
+
+              {/* Info Tags */}
+              <div className="flex items-center gap-3 flex-wrap">
+                <div className="flex items-center gap-2 text-white">
+                  <Clock className="w-5 h-5" />
+                  <span className="font-semibold">21:00</span>
+                </div>
+                <div className="px-3 py-1 border-2 border-white/40 rounded text-white font-semibold text-sm">
+                  Animation, Comedy
+                </div>
+                <div className="px-3 py-1 border-2 border-white/40 rounded text-white font-semibold text-sm">
+                  TV Series (2017-)
+                </div>
+              </div>
+
+              {/* Watch Trailer Button */}
+              <button className="flex items-center gap-3 group" data-testid="button-watch-trailer">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                  <Play className="w-6 h-6 text-white ml-1" fill="currentColor" />
+                </div>
+                <div className="text-left">
+                  <div className="text-white font-bold text-lg">WATCH TRAILER</div>
+                  <div className="text-white/70 text-sm">01:35</div>
+                </div>
+              </button>
             </div>
 
-            {/* Decorative Elements */}
-            <div className="absolute inset-0 pointer-events-none">
+            {/* Right Column - Decorative Elements */}
+            <div className="relative h-[500px] md:h-[600px]">
               {/* Cloud 1 */}
               <div className="absolute top-10 right-20 w-32 h-20 bg-white rounded-full opacity-90 blur-sm" />
               <div className="absolute top-14 right-24 w-24 h-16 bg-white rounded-full opacity-90 blur-sm" />
               
-              {/* Cloud 2 */}
-              <div className="absolute bottom-60 left-20 w-28 h-18 bg-white rounded-full opacity-90 blur-sm" />
-              <div className="absolute bottom-64 left-24 w-20 h-14 bg-white rounded-full opacity-90 blur-sm" />
+              {/* Cloud 2 with apple */}
+              <div className="absolute bottom-40 left-10 w-28 h-18 bg-white rounded-full opacity-90 blur-sm" />
+              <div className="absolute bottom-44 left-14 w-20 h-14 bg-white rounded-full opacity-90 blur-sm" />
               
               {/* Cloud 3 */}
-              <div className="absolute bottom-40 right-32 w-36 h-22 bg-white rounded-full opacity-90 blur-sm" />
-              <div className="absolute bottom-44 right-38 w-28 h-18 bg-white rounded-full opacity-90 blur-sm" />
+              <div className="absolute bottom-20 right-10 w-36 h-22 bg-white rounded-full opacity-90 blur-sm" />
+              <div className="absolute bottom-24 right-16 w-28 h-18 bg-white rounded-full opacity-90 blur-sm" />
               
-              {/* Cute Fox placeholder */}
-              <div className="absolute right-10 bottom-20 w-80 h-80 bg-gradient-to-br from-orange-400 to-orange-500 rounded-full opacity-30" />
-              <div className="absolute right-24 bottom-32 text-center pointer-events-none">
+              {/* Cute Fox placeholder - you can add the actual image later */}
+              <div className="absolute right-0 bottom-0 w-96 h-96 bg-gradient-to-br from-orange-400 to-orange-500 rounded-full opacity-30" />
+              <div className="absolute right-12 bottom-12 text-center">
                 <div className="text-8xl">🦊</div>
               </div>
             </div>
@@ -182,21 +217,21 @@ export default function Landing() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
                   <Button 
                     size="lg"
-                    className="text-lg px-12 py-6 w-full sm:w-auto bg-sky-500 hover:bg-sky-600 text-white shadow-lg rounded-full font-bold"
+                    className="text-xl px-10 py-7 w-full sm:w-auto bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 shadow-lg rounded-full"
                     onClick={handleLogin}
                     data-testid="button-login"
                   >
-                    <LogIn className="mr-2 w-5 h-5" />
+                    <LogIn className="mr-2 w-6 h-6" />
                     Entrar
                   </Button>
                   <Button 
                     size="lg"
                     variant="outline"
-                    className="text-lg px-12 py-6 w-full sm:w-auto border-2 border-sky-500 bg-white text-sky-600 hover:bg-sky-50 shadow-lg rounded-full font-bold"
+                    className="text-xl px-10 py-7 w-full sm:w-auto border-2 border-sky-500 text-sky-600 hover:bg-sky-50 shadow-lg rounded-full"
                     onClick={handleSignup}
                     data-testid="button-signup"
                   >
-                    <UserPlus className="mr-2 w-5 h-5" />
+                    <UserPlus className="mr-2 w-6 h-6" />
                     Cadastrar
                   </Button>
                 </div>
@@ -207,7 +242,7 @@ export default function Landing() {
       </section>
 
       {/* Apresentação Section */}
-      <section id="apresentacao" className="relative bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500 py-20 md:py-28">
+      <section className="relative bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500 py-20 md:py-28">
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0">
             <div className="grid md:grid-cols-2 gap-0">
@@ -252,7 +287,7 @@ export default function Landing() {
       </section>
 
       {/* Propósito Section */}
-      <section id="proposito" className="relative bg-gradient-to-br from-cyan-500 via-blue-500 to-cyan-600 py-20 md:py-28">
+      <section className="relative bg-gradient-to-br from-cyan-500 via-blue-500 to-cyan-600 py-20 md:py-28">
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0">
             <div className="grid md:grid-cols-2 gap-0">
@@ -293,7 +328,7 @@ export default function Landing() {
       </section>
 
       {/* Como Funciona Section */}
-      <section id="como-funciona" className="relative bg-gradient-to-br from-pink-500 via-purple-500 to-pink-600 py-20 md:py-28">
+      <section className="relative bg-gradient-to-br from-pink-500 via-purple-500 to-pink-600 py-20 md:py-28">
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 p-8 md:p-12">
             <div className="flex items-center gap-4 mb-8">
@@ -372,7 +407,7 @@ export default function Landing() {
       </section>
 
       {/* Final Message Section */}
-      <section id="comece" className="relative bg-gradient-to-br from-green-500 via-yellow-500 to-green-600 py-20 md:py-28">
+      <section className="relative bg-gradient-to-br from-green-500 via-yellow-500 to-green-600 py-20 md:py-28">
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 overflow-hidden">
             <div className="relative h-72 md:h-96 overflow-hidden">
