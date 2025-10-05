@@ -6,9 +6,11 @@ import {
   insertOnboardingSchema, 
   insertStorySchema,
   updateStoryRatingSchema,
-  generateStorySchema 
+  generateStorySchema,
+  insertStoryAnswersSchema,
+  insertStoryWordSchema
 } from "@shared/schema";
-import { generateStory } from "./groq";
+import { generateStory, generateWordDefinition } from "./groq";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup Replit Auth (from blueprint)
@@ -149,6 +151,131 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       console.error("Error updating rating:", error);
       res.status(400).json({ message: error.message });
+    }
+  });
+
+  // Story answers routes
+  app.get('/api/stories/:id/answers', isAuthenticated, async (req: any, res) => {
+    try {
+      const story = await storage.getStory(req.params.id);
+      if (!story) {
+        return res.status(404).json({ message: "Story not found" });
+      }
+      
+      const userId = req.user.claims.sub;
+      if (story.userId !== userId) {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const answers = await storage.getStoryAnswers(req.params.id);
+      res.json(answers);
+    } catch (error) {
+      console.error("Error fetching answers:", error);
+      res.status(500).json({ message: "Failed to fetch answers" });
+    }
+  });
+
+  app.post('/api/stories/:id/answers', isAuthenticated, async (req: any, res) => {
+    try {
+      const story = await storage.getStory(req.params.id);
+      if (!story) {
+        return res.status(404).json({ message: "Story not found" });
+      }
+      
+      const userId = req.user.claims.sub;
+      if (story.userId !== userId) {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const data = insertStoryAnswersSchema.parse({ 
+        ...req.body, 
+        storyId: req.params.id 
+      });
+      
+      const result = await storage.saveStoryAnswers(data);
+      res.json(result);
+    } catch (error: any) {
+      console.error("Error saving answers:", error);
+      res.status(400).json({ message: error.message });
+    }
+  });
+
+  // Story words routes
+  app.get('/api/stories/:id/words', isAuthenticated, async (req: any, res) => {
+    try {
+      const story = await storage.getStory(req.params.id);
+      if (!story) {
+        return res.status(404).json({ message: "Story not found" });
+      }
+      
+      const userId = req.user.claims.sub;
+      if (story.userId !== userId) {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const words = await storage.getStoryWords(req.params.id);
+      res.json(words);
+    } catch (error) {
+      console.error("Error fetching words:", error);
+      res.status(500).json({ message: "Failed to fetch words" });
+    }
+  });
+
+  app.post('/api/stories/:id/words', isAuthenticated, async (req: any, res) => {
+    try {
+      const story = await storage.getStory(req.params.id);
+      if (!story) {
+        return res.status(404).json({ message: "Story not found" });
+      }
+      
+      const userId = req.user.claims.sub;
+      if (story.userId !== userId) {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { word } = req.body;
+      if (!word || typeof word !== 'string') {
+        return res.status(400).json({ message: "Word is required" });
+      }
+      
+      // Get user's onboarding for age
+      const onboarding = await storage.getOnboardingByUserId(userId);
+      const age = onboarding?.age || 10;
+      
+      // Generate definition
+      const definition = await generateWordDefinition(word, age);
+      
+      const data = insertStoryWordSchema.parse({
+        storyId: req.params.id,
+        word,
+        definition,
+      });
+      
+      const result = await storage.saveStoryWord(data);
+      res.json(result);
+    } catch (error: any) {
+      console.error("Error saving word:", error);
+      res.status(400).json({ message: error.message });
+    }
+  });
+
+  app.delete('/api/stories/:storyId/words/:wordId', isAuthenticated, async (req: any, res) => {
+    try {
+      const story = await storage.getStory(req.params.storyId);
+      if (!story) {
+        return res.status(404).json({ message: "Story not found" });
+      }
+      
+      const userId = req.user.claims.sub;
+      if (story.userId !== userId) {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      await storage.deleteStoryWord(req.params.wordId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting word:", error);
+      res.status(500).json({ message: "Failed to delete word" });
     }
   });
 

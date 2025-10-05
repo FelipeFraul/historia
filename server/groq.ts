@@ -171,3 +171,41 @@ FORMATO DE RESPOSTA OBRIGATÓRIO:
     throw new Error(`Falha ao gerar história: ${error.message}`);
   }
 }
+
+export async function generateWordDefinition(word: string, age: number): Promise<string> {
+  const prompt = `Você é um dicionário infantil.
+
+PALAVRA: "${word}"
+IDADE DA CRIANÇA: ${age} anos
+
+INSTRUÇÕES:
+- Explique o significado da palavra "${word}" de forma MUITO SIMPLES e clara para uma criança de ${age} anos
+- Use exemplos do dia a dia que a criança conheça
+- Máximo 2-3 frases curtas
+- Use linguagem apropriada para a idade
+
+Responda APENAS com a definição, sem introduções ou formatação extra.`;
+
+  try {
+    const completion = await groq.chat.completions.create({
+      messages: [
+        {
+          role: "system",
+          content: "Você é um dicionário educativo para crianças. Sempre explique palavras de forma simples e clara."
+        },
+        {
+          role: "user",
+          content: prompt,
+        },
+      ],
+      model: "llama-3.3-70b-versatile",
+      temperature: 0.5,
+      max_tokens: 200,
+    });
+
+    return completion.choices[0]?.message?.content?.trim() || "Definição não disponível";
+  } catch (error: any) {
+    console.error("Erro ao gerar definição:", error);
+    throw new Error(`Falha ao gerar definição: ${error.message}`);
+  }
+}

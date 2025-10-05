@@ -8,9 +8,7 @@ import type { Onboarding, Story } from "@shared/schema";
 import Header from "@/components/Header";
 import GenreSelector, { Genre } from "@/components/GenreSelector";
 import ThemeInput from "@/components/ThemeInput";
-import StoryDisplay from "@/components/StoryDisplay";
-import LearningSection from "@/components/LearningSection";
-import QuestionCard from "@/components/QuestionCard";
+import InteractiveStory from "@/components/InteractiveStory";
 import StarRating from "@/components/StarRating";
 import HistoryModal, { StoryHistory } from "@/components/HistoryModal";
 import OnboardingQuestionnaire from "@/components/OnboardingQuestionnaire";
@@ -244,34 +242,16 @@ export default function Home() {
           </>
         ) : (
           <>
-            <section className="max-w-3xl mx-auto">
-              <StoryDisplay 
+            <section className="max-w-4xl mx-auto">
+              <InteractiveStory 
+                storyId={currentStory.id}
                 story={currentStory.story}
-                theme={currentStory.theme}
-                genre={currentStory.genre as Genre}
+                learning={currentStory.learning}
+                questions={currentStory.questions}
               />
             </section>
 
-            <section className="max-w-3xl mx-auto">
-              <LearningSection learning={currentStory.learning} />
-            </section>
-
-            <section className="max-w-4xl mx-auto">
-              <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-6 text-center">
-                ❓ Perguntas para refletir
-              </h3>
-              <div className="space-y-4">
-                {currentStory.questions.map((question, index) => (
-                  <QuestionCard 
-                    key={index}
-                    question={question}
-                    number={index + 1}
-                  />
-                ))}
-              </div>
-            </section>
-
-            <section className="max-w-2xl mx-auto">
+            <section className="max-w-2xl mx-auto mt-8">
               <StarRating 
                 rating={currentStory.rating || 0}
                 onRatingChange={handleRatingChange}
