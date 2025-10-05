@@ -1,6 +1,7 @@
 import Groq from "groq-sdk";
 import * as fs from "fs";
 import * as path from "path";
+import { fileURLToPath } from "url";
 
 if (!process.env.GROQ_API_KEY) {
   throw new Error("GROQ_API_KEY não está configurado");
@@ -35,6 +36,9 @@ interface GenreData {
   examples: string[];
   mandatoryElements: string[];
 }
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const ageProfilesData = JSON.parse(
   fs.readFileSync(path.join(__dirname, "age-profiles.json"), "utf-8")
