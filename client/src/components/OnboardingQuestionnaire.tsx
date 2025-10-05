@@ -17,12 +17,14 @@ interface OnboardingQuestionnaireProps {
 }
 
 const subjects = [
+  { id: "portuguese", label: "Português" },
+  { id: "math", label: "Matemática" },
   { id: "science", label: "Ciências" },
   { id: "history", label: "História" },
-  { id: "math", label: "Matemática" },
+  { id: "geography", label: "Geografia" },
+  { id: "english", label: "Inglês" },
   { id: "art", label: "Arte" },
-  { id: "nature", label: "Natureza" },
-  { id: "adventure", label: "Aventuras" },
+  { id: "physicaleducation", label: "Educação Física" },
 ];
 
 export default function OnboardingQuestionnaire({ onComplete }: OnboardingQuestionnaireProps) {
