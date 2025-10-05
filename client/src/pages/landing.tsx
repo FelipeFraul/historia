@@ -242,45 +242,113 @@ export default function Landing() {
       </section>
 
       {/* Apresentação Section */}
-      <section className="relative bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500 py-20 md:py-28">
+      <section className="relative bg-gradient-to-br from-orange-400 to-orange-500 py-20 md:py-28">
         <div className="container mx-auto px-4 relative z-10">
-          <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0">
-            <div className="grid md:grid-cols-2 gap-0">
-              <div className="relative h-64 md:h-auto overflow-hidden">
-                <img 
-                  src={presentationImage} 
-                  alt="Contação de histórias" 
-                  className="w-full h-full object-cover"
-                />
+          <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 rounded-3xl overflow-visible relative">
+            {/* Top Section with Characters */}
+            <div className="p-8 md:p-12 border-b-2 border-gray-100 relative">
+              {/* Cute Characters */}
+              <div className="flex items-center gap-4 mb-6 justify-start">
+                <div className="text-6xl">📘</div>
+                <div className="text-6xl">🐙</div>
+                <div className="text-7xl">🦖</div>
+                <div className="text-5xl">⚡</div>
               </div>
-              
-              <div className="p-8 md:p-12">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                    <Sparkles className="w-9 h-9 text-white" />
-                  </div>
-                  <h2 
-                    className="text-3xl md:text-5xl font-bold text-gray-800"
-                    style={{ fontFamily: 'Fredoka, sans-serif' }}
+
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div className="space-y-4">
+                  <p className="text-gray-400 text-base md:text-lg leading-relaxed" style={{ fontFamily: 'Nunito, sans-serif' }}>
+                    Nam fermentum ante moncus porta ametur. Maximus volutpat justo, nec porttitor facilisis eget. Quisque ac quam luctus. Ut non velit lacinia, viverra sapien at, egestas erat.
+                  </p>
+                </div>
+                
+                <div className="flex justify-start md:justify-end">
+                  <Button 
+                    size="lg"
+                    className="text-lg px-8 py-6 bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 shadow-lg rounded-full"
+                    data-testid="button-start-watching"
                   >
-                    Apresentação
-                  </h2>
+                    <Play className="mr-2 w-5 h-5" fill="currentColor" />
+                    START WATCHING
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Section - Two Columns */}
+            <div className="grid md:grid-cols-2 divide-x-2 divide-gray-100">
+              {/* Left Column - 7 Days Free Trial */}
+              <div className="p-8 md:p-12 relative">
+                <div className="space-y-6">
+                  <h3 className="text-5xl font-black text-sky-500" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+                    7 Days<br />
+                    Free Trial
+                  </h3>
+                  
+                  <Button 
+                    className="text-base px-6 py-5 bg-gradient-to-r from-green-400 to-green-500 hover:from-green-500 hover:to-green-600 shadow-lg rounded-full"
+                    data-testid="button-try-now"
+                  >
+                    <Sparkles className="mr-2 w-4 h-4" />
+                    TRY NOW
+                  </Button>
                 </div>
 
-                <div className="space-y-5 text-base md:text-lg text-gray-700 leading-relaxed" style={{ fontFamily: 'Nunito, sans-serif' }}>
-                  <p>
-                    O histórIa é um espaço onde cada aprendizado começa com uma história.
-                    Aqui, o que você quiser entender — matemática, ciências, sentimentos ou o mundo — vira uma aventura feita sob medida para você.
-                  </p>
-                  <p>
-                    Você só precisa escrever um tema. Pode ser algo como <strong>planetas</strong>, <strong>amizade</strong>, <strong>floresta amazônica</strong>, <strong>frações</strong>, <strong>dinossauros</strong>, <strong>paciência</strong> ou qualquer outro assunto que desperte curiosidade.
-                  </p>
-                  <p>
-                    A inteligência do histórIa transforma esse tema em uma narrativa única, com personagens, descobertas e lições escondidas nas entrelinhas.
-                    Cada história termina com <strong>10 perguntas especiais</strong> para pensar, imaginar e aprender de verdade.
-                  </p>
+                {/* Decorative Trees */}
+                <div className="absolute bottom-8 left-8 flex gap-2">
+                  <div className="text-4xl">🌳</div>
+                  <div className="text-2xl">🌲</div>
+                </div>
+                
+                {/* Small decorative circles */}
+                <div className="absolute bottom-16 right-12 w-6 h-6 border-2 border-orange-300 rounded-full opacity-50" />
+                <div className="absolute bottom-24 right-20 w-4 h-4 border-2 border-green-300 rounded-full opacity-50" />
+              </div>
+
+              {/* Right Column - Create & Share */}
+              <div className="p-8 md:p-12 relative">
+                <div className="space-y-6">
+                  <h3 className="text-5xl font-black text-sky-500" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+                    Create &<br />
+                    Share
+                  </h3>
+                  
+                  <Button 
+                    className="text-base px-6 py-5 bg-gradient-to-r from-green-400 to-green-500 hover:from-green-500 hover:to-green-600 shadow-lg rounded-full"
+                    data-testid="button-learn-more"
+                  >
+                    <BookOpen className="mr-2 w-4 h-4" />
+                    LEARN MORE
+                  </Button>
+                </div>
+
+                {/* Decorative Mountains */}
+                <div className="absolute bottom-8 left-12 flex gap-1">
+                  <svg className="w-16 h-16 text-sky-400" viewBox="0 0 100 100">
+                    <polygon points="50,20 90,90 10,90" fill="currentColor" />
+                  </svg>
+                  <svg className="w-20 h-20 text-blue-500 -ml-4" viewBox="0 0 100 100">
+                    <polygon points="50,10 95,95 5,95" fill="currentColor" />
+                  </svg>
+                </div>
+
+                {/* Decorative clouds and stars */}
+                <div className="absolute top-12 right-16 space-y-2">
+                  <div className="w-12 h-6 bg-gray-200 rounded-full blur-sm opacity-70" />
+                  <div className="text-2xl">⭐</div>
+                  <div className="text-xl ml-6">✨</div>
+                </div>
+
+                {/* Rocket/Megaphone */}
+                <div className="absolute top-8 right-8 text-5xl transform rotate-12">
+                  🚀
                 </div>
               </div>
+            </div>
+
+            {/* Paper Plane in Center */}
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-8 text-6xl rotate-12 z-30">
+              ✈️
             </div>
           </Card>
         </div>
