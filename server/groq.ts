@@ -34,9 +34,9 @@ export async function generateStory(
   };
 
   const levelAdjust: Record<string, string> = {
-    beginner: "Use frases curtas e vocabulário simples. A história deve ter cerca de 400 palavras.",
-    intermediate: "Use um vocabulário equilibrado com algumas palavras desafiadoras. A história deve ter cerca de 500 palavras.",
-    advanced: "Use vocabulário rico e estruturas narrativas mais complexas. A história deve ter cerca de 600 palavras.",
+    beginner: "Use frases curtas (máximo 10-12 palavras), vocabulário MUITO simples do dia a dia, e parágrafos curtos. A história deve ter cerca de 400 palavras. Evite palavras difíceis - se precisar usar uma palavra menos comum, explique ela na frase.",
+    intermediate: "Use frases de tamanho médio (12-15 palavras), vocabulário equilibrado com POUCAS palavras desafiadoras (e explique-as no contexto). A história deve ter cerca de 500 palavras. Torne interessante mas não complexo demais.",
+    advanced: "Use vocabulário mais rico e estruturas narrativas um pouco mais elaboradas, mas ainda APROPRIADO para crianças de ${age} anos. A história deve ter cerca de 600 palavras. Pode incluir algumas palavras desafiadoras mas sempre no contexto.",
   };
 
   const prompt = `Você é um professor contador de histórias especializado em ENSINAR conceitos para crianças de ${age} anos através de narrativas envolventes.
@@ -76,10 +76,22 @@ INSTRUÇÕES OBRIGATÓRIAS:
    - Use uma linguagem clara e direta
    - Certifique-se de que uma criança entenda exatamente o que aprendeu
 
-5. PERGUNTAS (10 perguntas numeradas):
-   - 3 perguntas sobre COMPREENSÃO da história (personagens, eventos)
-   - 4 perguntas sobre O CONCEITO ENSINADO (testando se entendeu o tópico)
-   - 3 perguntas de APLICAÇÃO (como usar o conhecimento em situações novas)
+5. PERGUNTAS - A criança vai RESPONDER essas perguntas por escrito:
+   ⚠️ IMPORTANTE: Separe em 2 tipos DISTINTOS:
+   
+   📖 PRIMEIRAS 5 PERGUNTAS: Interpretação de texto (sobre a HISTÓRIA)
+   - Quem são os personagens?
+   - O que aconteceu na história?
+   - Como os personagens se sentiram?
+   - Qual foi o problema/conflito?
+   - Como a história terminou?
+   
+   📚 ÚLTIMAS 5 PERGUNTAS: Sobre o CONCEITO ensinado
+   - Explicar o que aprendeu sobre "${theme}"
+   - Como funciona/o que significa "${theme}"?
+   - Onde podemos ver/usar "${theme}" no dia a dia?
+   - Dar exemplos práticos do conceito
+   - Aplicar o conhecimento em situações novas
 
 FORMATO DE RESPOSTA OBRIGATÓRIO:
 ===HISTÓRIA===
@@ -89,18 +101,21 @@ FORMATO DE RESPOSTA OBRIGATÓRIO:
 [resuma em 4-6 linhas O QUE a criança aprendeu sobre "${theme}"]
 
 ===PERGUNTAS===
-1. [pergunta sobre a história]
-2. [pergunta sobre a história]
-3. [pergunta sobre a história]
-4. [pergunta testando se entendeu o conceito]
-5. [pergunta testando se entendeu o conceito]
-6. [pergunta testando se entendeu o conceito]
-7. [pergunta testando se entendeu o conceito]
-8. [pergunta de aplicação do conhecimento]
-9. [pergunta de aplicação do conhecimento]
-10. [pergunta de aplicação do conhecimento]
+1. [INTERPRETAÇÃO] pergunta sobre personagem/evento da história
+2. [INTERPRETAÇÃO] pergunta sobre o que aconteceu na história
+3. [INTERPRETAÇÃO] pergunta sobre sentimentos/emoções dos personagens
+4. [INTERPRETAÇÃO] pergunta sobre o problema ou conflito
+5. [INTERPRETAÇÃO] pergunta sobre como a história terminou
+6. [CONCEITO] pergunta pedindo para explicar o que é "${theme}"
+7. [CONCEITO] pergunta sobre como "${theme}" funciona
+8. [CONCEITO] pergunta sobre onde vemos "${theme}" no dia a dia
+9. [CONCEITO] pergunta pedindo exemplo prático do conceito
+10. [CONCEITO] pergunta de aplicação do conhecimento em nova situação
 
-⚠️ LEMBRE-SE: O objetivo não é apenas contar uma história bonita, mas ENSINAR "${theme}" de verdade!`;
+⚠️ LEMBRE-SE: 
+- A criança de ${age} anos vai ESCREVER as respostas, então use linguagem clara e apropriada
+- As 5 primeiras são sobre a HISTÓRIA, as 5 últimas sobre o CONCEITO
+- Não deixe a história chata - torne-a envolvente e adequada à idade!`;
 
   try {
     const completion = await groq.chat.completions.create({
