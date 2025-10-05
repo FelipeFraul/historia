@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { LogIn, UserPlus, Sparkles, BookOpen, Heart, Wand2 } from "lucide-react";
+import { LogIn, UserPlus, Sparkles, BookOpen, Heart, Wand2, Play, Facebook, Twitter, Youtube, Star, Clock } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -86,61 +86,155 @@ export default function Landing() {
         </svg>
       </div>
 
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 py-16 md:py-24 overflow-hidden">
-        <div className="container mx-auto px-4 relative z-10">
-          {/* Main Title */}
-          <h1 
-            className="text-7xl md:text-9xl font-bold text-center mb-8 text-white drop-shadow-2xl"
-            style={{ fontFamily: 'Fredoka, sans-serif' }}
-          >
-            HISTOR <span className="text-cyan-300">IA</span>
-          </h1>
+      {/* Hero Section - FUNTYX Style */}
+      <section className="relative bg-gradient-to-br from-sky-400 to-sky-500 min-h-screen overflow-hidden">
+        {/* Header */}
+        <header className="relative z-20 container mx-auto px-6 py-6">
+          <div className="flex items-center justify-between">
+            {/* Logo */}
+            <div className="text-white font-black text-3xl md:text-4xl tracking-tight" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+              FUNTYX
+            </div>
 
-          {/* White Info Card with Image */}
-          <Card className="max-w-5xl mx-auto bg-white shadow-2xl border-0 overflow-hidden">
-            <div className="relative h-64 md:h-80 overflow-hidden">
-              <img 
-                src={heroImage} 
-                alt="Crianças aprendendo com alegria" 
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6">
-                <h2 className="text-2xl md:text-4xl font-bold text-white drop-shadow-lg" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-                  Transforme curiosidade em conhecimento
-                </h2>
+            {/* Navigation */}
+            <nav className="hidden md:flex items-center gap-8 text-white font-bold text-sm">
+              <a href="#" className="hover:opacity-80 transition-opacity">MOVIES</a>
+              <a href="#" className="hover:opacity-80 transition-opacity">TV SHOWS</a>
+              <a href="#" className="hover:opacity-80 transition-opacity">AT HOME</a>
+              <a href="#" className="hover:opacity-80 transition-opacity">CORPORATE</a>
+            </nav>
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-3">
+              <button className="w-11 h-11 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform" data-testid="button-facebook">
+                <Facebook className="w-5 h-5 text-sky-500" fill="currentColor" />
+              </button>
+              <button className="w-11 h-11 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform" data-testid="button-twitter">
+                <Twitter className="w-5 h-5 text-sky-500" fill="currentColor" />
+              </button>
+              <button className="w-11 h-11 rounded-full bg-red-500 flex items-center justify-center hover:scale-110 transition-transform" data-testid="button-youtube">
+                <Youtube className="w-5 h-5 text-white" fill="currentColor" />
+              </button>
+            </div>
+          </div>
+        </header>
+
+        {/* Hero Content */}
+        <div className="container mx-auto px-6 py-12 relative z-10">
+          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
+            {/* Left Column */}
+            <div className="space-y-6">
+              {/* Rating & Badge */}
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2 text-white">
+                  <Star className="w-7 h-7" fill="currentColor" />
+                  <span className="text-3xl font-bold">9.1</span>
+                </div>
+                <span className="text-white opacity-60 text-lg">|</span>
+                <span className="text-white font-semibold text-lg">NEW SEASON</span>
+              </div>
+
+              {/* Title */}
+              <h1 className="text-7xl md:text-8xl font-black text-white leading-none" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+                TOCO<br />& MUKU
+              </h1>
+
+              {/* Info Tags */}
+              <div className="flex items-center gap-3 flex-wrap">
+                <div className="flex items-center gap-2 text-white">
+                  <Clock className="w-5 h-5" />
+                  <span className="font-semibold">21:00</span>
+                </div>
+                <div className="px-3 py-1 border-2 border-white/40 rounded text-white font-semibold text-sm">
+                  Animation, Comedy
+                </div>
+                <div className="px-3 py-1 border-2 border-white/40 rounded text-white font-semibold text-sm">
+                  TV Series (2017-)
+                </div>
+              </div>
+
+              {/* Watch Trailer Button */}
+              <button className="flex items-center gap-3 group" data-testid="button-watch-trailer">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                  <Play className="w-6 h-6 text-white ml-1" fill="currentColor" />
+                </div>
+                <div className="text-left">
+                  <div className="text-white font-bold text-lg">WATCH TRAILER</div>
+                  <div className="text-white/70 text-sm">01:35</div>
+                </div>
+              </button>
+            </div>
+
+            {/* Right Column - Decorative Elements */}
+            <div className="relative h-[500px] md:h-[600px]">
+              {/* Cloud 1 */}
+              <div className="absolute top-10 right-20 w-32 h-20 bg-white rounded-full opacity-90 blur-sm" />
+              <div className="absolute top-14 right-24 w-24 h-16 bg-white rounded-full opacity-90 blur-sm" />
+              
+              {/* Cloud 2 with apple */}
+              <div className="absolute bottom-40 left-10 w-28 h-18 bg-white rounded-full opacity-90 blur-sm" />
+              <div className="absolute bottom-44 left-14 w-20 h-14 bg-white rounded-full opacity-90 blur-sm" />
+              
+              {/* Cloud 3 */}
+              <div className="absolute bottom-20 right-10 w-36 h-22 bg-white rounded-full opacity-90 blur-sm" />
+              <div className="absolute bottom-24 right-16 w-28 h-18 bg-white rounded-full opacity-90 blur-sm" />
+              
+              {/* Cute Fox placeholder - you can add the actual image later */}
+              <div className="absolute right-0 bottom-0 w-96 h-96 bg-gradient-to-br from-orange-400 to-orange-500 rounded-full opacity-30" />
+              <div className="absolute right-12 bottom-12 text-center">
+                <div className="text-8xl">🦊</div>
               </div>
             </div>
-            
-            <div className="p-8 md:p-12">
-              <p 
-                className="text-xl md:text-2xl text-center text-gray-800 font-semibold leading-relaxed mb-8"
-                style={{ fontFamily: 'Nunito, sans-serif' }}
-              >
-                Aprender nunca foi tão divertido. Escreva um tema e veja a inteligência criar uma história só pra você.
-              </p>
+          </div>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button 
-                  size="lg"
-                  className="text-xl px-10 py-7 w-full sm:w-auto bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-lg"
-                  onClick={handleLogin}
-                  data-testid="button-login"
-                >
-                  <LogIn className="mr-2 w-6 h-6" />
-                  Entrar
-                </Button>
-                <Button 
-                  size="lg"
-                  variant="outline"
-                  className="text-xl px-10 py-7 w-full sm:w-auto border-2 border-purple-500 text-purple-600 hover:bg-purple-50 shadow-lg"
-                  onClick={handleSignup}
-                  data-testid="button-signup"
-                >
-                  <UserPlus className="mr-2 w-6 h-6" />
-                  Cadastrar
-                </Button>
+          {/* White Card at Bottom */}
+          <Card className="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border-0 mt-16 overflow-visible relative z-20">
+            <div className="p-8 md:p-12 relative">
+              {/* Decorative elements inside card */}
+              <div className="absolute top-8 left-8 space-y-3">
+                <div className="w-12 h-12 border-2 border-purple-300 rounded-full opacity-40" />
+                <svg className="w-16 h-16 text-purple-300 opacity-40" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="30" stroke="currentColor" strokeWidth="3" fill="none" />
+                  <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="2" fill="none" />
+                </svg>
+                <div className="text-3xl">⭐</div>
+              </div>
+
+              <div className="absolute bottom-8 left-20 space-y-2">
+                <div className="text-4xl">🌞</div>
+                <svg className="w-20 h-20 text-green-400 opacity-50" viewBox="0 0 100 100">
+                  <polygon points="50,10 90,90 10,90" fill="currentColor" />
+                </svg>
+              </div>
+
+              {/* Main Text */}
+              <div className="text-center relative z-10">
+                <h2 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-sky-500 to-sky-600 bg-clip-text text-transparent mb-6" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+                  The TV you love.<br />
+                  On your terms.
+                </h2>
+                
+                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+                  <Button 
+                    size="lg"
+                    className="text-xl px-10 py-7 w-full sm:w-auto bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 shadow-lg rounded-full"
+                    onClick={handleLogin}
+                    data-testid="button-login"
+                  >
+                    <LogIn className="mr-2 w-6 h-6" />
+                    Entrar
+                  </Button>
+                  <Button 
+                    size="lg"
+                    variant="outline"
+                    className="text-xl px-10 py-7 w-full sm:w-auto border-2 border-sky-500 text-sky-600 hover:bg-sky-50 shadow-lg rounded-full"
+                    onClick={handleSignup}
+                    data-testid="button-signup"
+                  >
+                    <UserPlus className="mr-2 w-6 h-6" />
+                    Cadastrar
+                  </Button>
+                </div>
               </div>
             </div>
           </Card>
