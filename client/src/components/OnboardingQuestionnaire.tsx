@@ -4,12 +4,17 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
+import { Alert, AlertDescription } from "./ui/alert";
+import { Info } from "lucide-react";
 
 interface OnboardingData {
   childName: string;
+  childEmail: string;
   age: string;
   favoriteSubjects: string[];
   readingLevel: string;
+  parentEmail1: string;
+  parentEmail2: string;
 }
 
 interface OnboardingQuestionnaireProps {
@@ -30,9 +35,12 @@ const subjects = [
 export default function OnboardingQuestionnaire({ onComplete }: OnboardingQuestionnaireProps) {
   const [step, setStep] = useState(1);
   const [childName, setChildName] = useState("");
+  const [childEmail, setChildEmail] = useState("");
   const [age, setAge] = useState("");
   const [favoriteSubjects, setFavoriteSubjects] = useState<string[]>([]);
   const [readingLevel, setReadingLevel] = useState("");
+  const [parentEmail1, setParentEmail1] = useState("");
+  const [parentEmail2, setParentEmail2] = useState("");
 
   const toggleSubject = (subject: string) => {
     setFavoriteSubjects(prev =>
@@ -45,16 +53,26 @@ export default function OnboardingQuestionnaire({ onComplete }: OnboardingQuesti
   const handleSubmit = () => {
     onComplete({
       childName,
+      childEmail,
       age,
       favoriteSubjects,
       readingLevel,
+      parentEmail1,
+      parentEmail2,
     });
   };
 
   const canProceed = () => {
-    if (step === 1) return childName.trim().length > 0 && age.trim().length > 0;
-    if (step === 2) return favoriteSubjects.length > 0;
-    if (step === 3) return readingLevel.length > 0;
+    if (step === 1) {
+      const hasValidChildEmail = childEmail.trim().length > 0 && childEmail.includes("@");
+      const hasValidParent1 = parentEmail1.trim().length > 0 && parentEmail1.includes("@");
+      const hasValidParent2 = parentEmail2.trim().length > 0 && parentEmail2.includes("@");
+      const hasAtLeastOneParent = hasValidParent1 || hasValidParent2;
+      return hasValidChildEmail && hasAtLeastOneParent;
+    }
+    if (step === 2) return childName.trim().length > 0 && age.trim().length > 0;
+    if (step === 3) return favoriteSubjects.length > 0;
+    if (step === 4) return readingLevel.length > 0;
     return false;
   };
 
@@ -63,7 +81,7 @@ export default function OnboardingQuestionnaire({ onComplete }: OnboardingQuesti
       <Card className="w-full max-w-2xl p-8 md:p-12 rounded-3xl shadow-xl">
         <div className="mb-8">
           <div className="flex justify-between items-center mb-4">
-            {[1, 2, 3].map((s) => (
+            {[1, 2, 3, 4].map((s) => (
               <div
                 key={s}
                 className={`flex-1 h-2 rounded-full mx-1 ${
@@ -73,11 +91,79 @@ export default function OnboardingQuestionnaire({ onComplete }: OnboardingQuesti
             ))}
           </div>
           <p className="text-sm text-muted-foreground text-center">
-            Etapa {step} de 3
+            Etapa {step} de 4
           </p>
         </div>
 
         {step === 1 && (
+          <div className="space-y-6">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
+                Vamos começar! 📧
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Precisamos de alguns emails para contato
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="childEmail" className="text-base font-semibold">
+                  Email da criança
+                </Label>
+                <Input
+                  id="childEmail"
+                  type="email"
+                  value={childEmail}
+                  onChange={(e) => setChildEmail(e.target.value)}
+                  placeholder="exemplo@email.com"
+                  data-testid="input-child-email"
+                  className="h-12 text-base"
+                />
+              </div>
+
+              <Alert className="bg-blue-50 dark:bg-blue-950 border-blue-200 dark:border-blue-800">
+                <Info className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <AlertDescription className="text-sm text-blue-800 dark:text-blue-300">
+                  Os emails dos pais são utilizados para receber informações sobre o número de tarefas realizadas, 
+                  os erros e acertos da criança. Pelo menos um email é obrigatório.
+                </AlertDescription>
+              </Alert>
+
+              <div className="space-y-2">
+                <Label htmlFor="parentEmail1" className="text-base font-semibold">
+                  Email do pai ou mãe 1
+                </Label>
+                <Input
+                  id="parentEmail1"
+                  type="email"
+                  value={parentEmail1}
+                  onChange={(e) => setParentEmail1(e.target.value)}
+                  placeholder="exemplo@email.com"
+                  data-testid="input-parent-email-1"
+                  className="h-12 text-base"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="parentEmail2" className="text-base font-semibold">
+                  Email do pai ou mãe 2 (opcional)
+                </Label>
+                <Input
+                  id="parentEmail2"
+                  type="email"
+                  value={parentEmail2}
+                  onChange={(e) => setParentEmail2(e.target.value)}
+                  placeholder="exemplo@email.com"
+                  data-testid="input-parent-email-2"
+                  className="h-12 text-base"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && (
           <div className="space-y-6">
             <div className="text-center mb-8">
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
@@ -124,7 +210,7 @@ export default function OnboardingQuestionnaire({ onComplete }: OnboardingQuesti
           </div>
         )}
 
-        {step === 2 && (
+        {step === 3 && (
           <div className="space-y-6">
             <div className="text-center mb-8">
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
@@ -160,7 +246,7 @@ export default function OnboardingQuestionnaire({ onComplete }: OnboardingQuesti
           </div>
         )}
 
-        {step === 3 && (
+        {step === 4 && (
           <div className="space-y-6">
             <div className="text-center mb-8">
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
@@ -241,17 +327,17 @@ export default function OnboardingQuestionnaire({ onComplete }: OnboardingQuesti
           )}
           <Button
             onClick={() => {
-              if (step < 3) {
+              if (step < 4) {
                 setStep(step + 1);
               } else {
                 handleSubmit();
               }
             }}
             disabled={!canProceed()}
-            data-testid={step === 3 ? "button-finish" : "button-next"}
+            data-testid={step === 4 ? "button-finish" : "button-next"}
             className="flex-1"
           >
-            {step === 3 ? "Começar a Criar Histórias! ✨" : "Próximo"}
+            {step === 4 ? "Começar a Criar Histórias! ✨" : "Próximo"}
           </Button>
         </div>
       </Card>
