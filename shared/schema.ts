@@ -47,6 +47,21 @@ export const stories = pgTable("stories", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const storyAnswers = pgTable("story_answers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  storyId: varchar("story_id").notNull().references(() => stories.id, { onDelete: "cascade" }),
+  answers: jsonb("answers").notNull().$type<string[]>(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const storyWords = pgTable("story_words", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  storyId: varchar("story_id").notNull().references(() => stories.id, { onDelete: "cascade" }),
+  word: text("word").notNull(),
+  definition: text("definition").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export const upsertUserSchema = z.object({
   id: z.string(),
   email: z.string().email().nullable(),
@@ -74,6 +89,16 @@ export const generateStorySchema = z.object({
   genre: z.string(),
 });
 
+export const insertStoryAnswersSchema = createInsertSchema(storyAnswers).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertStoryWordSchema = createInsertSchema(storyWords).omit({
+  id: true,
+  createdAt: true,
+});
+
 export type UpsertUser = z.infer<typeof upsertUserSchema>;
 export type User = typeof users.$inferSelect;
 
@@ -82,3 +107,9 @@ export type Onboarding = typeof onboarding.$inferSelect;
 
 export type InsertStory = z.infer<typeof insertStorySchema>;
 export type Story = typeof stories.$inferSelect;
+
+export type InsertStoryAnswers = z.infer<typeof insertStoryAnswersSchema>;
+export type StoryAnswers = typeof storyAnswers.$inferSelect;
+
+export type InsertStoryWord = z.infer<typeof insertStoryWordSchema>;
+export type StoryWord = typeof storyWords.$inferSelect;

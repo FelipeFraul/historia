@@ -1,4 +1,4 @@
-import { type User, type UpsertUser, type Onboarding, type InsertOnboarding, type Story, type InsertStory, users, onboarding, stories } from "@shared/schema";
+import { type User, type UpsertUser, type Onboarding, type InsertOnboarding, type Story, type InsertStory, type StoryAnswers, type InsertStoryAnswers, type StoryWord, type InsertStoryWord, users, onboarding, stories, storyAnswers, storyWords } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
@@ -14,6 +14,13 @@ export interface IStorage {
   getStory(id: string): Promise<Story | undefined>;
   createStory(story: InsertStory): Promise<Story>;
   updateStoryRating(id: string, rating: number): Promise<Story | undefined>;
+
+  getStoryAnswers(storyId: string): Promise<StoryAnswers | undefined>;
+  saveStoryAnswers(answers: InsertStoryAnswers): Promise<StoryAnswers>;
+  
+  getStoryWords(storyId: string): Promise<StoryWord[]>;
+  saveStoryWord(word: InsertStoryWord): Promise<StoryWord>;
+  deleteStoryWord(id: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -87,6 +94,50 @@ export class DatabaseStorage implements IStorage {
       .where(eq(stories.id, id))
       .returning();
     return story;
+  }
+
+  async getStoryAnswers(storyId: string): Promise<StoryAnswers | undefined> {
+    const [result] = await db.select().from(storyAnswers).where(eq(storyAnswers.storyId, storyId));
+    return result;
+  }
+
+  async saveStoryAnswers(insertAnswers: InsertStoryAnswers): Promise<StoryAnswers> {
+    const existing = await this.getStoryAnswers(insertAnswers.storyId);
+    
+    if (existing) {
+      const [updated] = await db
+        .update(storyAnswers)
+        .set({ answers: insertAnswers.answers })
+        .where(eq(storyAnswers.storyId, insertAnswers.storyId))
+        .returning();
+      return updated;
+    }
+    
+    const [result] = await db
+      .insert(storyAnswers)
+      .values(insertAnswers)
+      .returning();
+    return result;
+  }
+
+  async getStoryWords(storyId: string): Promise<StoryWord[]> {
+    return await db
+      .select()
+      .from(storyWords)
+      .where(eq(storyWords.storyId, storyId))
+      .orderBy(desc(storyWords.createdAt));
+  }
+
+  async saveStoryWord(insertWord: InsertStoryWord): Promise<StoryWord> {
+    const [result] = await db
+      .insert(storyWords)
+      .values(insertWord)
+      .returning();
+    return result;
+  }
+
+  async deleteStoryWord(id: string): Promise<void> {
+    await db.delete(storyWords).where(eq(storyWords.id, id));
   }
 }
 
