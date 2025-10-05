@@ -1,0 +1,40 @@
+{
+  "profiles": [
+    {
+      "ageRange": "5-7",
+      "name": "Primeira Infância",
+      "communicationStyle": {
+        "vocabulary": "Palavras muito simples do cotidiano da criança. Use termos que ela já conhece: casa, escola, mamãe, papai, amigo, brincar, comer, dormir",
+        "sentenceLength": "Frases MUITO curtas com no máximo 8-10 palavras. Uma ideia por frase",
+        "concepts": "Conceitos concretos e visuais. Evite abstrações. Use comparações com coisas que a criança pode ver ou tocar",
+        "narrative": "Narração simples e direta. Causa e efeito claros. Repetições para reforçar",
+        "attention": "Histórias bem curtas (300-400 palavras). A criança tem atenção limitada",
+        "examples": "Sempre dê exemplos do dia a dia: 'como quando você vai ao parquinho', 'igual quando você come sua comida favorita'"
+      }
+    },
+    {
+      "ageRange": "8-10",
+      "name": "Infância Intermediária",
+      "communicationStyle": {
+        "vocabulary": "Vocabulário expandido mas ainda cotidiano. Pode introduzir POUCAS palavras novas (2-3 por história) explicando no contexto",
+        "sentenceLength": "Frases curtas e médias (10-15 palavras). Pode ter algumas frases compostas simples",
+        "concepts": "Pode começar a introduzir conceitos um pouco abstratos, mas sempre com exemplos concretos. A criança já consegue fazer conexões",
+        "narrative": "Pode ter uma trama mais elaborada com início, meio e fim bem definidos. Subtramas simples são possíveis",
+        "attention": "Histórias de comprimento médio (500-600 palavras). A criança já consegue manter foco por mais tempo",
+        "examples": "Use analogias mais elaboradas e peça para a criança fazer conexões: 'Você lembra quando...?', 'Isso é parecido com...'"
+      }
+    },
+    {
+      "ageRange": "11-13",
+      "name": "Pré-adolescência",
+      "communicationStyle": {
+        "vocabulary": "Vocabulário mais rico. Pode usar termos técnicos quando apropriado, sempre explicando. A criança está construindo vocabulário acadêmico",
+        "sentenceLength": "Frases de tamanho variado (10-20 palavras). Pode usar estruturas mais complexas com subordinadas",
+        "concepts": "Pode trabalhar conceitos abstratos. A criança já pensa de forma mais lógica e pode fazer inferências",
+        "narrative": "Narrativas mais sofisticadas com múltiplas camadas, simbolismo sutil, e desenvolvimento de personagens mais profundo",
+        "attention": "Histórias mais longas (600-800 palavras). A criança tem boa capacidade de concentração",
+        "examples": "Pode usar metáforas, fazer perguntas reflexivas, e conectar com conhecimentos de outras áreas"
+      }
+    }
+  ]
+}

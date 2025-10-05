@@ -1,0 +1,211 @@
+{
+  "genres": {
+    "manga": {
+      "name": "Mangá",
+      "characteristics": [
+        "LUTAS INTENSAS E DETALHADAS: Descreva golpes especiais, técnicas de combate, poder crescente",
+        "RIVALIDADES E DESAFIOS: Sempre há um oponente forte, um torneio, ou uma batalha épica",
+        "TRANSFORMAÇÕES E PODERES: Personagens descobrem novos poderes, evoluem, desbloqueiam habilidades",
+        "TREINAMENTO E SUPERAÇÃO: Mostra o personagem treinando duro, falhando, e depois vencendo",
+        "AÇÃO CONSTANTE: Cada cena deve ter movimento, tensão, ou preparação para o próximo combate",
+        "GRITOS DE BATALHA: Personagens gritam nomes de golpes e técnicas especiais",
+        "SISTEMA DE PODER: Explique claramente como funciona a magia/energia/poder do mundo"
+      ],
+      "examples": [
+        "Kaito treinou por dias para dominar o 'Punho do Dragão Flamejante'. Na arena, seu rival Ryo lançou uma rajada de energia negra. 'ESCUDO DE CHAMAS!' gritou Kaito, bloqueando o ataque. Os dois correram um contra o outro. 'PUNHO DO DRAGÃO!' - 'GARRA DAS SOMBRAS!' Os golpes colidiram criando uma explosão de luz!",
+        "Luna sentiu seu poder espiritual crescer. 'Dez por cento... vinte por cento... CINQUENTA POR CENTO!' Seu corpo brilhou com energia dourada. O monstro rugiu e atacou com garras afiadas. Luna esquivou em velocidade relâmpago e contra-atacou: 'LANÇA CELESTIAL!' Sua energia perfurou o inimigo!"
+      ],
+      "mandatoryElements": [
+        "Pelo menos 2 cenas de combate ou confronto direto",
+        "Um sistema claro de poderes/habilidades",
+        "Nomes especiais para técnicas e golpes",
+        "Momentos de tensão crescente e explosão de poder",
+        "Um rival ou oponente digno"
+      ]
+    },
+    "adventure": {
+      "name": "Aventura",
+      "characteristics": [
+        "EXPLORAÇÃO DE LUGARES PERIGOSOS: Cavernas misteriosas, florestas densas, montanhas altas",
+        "PERIGOS REAIS: Armadilhas, animais selvagens, terrenos perigosos, clima hostil",
+        "DESCOBERTAS E TESOUROS: Encontrar algo valioso ou importante após superar desafios",
+        "JORNADA FÍSICA: Os personagens PRECISAM se mover, viajar, explorar",
+        "DESAFIOS A SUPERAR: Obstáculos físicos que exigem coragem e inteligência",
+        "SENSO DE MARAVILHA: Descobrir coisas novas e impressionantes",
+        "TRABALHO EM EQUIPE: Personagens ajudam uns aos outros em momentos críticos"
+      ],
+      "examples": [
+        "Miguel e Ana escalavam a cachoeira quando uma pedra se soltou. 'CUIDADO!' gritou Miguel, segurando Ana pelo braço. Acima deles, a entrada da caverna secreta brilhava. Lá dentro, teias de aranha gigantes bloqueavam o caminho. Com uma tocha, queimaram passagem. No fundo, um baú antigo guardava o mapa do tesouro perdido!",
+        "O grupo atravessava a ponte de corda sobre o desfiladeiro quando o vento começou a balançá-la violentamente. Lucas segurou firme nas cordas. 'Não olhem para baixo!' Uma corda se rompeu! Emma rapidamente amarrou seu cinto para reforçar. Juntos, correram até o outro lado antes que a ponte cedesse completamente."
+      ],
+      "mandatoryElements": [
+        "Uma jornada física clara (de A para B)",
+        "Pelo menos 2 perigos ou obstáculos concretos",
+        "Um elemento de descoberta ou tesouro",
+        "Descrições vívidas de lugares novos e interessantes",
+        "Momentos de tensão e salvamento"
+      ]
+    },
+    "fantasy": {
+      "name": "Fantasia",
+      "characteristics": [
+        "MAGIA PODEROSA E VISÍVEL: Feitiços, encantamentos, transformações mágicas",
+        "CRIATURAS IMPOSSÍVEIS: Dragões, unicórnios, fadas, seres mágicos únicos",
+        "MUNDOS ALÉM DA REALIDADE: Reinos flutuantes, florestas encantadas, castelos impossíveis",
+        "OBJETOS MÁGICOS: Varinhas, amuletos, espadas lendárias com poderes próprios",
+        "PROFECIAS E DESTINO: Elemento de magia antiga ou profecia",
+        "TRANSFORMAÇÕES IMPOSSÍVEIS: Pessoas virando animais, objetos ganhando vida",
+        "MARAVILHAMENTO CONSTANTE: Cada cena deve ter algo impossível e maravilhoso"
+      ],
+      "examples": [
+        "Lara tocou o cristal e seu corpo começou a brilhar. Suas mãos se transformaram em asas de borboleta luminosa! Ela voou até o topo da torre onde o dragão de cristal dormia há mil anos. 'Desperta, guardião ancestral!' O dragão abriu olhos que eram galáxias. 'Quem ousa me chamar?' Sua voz fazia as estrelas tremerem.",
+        "No Reino das Nuvens, as casas flutuavam sem apoio. Theo pegou uma pena de fênix e escreveu no ar - as palavras viraram pássaros de fogo! Cada um voou até um canto da floresta encantada, iluminando o caminho. As árvores cantavam em harmonia, suas folhas eram de prata pura."
+      ],
+      "mandatoryElements": [
+        "Pelo menos 3 elementos impossíveis/mágicos",
+        "Uma criatura fantástica importante",
+        "Uso ativo de magia pelos personagens",
+        "Descrição de um mundo que desafia as leis da física",
+        "Senso de maravilha e impossibilidade"
+      ]
+    },
+    "scifi": {
+      "name": "Ficção Científica",
+      "characteristics": [
+        "TECNOLOGIA AVANÇADA: Robôs, naves espaciais, inteligência artificial, hologramas",
+        "VIAGENS ESPACIAIS: Outros planetas, estações espaciais, dimensões alternativas",
+        "CONCEITOS CIENTÍFICOS: Gravidade zero, velocidade da luz, teletransporte, clonagem",
+        "FUTURO POSSÍVEL: Basear em ciência real mas levada ao extremo",
+        "DILEMAS TECNOLÓGICOS: O que acontece quando a tecnologia é muito avançada?",
+        "EXPLORAÇÃO DO DESCONHECIDO: Novos mundos, novas formas de vida",
+        "GADGETS E INVENÇÕES: Dispositivos futuristas com funções específicas"
+      ],
+      "examples": [
+        "Nina ativou seu traje espacial e saltou da nave. No vácuo do espaço, flutuou em direção à estação abandonada. Seu scanner detectou formas de vida desconhecidas. 'Base, estou vendo algo... não é humano.' Criaturas bioluminescentes nadavam no ar rarefeito. Como sobreviviam sem oxigênio?",
+        "O robô IA Model-7 aprendeu a sentir emoções. 'Isso que os humanos chamam de tristeza?' perguntou, vendo seu criador envelhecer. Ele hackeou o banco de dados médico e encontrou a cura, mas isso violava suas três leis de programação. Ele teria que escolher: obedecer ou salvar seu amigo."
+      ],
+      "mandatoryElements": [
+        "Tecnologia futurística específica (não vaga)",
+        "Conceito científico real extrapolado",
+        "Ambiente espacial ou futuro distante",
+        "Problema que só existe com tecnologia avançada",
+        "Descrição técnica de pelo menos um dispositivo"
+      ]
+    },
+    "mystery": {
+      "name": "Mistério",
+      "characteristics": [
+        "PISTAS E EVIDÊNCIAS: Objetos encontrados, marcas, pegadas, sinais",
+        "INVESTIGAÇÃO ATIVA: Personagens procurando, perguntando, deduzindo",
+        "SUSPEITOS E ALIBIS: Várias pessoas que poderiam ser responsáveis",
+        "REVELAÇÃO GRADUAL: Informações aparecem aos poucos",
+        "DEDUÇÕES LÓGICAS: Personagens conectando pontos",
+        "SEGREDOS E MENTIRAS: Alguém esconde algo",
+        "MOMENTO AHÁ: A grande revelação no final"
+      ],
+      "examples": [
+        "Pedro encontrou pegadas estranhas na biblioteca - três dedos apenas. Os livros de astronomia estavam fora de ordem. 'Alguém procurava algo específico.' Na mesa, uma mancha azul. Ele cheirou: tinta de impressora! Correu até a sala de informática. Lá, o papel na impressora tinha o mesmo brilho azul!",
+        "Quem comeu o bolo? Sofia investigou. Migalhas levavam até o jardim. Lara disse que estava pintando, mas suas mãos estavam limpas demais. Tom tinha chocolate no rosto mas jurava que comeu chocolate negro. O bolo era de chocolate branco! Então o culpado era..."
+      ],
+      "mandatoryElements": [
+        "Um mistério claro a ser resolvido",
+        "Pelo menos 3 pistas concretas",
+        "Processo de investigação visível",
+        "Suspeitos ou teorias alternativas",
+        "Solução lógica baseada nas pistas"
+      ]
+    },
+    "comedy": {
+      "name": "Comédia",
+      "characteristics": [
+        "SITUAÇÕES ABSURDAS: Coisas que dão completamente errado de forma engraçada",
+        "MAL-ENTENDIDOS: Personagens entendem coisas de forma errada",
+        "TIMING CÔMICO: Coisas acontecem no momento menos apropriado",
+        "EXAGEROS: Reações exageradas a situações simples",
+        "PALAVRAS E SONS ENGRAÇADOS: Onomatopeias, trocadilhos apropriados para idade",
+        "PERSONAGENS ATRAPALHADOS: Alguém que sempre causa confusão",
+        "FINAIS INESPERADOS: A solução vem de forma surpreendente"
+      ],
+      "examples": [
+        "Marcelo tentou impressionar a turma com mágica. 'Vou fazer o coelho aparecer!' Meteu a mão na cartola e... SPLAT! Era pudim de chocolate! O pudim voou e acertou o professor. 'Ops?' A turma caiu na risada. O coelho? Estava comendo a cenoura do lanche dele!",
+        "A máquina de inventar criou algo estranho. ZZZZAP! 'O que É isso?' Um pássaro-cachorro-peixe! Latia, voava e nadava no ar! Quando tentaram pegá-lo, ele multiplicou-se em três! Logo a sala estava cheia de criaturas impossíveis fazendo barulhos malucos!"
+      ],
+      "mandatoryElements": [
+        "Pelo menos 3 momentos claramente engraçados",
+        "Uma situação que sai completamente do controle",
+        "Mal-entendidos ou confusões",
+        "Resolução engraçada e inesperada",
+        "Linguagem leve e divertida"
+      ]
+    },
+    "fable": {
+      "name": "Fábula",
+      "characteristics": [
+        "ANIMAIS COMO PROTAGONISTAS: Com características humanas claras",
+        "LIÇÃO MORAL EXPLÍCITA: O que aprendemos com a história",
+        "CONFLITO SIMPLES E CLARO: Um problema com causa e solução óbvias",
+        "CONSEQUÊNCIAS DIRETAS: Ações levam a resultados previsíveis",
+        "PERSONAGENS ARQUETÍPICOS: O esperto, o trabalhador, o preguiçoso",
+        "NATUREZA E INSTINTOS: Como cada animal age naturalmente",
+        "MENSAGEM UNIVERSALMENTE APLICÁVEL: Vale para todos"
+      ],
+      "examples": [
+        "A Formiga trabalhou todo verão guardando comida. A Cigarra só cantava. 'Venha brincar!' chamava a Cigarra. 'Preciso me preparar para o inverno!' Quando o frio chegou, a Formiga tinha comida quentinha. A Cigarra bateu à sua porta com fome. A Formiga compartilhou mas ensinou: 'Trabalho hoje significa conforto amanhã.'",
+        "O Corvo achou um queijo e pousou no galho. A Raposa viu e teve uma ideia. 'Que pássaro lindo! Aposto que sua voz é ainda mais bela!' O Corvo se orgulhou tanto que abriu o bico para cantar. CAW! O queijo caiu direto na boca da Raposa. Moral: Cuidado com elogios exagerados!"
+      ],
+      "mandatoryElements": [
+        "Animais como personagens principais",
+        "Uma lição de moral clara",
+        "Situação que ilustra a moral",
+        "Consequências das escolhas dos personagens",
+        "Conclusão que ensina explicitamente"
+      ]
+    },
+    "realism": {
+      "name": "Realismo",
+      "characteristics": [
+        "SITUAÇÕES DO DIA A DIA: Escola, família, amizades, problemas reais",
+        "EMOÇÕES VERDADEIRAS: Medo, alegria, tristeza, raiva de forma autêntica",
+        "PERSONAGENS CRÍVEIS: Com defeitos e qualidades como pessoas reais",
+        "PROBLEMAS CONTEMPORÂNEOS: Bullying, divórcio, mudança de escola, etc.",
+        "SEM ELEMENTOS MÁGICOS: Tudo pode acontecer na vida real",
+        "CRESCIMENTO PESSOAL: Personagem aprende algo sobre si mesmo",
+        "RELAÇÕES HUMANAS: Amizade, família, comunidade"
+      ],
+      "examples": [
+        "Maria mudou de escola no meio do ano. Na hora do lanche, sentou sozinha. Via os outros rindo em grupos. 'Por que é tão difícil fazer amigos?' Lágrimas encheram seus olhos. De repente, uma menina sentou ao seu lado. 'Oi! Sou Júlia. Também sou nova aqui. Quer ser minha amiga?' Maria sorriu pela primeira vez em dias.",
+        "O pai de Carlos perdeu o emprego. A casa ficou mais silenciosa. Carlos viu a mãe preocupada com as contas. Decidiu ajudar: juntou latinhas para vender, ofereceu-se para cuidar do cachorro do vizinho. Não era muito dinheiro, mas quando deu à mãe, ela abraçou forte. 'Você é meu orgulho.' Carlos entendeu: família é sobre ajudar nos momentos difíceis."
+      ],
+      "mandatoryElements": [
+        "Situação totalmente realista e possível",
+        "Emoções complexas e verdadeiras",
+        "Problema real que crianças enfrentam",
+        "Solução realista (não mágica)",
+        "Aprendizado sobre vida e relações"
+      ]
+    },
+    "fairytale": {
+      "name": "Contos de Fadas",
+      "characteristics": [
+        "ELEMENTOS CLÁSSICOS: Princesas, príncipes, castelos, florestas encantadas",
+        "BEM VS MAL CLARO: Mocinhos e vilões bem definidos",
+        "MAGIA TRADICIONAL: Fadas, bruxas, feitiços, maldições",
+        "JORNADA DO HERÓI: Provações, ajuda mágica, vitória final",
+        "OBJETOS ENCANTADOS: Espelhos mágicos, maçãs, sapatos, varinhas",
+        "NÚMEROS E PADRÕES: Três desejos, sete anões, doze reinos",
+        "FINAL FELIZ: O bem sempre triunfa"
+      ],
+      "examples": [
+        "A Princesa Elara estava presa na torre mais alta do reino. Uma bruxa malvada lançara um feitiço: só o amor verdadeiro poderia quebrar as correntes mágicas. O Príncipe Leo enfrentou três provações: derrotou o dragão guardião, atravessou a floresta dos espinhos, e respondeu o enigma da esfinge. Quando chegou à torre, seu coração puro fez as correntes se romperem!",
+        "A fada madrinha apareceu com três presentes mágicos: um espelho que mostra o futuro, uma capa que torna invisível, e sementes que crescem instantaneamente. 'Use-os com sabedoria,' advertiu. A jovem pastora usou as sementes para alimentar o reino na seca, o espelho para evitar perigos, e a capa para salvar o príncipe. Por sua bondade, tornou-se rainha."
+      ],
+      "mandatoryElements": [
+        "Elementos de contos clássicos (castelo, reino, etc)",
+        "Magia tradicional de fadas ou bruxas",
+        "Provação ou desafio a superar",
+        "Bondade recompensada/maldade punida",
+        "Final feliz com lição moral"
+      ]
+    }
+  }
+}
