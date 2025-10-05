@@ -1,13 +1,16 @@
-import { BookOpen, History } from "lucide-react";
+import { BookOpen, History, LogOut } from "lucide-react";
 import { Button } from "./ui/button";
+import { Badge } from "./ui/badge";
 
 interface HeaderProps {
   onHistoryClick: () => void;
   onNewStory: () => void;
   hasStory: boolean;
+  childName?: string;
+  onLogout?: () => void;
 }
 
-export default function Header({ onHistoryClick, onNewStory, hasStory }: HeaderProps) {
+export default function Header({ onHistoryClick, onNewStory, hasStory, childName, onLogout }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 md:h-20 items-center justify-between px-4 md:px-6">
@@ -20,7 +23,12 @@ export default function Header({ onHistoryClick, onNewStory, hasStory }: HeaderP
           </h1>
         </div>
         
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 md:gap-3">
+          {childName && (
+            <Badge variant="secondary" className="hidden sm:flex px-3 py-1.5" data-testid="badge-child-name">
+              👋 Olá, {childName}!
+            </Badge>
+          )}
           {hasStory && (
             <Button
               variant="ghost"
@@ -40,6 +48,16 @@ export default function Header({ onHistoryClick, onNewStory, hasStory }: HeaderP
           >
             <History className="w-5 h-5" />
           </Button>
+          {onLogout && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onLogout}
+              data-testid="button-logout"
+            >
+              <LogOut className="w-5 h-5" />
+            </Button>
+          )}
         </div>
       </div>
     </header>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import GenreSelector, { Genre } from "@/components/GenreSelector";
 import ThemeInput from "@/components/ThemeInput";
@@ -7,6 +7,8 @@ import LearningSection from "@/components/LearningSection";
 import QuestionCard from "@/components/QuestionCard";
 import StarRating from "@/components/StarRating";
 import HistoryModal, { StoryHistory } from "@/components/HistoryModal";
+import LoginPage from "@/components/LoginPage";
+import OnboardingQuestionnaire from "@/components/OnboardingQuestionnaire";
 
 //todo: remove mock functionality
 const mockStoryData = {
@@ -53,7 +55,17 @@ const mockHistory: StoryHistory[] = [
   }
 ];
 
+interface OnboardingData {
+  childName: string;
+  age: string;
+  favoriteSubjects: string[];
+  readingLevel: string;
+}
+
 export default function Home() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(false);
+  const [onboardingData, setOnboardingData] = useState<OnboardingData | null>(null);
   const [selectedGenre, setSelectedGenre] = useState<Genre | null>(null);
   const [theme, setTheme] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
@@ -61,6 +73,15 @@ export default function Home() {
   const [rating, setRating] = useState(0);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [history] = useState<StoryHistory[]>(mockHistory);
+
+  //todo: remove mock functionality - load from actual storage
+  useEffect(() => {
+    const savedOnboarding = localStorage.getItem("onboardingData");
+    if (savedOnboarding) {
+      setOnboardingData(JSON.parse(savedOnboarding));
+      setHasCompletedOnboarding(true);
+    }
+  }, []);
 
   const handleGenerateStory = () => {
     if (!selectedGenre || !theme.trim()) return;
@@ -92,12 +113,45 @@ export default function Home() {
     setRating(5);
   };
 
+  const handleLogin = () => {
+    console.log("Login triggered");
+    //todo: remove mock functionality - implement Replit Auth
+    setIsLoggedIn(true);
+  };
+
+  const handleLogout = () => {
+    console.log("Logout triggered");
+    setIsLoggedIn(false);
+    setHasCompletedOnboarding(false);
+    setOnboardingData(null);
+    setHasStory(false);
+    localStorage.removeItem("onboardingData");
+  };
+
+  const handleOnboardingComplete = (data: OnboardingData) => {
+    console.log("Onboarding complete:", data);
+    setOnboardingData(data);
+    setHasCompletedOnboarding(true);
+    //todo: remove mock functionality - save to backend
+    localStorage.setItem("onboardingData", JSON.stringify(data));
+  };
+
+  if (!isLoggedIn) {
+    return <LoginPage onLogin={handleLogin} />;
+  }
+
+  if (!hasCompletedOnboarding) {
+    return <OnboardingQuestionnaire onComplete={handleOnboardingComplete} />;
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <Header 
         onHistoryClick={() => setHistoryOpen(true)}
         onNewStory={handleNewStory}
         hasStory={hasStory}
+        childName={onboardingData?.childName}
+        onLogout={handleLogout}
       />
       
       <main className="container mx-auto px-4 md:px-6 py-8 md:py-12 space-y-8 md:space-y-12">
@@ -106,7 +160,7 @@ export default function Home() {
             <section className="max-w-6xl mx-auto">
               <div className="text-center mb-8 md:mb-12">
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground mb-4">
-                  Bem-vindo ao Mundo das Histórias! 📚✨
+                  Olá, {onboardingData?.childName}! 📚✨
                 </h2>
                 <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
                   Escolha um gênero, digite um tema e veja a mágica acontecer!

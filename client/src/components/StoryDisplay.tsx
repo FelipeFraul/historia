@@ -1,6 +1,6 @@
 import { Card } from "./ui/card";
 import { Genre } from "./GenreSelector";
-import { Compass, Sparkles, Rocket, Search, Smile, Dog, Home, Crown } from "lucide-react";
+import { Compass, Sparkles, Rocket, Search, Smile, Dog, Home, Crown, BookText } from "lucide-react";
 
 interface StoryDisplayProps {
   story: string;
@@ -17,6 +17,7 @@ const genreIcons = {
   fable: Dog,
   realism: Home,
   fairytale: Crown,
+  manga: BookText,
 };
 
 const genreColors = {
@@ -28,6 +29,7 @@ const genreColors = {
   fable: "genre-fable",
   realism: "genre-realism",
   fairytale: "genre-fairytale",
+  manga: "genre-manga",
 };
 
 export default function StoryDisplay({ story, theme, genre }: StoryDisplayProps) {

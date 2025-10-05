@@ -25,6 +25,7 @@ export default {
           fable: "hsl(var(--genre-fable) / <alpha-value>)",
           realism: "hsl(var(--genre-realism) / <alpha-value>)",
           fairytale: "hsl(var(--genre-fairytale) / <alpha-value>)",
+          manga: "hsl(var(--genre-manga) / <alpha-value>)",
         },
         card: {
           DEFAULT: "hsl(var(--card) / <alpha-value>)",

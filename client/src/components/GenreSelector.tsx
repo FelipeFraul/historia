@@ -1,6 +1,6 @@
-import { Compass, Sparkles, Rocket, Search, Smile, Dog, Home, Crown } from "lucide-react";
+import { Compass, Sparkles, Rocket, Search, Smile, Dog, Home, Crown, BookText } from "lucide-react";
 
-export type Genre = "adventure" | "fantasy" | "scifi" | "mystery" | "comedy" | "fable" | "realism" | "fairytale";
+export type Genre = "adventure" | "fantasy" | "scifi" | "mystery" | "comedy" | "fable" | "realism" | "fairytale" | "manga";
 
 interface GenreSelectorProps {
   selectedGenre: Genre | null;
@@ -16,6 +16,7 @@ const genres: { id: Genre; name: string; icon: typeof Compass; color: string }[]
   { id: "fable", name: "Fábula", icon: Dog, color: "genre-fable" },
   { id: "realism", name: "Realismo", icon: Home, color: "genre-realism" },
   { id: "fairytale", name: "Contos de Fadas", icon: Crown, color: "genre-fairytale" },
+  { id: "manga", name: "Mangá", icon: BookText, color: "genre-manga" },
 ];
 
 export default function GenreSelector({ selectedGenre, onSelectGenre }: GenreSelectorProps) {
@@ -24,7 +25,7 @@ export default function GenreSelector({ selectedGenre, onSelectGenre }: GenreSel
       <h2 className="text-xl md:text-2xl font-display font-bold text-foreground mb-4 text-center">
         Escolha seu gênero favorito
       </h2>
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3 md:gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9 gap-3 md:gap-4">
         {genres.map((genre) => {
           const Icon = genre.icon;
           const isSelected = selectedGenre === genre.id;
