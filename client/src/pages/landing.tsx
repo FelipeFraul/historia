@@ -1,5 +1,18 @@
 import { useEffect, useRef } from "react";
-import { LogIn, UserPlus, Sparkles, BookOpen, Heart, Wand2, Play, Facebook, Twitter, Youtube, Star, Clock } from "lucide-react";
+import {
+  LogIn,
+  UserPlus,
+  Sparkles,
+  BookOpen,
+  Heart,
+  Wand2,
+  Play,
+  Facebook,
+  Twitter,
+  Youtube,
+  Star,
+  Clock,
+} from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,6 +23,7 @@ import presentationImage from "@assets/stock_images/storytelling_imagina_e1e0d86
 import purposeImage from "@assets/stock_images/children_reading_boo_baa59212.jpg";
 import techImage from "@assets/stock_images/education_technology_60a256c7.jpg";
 import finalImage from "@assets/stock_images/children_reading_boo_e5c485b8.jpg";
+import heroGirlImage from "@assets/b1c4bbac-f6c3-43a4-a10e-3f538c92d272_1759707915912.png";
 
 export default function Landing() {
   const parallaxRef = useRef<HTMLDivElement>(null);
@@ -18,8 +32,8 @@ export default function Landing() {
   useEffect(() => {
     const handleScroll = () => {
       const scrolled = window.scrollY;
-      const parallaxElements = document.querySelectorAll('.parallax-element');
-      
+      const parallaxElements = document.querySelectorAll(".parallax-element");
+
       parallaxElements.forEach((element, index) => {
         const speed = 0.3 + (index % 4) * 0.15;
         const yPos = scrolled * speed;
@@ -27,61 +41,86 @@ export default function Landing() {
       });
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleLogin = () => {
-    setLocation('/login');
+    setLocation("/login");
   };
 
   const handleSignup = () => {
-    setLocation('/signup');
+    setLocation("/signup");
   };
 
   return (
-    <div ref={parallaxRef} className="min-h-screen overflow-hidden relative bg-gray-50">
+    <div
+      ref={parallaxRef}
+      className="min-h-screen overflow-hidden relative bg-gray-50"
+    >
       {/* Decorative Parallax Elements - SVG shapes */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         {/* Purple circle */}
         <div className="parallax-element absolute top-20 -left-20 w-64 h-64 bg-purple-200/30 rounded-full blur-3xl" />
-        
+
         {/* Orange blob */}
         <div className="parallax-element absolute top-40 right-10 w-80 h-80 bg-orange-200/30 rounded-full blur-3xl" />
-        
+
         {/* Cyan shape */}
         <div className="parallax-element absolute top-[500px] left-1/4 w-56 h-56 bg-cyan-200/30 rounded-full blur-3xl" />
-        
+
         {/* Pink blob */}
         <div className="parallax-element absolute top-[800px] right-1/4 w-72 h-72 bg-pink-200/30 rounded-full blur-3xl" />
-        
+
         {/* Yellow shape */}
         <div className="parallax-element absolute top-[1200px] left-10 w-96 h-96 bg-yellow-200/30 rounded-full blur-3xl" />
-        
+
         {/* Blue circle */}
         <div className="parallax-element absolute top-[1600px] right-20 w-64 h-64 bg-blue-200/30 rounded-full blur-3xl" />
-        
+
         {/* Green blob */}
         <div className="parallax-element absolute top-[2000px] left-1/3 w-80 h-80 bg-green-200/30 rounded-full blur-3xl" />
 
         {/* SVG Geometric Shapes */}
-        <svg className="parallax-element absolute top-60 right-1/3 w-24 h-24 text-purple-300/40" viewBox="0 0 100 100">
+        <svg
+          className="parallax-element absolute top-60 right-1/3 w-24 h-24 text-purple-300/40"
+          viewBox="0 0 100 100"
+        >
           <circle cx="50" cy="50" r="40" fill="currentColor" />
         </svg>
-        
-        <svg className="parallax-element absolute top-[700px] left-20 w-32 h-32 text-orange-300/40" viewBox="0 0 100 100">
+
+        <svg
+          className="parallax-element absolute top-[700px] left-20 w-32 h-32 text-orange-300/40"
+          viewBox="0 0 100 100"
+        >
           <polygon points="50,10 90,90 10,90" fill="currentColor" />
         </svg>
-        
-        <svg className="parallax-element absolute top-[1000px] right-16 w-28 h-28 text-cyan-300/40" viewBox="0 0 100 100">
-          <rect x="20" y="20" width="60" height="60" fill="currentColor" rx="10" />
+
+        <svg
+          className="parallax-element absolute top-[1000px] right-16 w-28 h-28 text-cyan-300/40"
+          viewBox="0 0 100 100"
+        >
+          <rect
+            x="20"
+            y="20"
+            width="60"
+            height="60"
+            fill="currentColor"
+            rx="10"
+          />
         </svg>
-        
-        <svg className="parallax-element absolute top-[1400px] left-1/2 w-20 h-20 text-pink-300/40" viewBox="0 0 100 100">
+
+        <svg
+          className="parallax-element absolute top-[1400px] left-1/2 w-20 h-20 text-pink-300/40"
+          viewBox="0 0 100 100"
+        >
           <polygon points="50,20 80,80 20,80" fill="currentColor" />
         </svg>
-        
-        <svg className="parallax-element absolute top-[1800px] right-1/3 w-36 h-36 text-yellow-300/40" viewBox="0 0 100 100">
+
+        <svg
+          className="parallax-element absolute top-[1800px] right-1/3 w-36 h-36 text-yellow-300/40"
+          viewBox="0 0 100 100"
+        >
           <circle cx="50" cy="50" r="35" fill="currentColor" />
         </svg>
       </div>
@@ -92,28 +131,62 @@ export default function Landing() {
         <header className="relative z-20 container mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <div className="text-white font-black text-3xl md:text-4xl tracking-tight" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+            <div
+              className="text-white font-black text-3xl md:text-4xl tracking-tight"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
+            >
               HISTOR<span className="text-cyan-300">IA</span>
             </div>
 
             {/* Navigation */}
             <nav className="hidden md:flex items-center gap-8 text-white font-bold text-sm">
-              <a href="#" className="hover:opacity-80 transition-opacity">HOME</a>
-              <a href="#apresentacao" className="hover:opacity-80 transition-opacity">APRESENTAÇÃO</a>
-              <a href="#proposito" className="hover:opacity-80 transition-opacity">PROPÓSITO</a>
-              <a href="#como-funciona" className="hover:opacity-80 transition-opacity">COMO FUNCIONA</a>
-              <a href="#comece" className="hover:opacity-80 transition-opacity">COMECE AGORA</a>
+              <a href="#" className="hover:opacity-80 transition-opacity">
+                HOME
+              </a>
+              <a
+                href="#apresentacao"
+                className="hover:opacity-80 transition-opacity"
+              >
+                APRESENTAÇÃO
+              </a>
+              <a
+                href="#proposito"
+                className="hover:opacity-80 transition-opacity"
+              >
+                PROPÓSITO
+              </a>
+              <a
+                href="#como-funciona"
+                className="hover:opacity-80 transition-opacity"
+              >
+                COMO FUNCIONA
+              </a>
+              <a href="#comece" className="hover:opacity-80 transition-opacity">
+                COMECE AGORA
+              </a>
             </nav>
 
             {/* Social Icons */}
             <div className="flex items-center gap-3">
-              <button className="w-11 h-11 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform" data-testid="button-facebook">
-                <Facebook className="w-5 h-5 text-sky-500" fill="currentColor" />
+              <button
+                className="w-11 h-11 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform"
+                data-testid="button-facebook"
+              >
+                <Facebook
+                  className="w-5 h-5 text-sky-500"
+                  fill="currentColor"
+                />
               </button>
-              <button className="w-11 h-11 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform" data-testid="button-twitter">
+              <button
+                className="w-11 h-11 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform"
+                data-testid="button-twitter"
+              >
                 <Twitter className="w-5 h-5 text-sky-500" fill="currentColor" />
               </button>
-              <button className="w-11 h-11 rounded-full bg-red-500 flex items-center justify-center hover:scale-110 transition-transform" data-testid="button-youtube">
+              <button
+                className="w-11 h-11 rounded-full bg-red-500 flex items-center justify-center hover:scale-110 transition-transform"
+                data-testid="button-youtube"
+              >
                 <Youtube className="w-5 h-5 text-white" fill="currentColor" />
               </button>
             </div>
@@ -122,28 +195,39 @@ export default function Landing() {
 
         {/* Hero Content */}
         <div className="container mx-auto px-6 py-12 relative z-10">
-          <div className="flex items-center min-h-[600px]">
+          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
             {/* Left-aligned Title */}
-            <div className="text-left space-y-8 max-w-4xl">
-              <h1 className="font-black text-white" style={{ fontFamily: 'Fredoka, sans-serif', fontSize: '6rem', lineHeight: '1' }}>
-                APRENDER<br />NUNCA FOI<br />TÃO DIVERTIDO
+            <div className="text-left space-y-8">
+              <h1
+                className="font-black text-white"
+                style={{
+                  fontFamily: "Fredoka, sans-serif",
+                  fontSize: "6rem",
+                  lineHeight: "1",
+                }}
+              >
+                APRENDER
+                <br />
+                NUNCA FOI
+                <br />
+                TÃO DIVERTIDO
               </h1>
-              
+
               {/* Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 items-start mt-8">
-                <Button 
+                <Button
                   size="lg"
-                  className="text-lg px-12 py-6 w-full sm:w-auto bg-white hover:bg-gray-100 text-sky-500 shadow-lg rounded-full font-bold"
+                  className="text-lg px-12 py-6 w-full sm:w-auto bg-white hover:bg-orange-500 text-sky-400 shadow-lg rounded-full font-bold border-1 border-white"
                   onClick={handleLogin}
                   data-testid="button-login"
                 >
                   <LogIn className="mr-2 w-5 h-5" />
                   Entrar
                 </Button>
-                <Button 
+                <Button
                   size="lg"
                   variant="outline"
-                  className="text-lg px-12 py-6 w-full sm:w-auto border-2 border-white bg-transparent text-white hover:bg-white/10 shadow-lg rounded-full font-bold"
+                  className="text-lg px-12 py-6 w-full sm:w-auto border-2 border-white bg-transparent text-white hover:bg-orange-500 shadow-lg rounded-full font-bold"
                   onClick={handleSignup}
                   data-testid="button-signup"
                 >
@@ -153,16 +237,25 @@ export default function Landing() {
               </div>
             </div>
 
+            {/* Hero Image */}
+            <div className="flex justify-center md:justify-end">
+              <img 
+                src={heroGirlImage} 
+                alt="Criança feliz com celular" 
+                className="w-full max-w-md md:max-w-lg object-contain"
+              />
+            </div>
+
             {/* Decorative Elements */}
             <div className="absolute inset-0 pointer-events-none">
               {/* Cloud 1 */}
               <div className="absolute top-10 right-20 w-32 h-20 bg-white rounded-full opacity-90 blur-sm" />
               <div className="absolute top-14 right-24 w-24 h-16 bg-white rounded-full opacity-90 blur-sm" />
-              
+
               {/* Cloud 2 */}
               <div className="absolute bottom-60 left-20 w-28 h-18 bg-white rounded-full opacity-90 blur-sm" />
               <div className="absolute bottom-64 left-24 w-20 h-14 bg-white rounded-full opacity-90 blur-sm" />
-              
+
               {/* Cloud 3 */}
               <div className="absolute bottom-40 right-32 w-36 h-22 bg-white rounded-full opacity-90 blur-sm" />
               <div className="absolute bottom-44 right-38 w-28 h-18 bg-white rounded-full opacity-90 blur-sm" />
@@ -172,42 +265,58 @@ export default function Landing() {
       </section>
 
       {/* Apresentação Section */}
-      <section id="apresentacao" className="relative bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500 py-20 md:py-28">
+      <section
+        id="apresentacao"
+        className="relative bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500 py-20 md:py-28"
+      >
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0">
             <div className="grid md:grid-cols-2 gap-0">
               <div className="relative h-64 md:h-auto overflow-hidden">
-                <img 
-                  src={presentationImage} 
-                  alt="Contação de histórias" 
+                <img
+                  src={presentationImage}
+                  alt="Contação de histórias"
                   className="w-full h-full object-cover"
                 />
               </div>
-              
+
               <div className="p-8 md:p-12">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
                     <Sparkles className="w-9 h-9 text-white" />
                   </div>
-                  <h2 
+                  <h2
                     className="text-3xl md:text-5xl font-bold text-gray-800"
-                    style={{ fontFamily: 'Fredoka, sans-serif' }}
+                    style={{ fontFamily: "Fredoka, sans-serif" }}
                   >
                     Apresentação
                   </h2>
                 </div>
 
-                <div className="space-y-5 text-base md:text-lg text-gray-700 leading-relaxed" style={{ fontFamily: 'Nunito, sans-serif' }}>
+                <div
+                  className="space-y-5 text-base md:text-lg text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
                   <p>
-                    O histórIa é um espaço onde cada aprendizado começa com uma história.
-                    Aqui, o que você quiser entender — matemática, ciências, sentimentos ou o mundo — vira uma aventura feita sob medida para você.
+                    O histórIa é um espaço onde cada aprendizado começa com uma
+                    história. Aqui, o que você quiser entender — matemática,
+                    ciências, sentimentos ou o mundo — vira uma aventura feita
+                    sob medida para você.
                   </p>
                   <p>
-                    Você só precisa escrever um tema. Pode ser algo como <strong>planetas</strong>, <strong>amizade</strong>, <strong>floresta amazônica</strong>, <strong>frações</strong>, <strong>dinossauros</strong>, <strong>paciência</strong> ou qualquer outro assunto que desperte curiosidade.
+                    Você só precisa escrever um tema. Pode ser algo como{" "}
+                    <strong>planetas</strong>, <strong>amizade</strong>,{" "}
+                    <strong>floresta amazônica</strong>,{" "}
+                    <strong>frações</strong>, <strong>dinossauros</strong>,{" "}
+                    <strong>paciência</strong> ou qualquer outro assunto que
+                    desperte curiosidade.
                   </p>
                   <p>
-                    A inteligência do histórIa transforma esse tema em uma narrativa única, com personagens, descobertas e lições escondidas nas entrelinhas.
-                    Cada história termina com <strong>10 perguntas especiais</strong> para pensar, imaginar e aprender de verdade.
+                    A inteligência do histórIa transforma esse tema em uma
+                    narrativa única, com personagens, descobertas e lições
+                    escondidas nas entrelinhas. Cada história termina com{" "}
+                    <strong>10 perguntas especiais</strong> para pensar,
+                    imaginar e aprender de verdade.
                   </p>
                 </div>
               </div>
@@ -217,7 +326,10 @@ export default function Landing() {
       </section>
 
       {/* Propósito Section */}
-      <section id="proposito" className="relative bg-gradient-to-br from-cyan-500 via-blue-500 to-cyan-600 py-20 md:py-28">
+      <section
+        id="proposito"
+        className="relative bg-gradient-to-br from-cyan-500 via-blue-500 to-cyan-600 py-20 md:py-28"
+      >
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0">
             <div className="grid md:grid-cols-2 gap-0">
@@ -226,29 +338,35 @@ export default function Landing() {
                   <div className="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
                     <Heart className="w-9 h-9 text-white" />
                   </div>
-                  <h2 
+                  <h2
                     className="text-3xl md:text-5xl font-bold text-gray-800"
-                    style={{ fontFamily: 'Fredoka, sans-serif' }}
+                    style={{ fontFamily: "Fredoka, sans-serif" }}
                   >
                     Propósito
                   </h2>
                 </div>
 
-                <div className="space-y-5 text-base md:text-lg text-gray-700 leading-relaxed" style={{ fontFamily: 'Nunito, sans-serif' }}>
+                <div
+                  className="space-y-5 text-base md:text-lg text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
                   <p>
-                    Aprender por meio de histórias faz o conhecimento ganhar vida.
-                    Cada texto é criado com cuidado para usar palavras simples, frases leves e emoções que ajudam você a entender o que está lendo — sem precisar decorar.
+                    Aprender por meio de histórias faz o conhecimento ganhar
+                    vida. Cada texto é criado com cuidado para usar palavras
+                    simples, frases leves e emoções que ajudam você a entender o
+                    que está lendo — sem precisar decorar.
                   </p>
                   <p>
-                    O objetivo é que cada história desperte perguntas, e cada pergunta desperte um novo olhar sobre o mundo.
+                    O objetivo é que cada história desperte perguntas, e cada
+                    pergunta desperte um novo olhar sobre o mundo.
                   </p>
                 </div>
               </div>
 
               <div className="relative h-64 md:h-auto overflow-hidden order-1 md:order-2">
-                <img 
-                  src={purposeImage} 
-                  alt="Aprendizado com propósito" 
+                <img
+                  src={purposeImage}
+                  alt="Aprendizado com propósito"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -258,16 +376,19 @@ export default function Landing() {
       </section>
 
       {/* Como Funciona Section */}
-      <section id="como-funciona" className="relative bg-gradient-to-br from-pink-500 via-purple-500 to-pink-600 py-20 md:py-28">
+      <section
+        id="como-funciona"
+        className="relative bg-gradient-to-br from-pink-500 via-purple-500 to-pink-600 py-20 md:py-28"
+      >
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 p-8 md:p-12">
             <div className="flex items-center gap-4 mb-8">
               <div className="w-16 h-16 bg-gradient-to-br from-pink-400 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
                 <Wand2 className="w-9 h-9 text-white" />
               </div>
-              <h2 
+              <h2
                 className="text-3xl md:text-5xl font-bold text-gray-800"
-                style={{ fontFamily: 'Fredoka, sans-serif' }}
+                style={{ fontFamily: "Fredoka, sans-serif" }}
               >
                 Como funciona
               </h2>
@@ -275,9 +396,9 @@ export default function Landing() {
 
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               <div className="relative h-64 md:h-80 overflow-hidden rounded-2xl shadow-lg">
-                <img 
-                  src={techImage} 
-                  alt="Tecnologia educacional" 
+                <img
+                  src={techImage}
+                  alt="Tecnologia educacional"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -289,7 +410,10 @@ export default function Landing() {
                     <div className="flex-shrink-0 w-11 h-11 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md">
                       1
                     </div>
-                    <p className="text-base md:text-lg text-gray-800 leading-relaxed font-medium" style={{ fontFamily: 'Nunito, sans-serif' }}>
+                    <p
+                      className="text-base md:text-lg text-gray-800 leading-relaxed font-medium"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
                       Digite um tema no campo abaixo.
                     </p>
                   </div>
@@ -301,7 +425,10 @@ export default function Landing() {
                     <div className="flex-shrink-0 w-11 h-11 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md">
                       2
                     </div>
-                    <p className="text-base md:text-lg text-gray-800 leading-relaxed font-medium" style={{ fontFamily: 'Nunito, sans-serif' }}>
+                    <p
+                      className="text-base md:text-lg text-gray-800 leading-relaxed font-medium"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
                       Espere alguns segundos.
                     </p>
                   </div>
@@ -313,7 +440,10 @@ export default function Landing() {
                     <div className="flex-shrink-0 w-11 h-11 bg-gradient-to-br from-orange-500 to-yellow-600 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md">
                       3
                     </div>
-                    <p className="text-base md:text-lg text-gray-800 leading-relaxed font-medium" style={{ fontFamily: 'Nunito, sans-serif' }}>
+                    <p
+                      className="text-base md:text-lg text-gray-800 leading-relaxed font-medium"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
                       Leia sua história e responda às perguntas.
                     </p>
                   </div>
@@ -325,8 +455,12 @@ export default function Landing() {
                     <div className="flex-shrink-0 w-11 h-11 bg-gradient-to-br from-green-500 to-cyan-600 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md">
                       4
                     </div>
-                    <p className="text-base md:text-lg text-gray-800 leading-relaxed font-medium" style={{ fontFamily: 'Nunito, sans-serif' }}>
-                      Se quiser, peça uma nova história sobre o mesmo tema — a cada vez ela será diferente.
+                    <p
+                      className="text-base md:text-lg text-gray-800 leading-relaxed font-medium"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Se quiser, peça uma nova história sobre o mesmo tema — a
+                      cada vez ela será diferente.
                     </p>
                   </div>
                 </Card>
@@ -337,33 +471,39 @@ export default function Landing() {
       </section>
 
       {/* Final Message Section */}
-      <section id="comece" className="relative bg-gradient-to-br from-green-500 via-yellow-500 to-green-600 py-20 md:py-28">
+      <section
+        id="comece"
+        className="relative bg-gradient-to-br from-green-500 via-yellow-500 to-green-600 py-20 md:py-28"
+      >
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 overflow-hidden">
             <div className="relative h-72 md:h-96 overflow-hidden">
-              <img 
-                src={finalImage} 
-                alt="Crianças felizes aprendendo" 
+              <img
+                src={finalImage}
+                alt="Crianças felizes aprendendo"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-purple-900/80 via-purple-900/40 to-transparent" />
             </div>
 
             <div className="p-8 md:p-12 text-center">
-              <div className="space-y-5 text-lg md:text-2xl text-gray-800 leading-relaxed font-semibold" style={{ fontFamily: 'Nunito, sans-serif' }}>
-                <p>
-                  Todo conhecimento pode ser contado como uma boa história.
-                </p>
-                <p>
-                  E toda boa história pode te ensinar algo novo.
-                </p>
-                <p className="text-2xl md:text-4xl font-bold mt-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-                  Escreva seu tema e descubra o que o histórIa vai te contar hoje.
+              <div
+                className="space-y-5 text-lg md:text-2xl text-gray-800 leading-relaxed font-semibold"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                <p>Todo conhecimento pode ser contado como uma boa história.</p>
+                <p>E toda boa história pode te ensinar algo novo.</p>
+                <p
+                  className="text-2xl md:text-4xl font-bold mt-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent"
+                  style={{ fontFamily: "Fredoka, sans-serif" }}
+                >
+                  Escreva seu tema e descubra o que o histórIa vai te contar
+                  hoje.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-10">
-                <Button 
+                <Button
                   size="lg"
                   className="text-xl px-12 py-7 w-full sm:w-auto bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-xl transform hover:scale-105 transition-all"
                   onClick={handleLogin}
@@ -380,8 +520,12 @@ export default function Landing() {
 
       {/* Footer */}
       <footer className="bg-gradient-to-r from-purple-600 to-pink-600 py-8 text-center">
-        <p className="text-white text-base md:text-lg font-medium" style={{ fontFamily: 'Nunito, sans-serif' }}>
-          © 2025 HISTOR <span className="text-cyan-300">IA</span> — Aprender com histórias feitas para você ✨
+        <p
+          className="text-white text-base md:text-lg font-medium"
+          style={{ fontFamily: "Nunito, sans-serif" }}
+        >
+          © 2025 HISTOR <span className="text-cyan-300">IA</span> — Aprender
+          com histórias feitas para você ✨
         </p>
       </footer>
     </div>
