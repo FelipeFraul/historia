@@ -238,11 +238,11 @@ export default function Landing() {
             </div>
 
             {/* Hero Image */}
-            <div className="flex justify-center md:justify-end">
+            <div className="flex justify-center md:justify-end items-end self-end">
               <img 
                 src={heroGirlImage} 
                 alt="Criança feliz com celular" 
-                className="w-full max-w-md md:max-w-lg object-contain"
+                className="w-full max-w-lg md:max-w-2xl object-contain"
               />
             </div>
 
