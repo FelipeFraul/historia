@@ -125,7 +125,7 @@ export default function Landing() {
           <div className="flex items-center min-h-[600px]">
             {/* Left-aligned Title */}
             <div className="text-left space-y-8 max-w-4xl">
-              <h1 className="font-black text-white" style={{ fontFamily: 'Fredoka, sans-serif', fontSize: '6rem', lineHeight: '1rem' }}>
+              <h1 className="font-black text-white leading-tight" style={{ fontFamily: 'Fredoka, sans-serif', fontSize: '6rem' }}>
                 APRENDER<br />NUNCA FOI<br />TÃO DIVERTIDO
               </h1>
             </div>
