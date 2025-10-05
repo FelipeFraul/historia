@@ -87,7 +87,7 @@ export default function Landing() {
       </div>
 
       {/* Hero Section - FUNTYX Style */}
-      <section className="relative bg-gradient-to-br from-sky-400 to-sky-500 min-h-screen overflow-hidden">
+      <section className="relative bg-gradient-to-br from-sky-400 to-sky-500 pb-40 overflow-hidden">
         {/* Header */}
         <header className="relative z-20 container mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
@@ -121,7 +121,7 @@ export default function Landing() {
 
         {/* Hero Content */}
         <div className="container mx-auto px-6 py-12 relative z-10">
-          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
+          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[500px]">
             {/* Left Column */}
             <div className="space-y-6">
               {/* Rating & Badge */}
@@ -166,7 +166,7 @@ export default function Landing() {
             </div>
 
             {/* Right Column - Decorative Elements */}
-            <div className="relative h-[500px] md:h-[600px]">
+            <div className="relative h-[400px] md:h-[500px]">
               {/* Cloud 1 */}
               <div className="absolute top-10 right-20 w-32 h-20 bg-white rounded-full opacity-90 blur-sm" />
               <div className="absolute top-14 right-24 w-24 h-16 bg-white rounded-full opacity-90 blur-sm" />
@@ -186,10 +186,16 @@ export default function Landing() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* White Card at Bottom */}
-          <Card className="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border-0 mt-16 overflow-visible relative z-20">
-            <div className="p-8 md:p-12 relative">
+      {/* Apresentação Section */}
+      <section className="relative bg-gradient-to-br from-orange-400 to-orange-500 pt-0 pb-20 md:pb-28">
+        {/* Unified White Card - Invades both Hero and Apresentação */}
+        <div className="container mx-auto px-4 relative -mt-32 z-30">
+          <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 rounded-3xl overflow-visible relative">
+            {/* First Part - The TV you love */}
+            <div className="p-8 md:p-12 border-b-2 border-gray-100 relative">
               {/* Decorative elements inside card */}
               <div className="absolute top-8 left-8 space-y-3">
                 <div className="w-12 h-12 border-2 border-purple-300 rounded-full opacity-40" />
@@ -237,15 +243,8 @@ export default function Landing() {
                 </div>
               </div>
             </div>
-          </Card>
-        </div>
-      </section>
 
-      {/* Apresentação Section */}
-      <section className="relative bg-gradient-to-br from-orange-400 to-orange-500 py-20 md:py-28">
-        <div className="container mx-auto px-4 relative z-10">
-          <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 rounded-3xl overflow-visible relative">
-            {/* Top Section with Characters */}
+            {/* Second Part - Characters and Text */}
             <div className="p-8 md:p-12 border-b-2 border-gray-100 relative">
               {/* Cute Characters */}
               <div className="flex items-center gap-4 mb-6 justify-start">
@@ -275,7 +274,7 @@ export default function Landing() {
               </div>
             </div>
 
-            {/* Bottom Section - Two Columns */}
+            {/* Third Part - Two Columns */}
             <div className="grid md:grid-cols-2 divide-x-2 divide-gray-100">
               {/* Left Column - 7 Days Free Trial */}
               <div className="p-8 md:p-12 relative">
@@ -347,7 +346,7 @@ export default function Landing() {
             </div>
 
             {/* Paper Plane in Center */}
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-8 text-6xl rotate-12 z-30">
+            <div className="absolute top-[58%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-6xl rotate-12 z-30">
               ✈️
             </div>
           </Card>
