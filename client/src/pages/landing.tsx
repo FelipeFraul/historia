@@ -93,15 +93,16 @@ export default function Landing() {
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="text-white font-black text-3xl md:text-4xl tracking-tight" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-              FUNTYX
+              HISTOR<span className="text-cyan-300">IA</span>
             </div>
 
             {/* Navigation */}
             <nav className="hidden md:flex items-center gap-8 text-white font-bold text-sm">
-              <a href="#" className="hover:opacity-80 transition-opacity">MOVIES</a>
-              <a href="#" className="hover:opacity-80 transition-opacity">TV SHOWS</a>
-              <a href="#" className="hover:opacity-80 transition-opacity">AT HOME</a>
-              <a href="#" className="hover:opacity-80 transition-opacity">CORPORATE</a>
+              <a href="#" className="hover:opacity-80 transition-opacity">HOME</a>
+              <a href="#apresentacao" className="hover:opacity-80 transition-opacity">APRESENTAÇÃO</a>
+              <a href="#proposito" className="hover:opacity-80 transition-opacity">PROPÓSITO</a>
+              <a href="#como-funciona" className="hover:opacity-80 transition-opacity">COMO FUNCIONA</a>
+              <a href="#comece" className="hover:opacity-80 transition-opacity">COMECE AGORA</a>
             </nav>
 
             {/* Social Icons */}
@@ -136,7 +137,7 @@ export default function Landing() {
 
               {/* Title */}
               <h1 className="text-7xl md:text-8xl font-black text-white leading-none" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-                TOCO<br />& MUKU
+                APRENDER<br />NUNCA FOI<br />TÃO DIVERTIDO
               </h1>
 
               {/* Info Tags */}
@@ -242,7 +243,7 @@ export default function Landing() {
       </section>
 
       {/* Apresentação Section */}
-      <section className="relative bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500 py-20 md:py-28">
+      <section id="apresentacao" className="relative bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500 py-20 md:py-28">
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0">
             <div className="grid md:grid-cols-2 gap-0">
@@ -287,7 +288,7 @@ export default function Landing() {
       </section>
 
       {/* Propósito Section */}
-      <section className="relative bg-gradient-to-br from-cyan-500 via-blue-500 to-cyan-600 py-20 md:py-28">
+      <section id="proposito" className="relative bg-gradient-to-br from-cyan-500 via-blue-500 to-cyan-600 py-20 md:py-28">
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0">
             <div className="grid md:grid-cols-2 gap-0">
@@ -328,7 +329,7 @@ export default function Landing() {
       </section>
 
       {/* Como Funciona Section */}
-      <section className="relative bg-gradient-to-br from-pink-500 via-purple-500 to-pink-600 py-20 md:py-28">
+      <section id="como-funciona" className="relative bg-gradient-to-br from-pink-500 via-purple-500 to-pink-600 py-20 md:py-28">
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 p-8 md:p-12">
             <div className="flex items-center gap-4 mb-8">
@@ -407,7 +408,7 @@ export default function Landing() {
       </section>
 
       {/* Final Message Section */}
-      <section className="relative bg-gradient-to-br from-green-500 via-yellow-500 to-green-600 py-20 md:py-28">
+      <section id="comece" className="relative bg-gradient-to-br from-green-500 via-yellow-500 to-green-600 py-20 md:py-28">
         <div className="container mx-auto px-4 relative z-10">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 overflow-hidden">
             <div className="relative h-72 md:h-96 overflow-hidden">
