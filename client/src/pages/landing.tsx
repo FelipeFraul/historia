@@ -194,10 +194,10 @@ export default function Landing() {
         </header>
 
         {/* Hero Content */}
-        <div className="container mx-auto px-6 py-12 relative z-10">
-          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
+        <div className="container mx-auto px-6 py-12 relative z-10 h-full">
+          <div className="flex items-start min-h-[600px]">
             {/* Left-aligned Title */}
-            <div className="text-left space-y-8">
+            <div className="text-left space-y-8 max-w-4xl">
               <h1
                 className="font-black text-white"
                 style={{
@@ -237,12 +237,13 @@ export default function Landing() {
               </div>
             </div>
 
-            {/* Hero Image */}
-            <div className="flex justify-center md:justify-end items-end self-end">
+            {/* Hero Image - positioned at bottom right */}
+            <div className="absolute bottom-0 right-0 flex justify-end items-end">
               <img 
                 src={heroGirlImage} 
                 alt="Criança feliz com celular" 
-                className="w-full max-w-lg md:max-w-2xl object-contain"
+                className="object-contain"
+                style={{ width: '46rem' }}
               />
             </div>
 
