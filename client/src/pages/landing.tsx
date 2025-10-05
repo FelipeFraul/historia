@@ -192,7 +192,7 @@ export default function Landing() {
       {/* Apresentação Section */}
       <section className="relative bg-gradient-to-br from-orange-400 to-orange-500 pt-0 pb-20 md:pb-28">
         {/* Unified White Card - Invades both Hero and Apresentação */}
-        <div className="container mx-auto px-4 relative -mt-32 z-30">
+        <div className="container mx-auto px-4 relative -mt-80 z-30">
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 rounded-3xl overflow-visible relative">
             {/* First Part - The TV you love */}
             <div className="p-8 md:p-12 border-b-2 border-gray-100 relative">
