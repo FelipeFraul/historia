@@ -1,11 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Textarea } from "./ui/textarea";
-import { Badge } from "./ui/badge";
-import { BookOpen, X, Save } from "lucide-react";
+import { BookOpen, X, CheckCircle, Circle, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { StoryWord, StoryAnswers } from "@shared/schema";
 
@@ -20,7 +19,8 @@ export default function InteractiveStory({ storyId, story, learning, questions }
   const { toast } = useToast();
   const [selectedWords, setSelectedWords] = useState<Set<string>>(new Set());
   const [answers, setAnswers] = useState<string[]>(Array(10).fill(""));
-  const [showDictionary, setShowDictionary] = useState(false);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [completedQuestions, setCompletedQuestions] = useState<Set<number>>(new Set());
 
   // Fetch saved words
   const { data: savedWords = [] } = useQuery<StoryWord[]>({
@@ -70,17 +70,6 @@ export default function InteractiveStory({ storyId, story, learning, questions }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/stories/${storyId}/answers`] });
-      toast({
-        title: "Respostas salvas!",
-        description: "Suas respostas foram guardadas com sucesso",
-      });
-    },
-    onError: (error: Error) => {
-      toast({
-        title: "Erro ao salvar",
-        description: error.message,
-        variant: "destructive",
-      });
     },
   });
 
@@ -115,7 +104,7 @@ export default function InteractiveStory({ storyId, story, learning, questions }
             <span
               key={index}
               onClick={() => handleWordClick(word)}
-              className={`cursor-pointer hover:bg-primary/20 rounded px-1 transition-colors ${
+              className={`cursor-pointer hover:bg-primary/20 rounded px-1 transition-all duration-100 ${
                 isSelected ? 'bg-primary/30 font-semibold' : ''
               }`}
               data-testid={`word-${cleanWord}`}
@@ -134,14 +123,66 @@ export default function InteractiveStory({ storyId, story, learning, questions }
     setAnswers(newAnswers);
   };
 
-  const handleSaveAnswers = () => {
+  const handleSubmitAnswer = () => {
+    const currentAnswer = answers[currentQuestionIndex];
+    
+    if (currentAnswer.trim().length < 5) {
+      toast({
+        title: "Resposta muito curta",
+        description: "Por favor, escreva uma resposta mais completa",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const newCompleted = new Set(completedQuestions);
+    newCompleted.add(currentQuestionIndex);
+    setCompletedQuestions(newCompleted);
+
     saveAnswersMutation.mutate(answers);
+
+    if (currentQuestionIndex < questions.length - 1) {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
+      toast({
+        title: "Resposta registrada!",
+        description: "Vamos para a próxima pergunta",
+      });
+    } else {
+      toast({
+        title: "Parabéns! 🎉",
+        description: "Você completou todas as perguntas!",
+      });
+    }
+  };
+
+  const handleSelectQuestion = (index: number) => {
+    if (completedQuestions.has(index) || index === 0) {
+      setCurrentQuestionIndex(index);
+    }
   };
 
   // Load saved answers when component mounts
-  if (savedAnswers && answers.every(a => a === "")) {
-    setAnswers(savedAnswers.answers);
-  }
+  useEffect(() => {
+    if (savedAnswers && answers.every(a => a === "")) {
+      setAnswers(savedAnswers.answers);
+      const completed = new Set<number>();
+      savedAnswers.answers.forEach((answer, index) => {
+        if (answer.trim().length >= 5) {
+          completed.add(index);
+        }
+      });
+      setCompletedQuestions(completed);
+      
+      const firstIncomplete = savedAnswers.answers.findIndex((a, i) => a.trim().length < 5);
+      if (firstIncomplete !== -1) {
+        setCurrentQuestionIndex(firstIncomplete);
+      } else if (savedAnswers.answers.every(a => a.trim().length >= 5)) {
+        setCurrentQuestionIndex(questions.length - 1);
+      }
+    }
+  }, [savedAnswers]);
+
+  const allQuestionsCompleted = completedQuestions.size === questions.length;
 
   return (
     <div className="space-y-8">
@@ -166,65 +207,6 @@ export default function InteractiveStory({ storyId, story, learning, questions }
           {learning}
         </p>
       </Card>
-
-      {/* Questions */}
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <h3 className="text-2xl font-display font-bold text-foreground">
-            ❓ Perguntas para você responder
-          </h3>
-          <Button 
-            onClick={handleSaveAnswers}
-            disabled={saveAnswersMutation.isPending}
-            data-testid="button-save-answers"
-          >
-            <Save className="w-4 h-4 mr-2" />
-            Salvar Respostas
-          </Button>
-        </div>
-
-        <div className="grid gap-4">
-          {questions.slice(0, 5).map((question, index) => (
-            <Card key={index} className="p-4">
-              <div className="mb-2">
-                <Badge variant="outline" className="mb-2">
-                  📖 Interpretação de Texto
-                </Badge>
-                <p className="font-semibold text-foreground">
-                  {index + 1}. {question}
-                </p>
-              </div>
-              <Textarea
-                value={answers[index]}
-                onChange={(e) => handleAnswerChange(index, e.target.value)}
-                placeholder="Digite sua resposta aqui..."
-                className="min-h-[80px]"
-                data-testid={`input-answer-${index + 1}`}
-              />
-            </Card>
-          ))}
-
-          {questions.slice(5, 10).map((question, index) => (
-            <Card key={index + 5} className="p-4">
-              <div className="mb-2">
-                <Badge variant="outline" className="mb-2 bg-primary/10">
-                  📚 Sobre o Conceito
-                </Badge>
-                <p className="font-semibold text-foreground">
-                  {index + 6}. {question}
-                </p>
-              </div>
-              <Textarea
-                value={answers[index + 5]}
-                onChange={(e) => handleAnswerChange(index + 5, e.target.value)}
-                placeholder="Digite sua resposta aqui..."
-                className="min-h-[80px]"
-                data-testid={`input-answer-${index + 6}`}
-              />
-            </Card>
-          ))}
-        </div>
-      </div>
 
       {/* Dictionary */}
       {savedWords.length > 0 && (
@@ -262,6 +244,94 @@ export default function InteractiveStory({ storyId, story, learning, questions }
           </div>
         </Card>
       )}
+
+      {/* Questions - One at a time */}
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <h3 className="text-2xl font-display font-bold text-foreground">
+            ❓ Perguntas para você responder
+          </h3>
+          {allQuestionsCompleted && (
+            <div className="flex items-center gap-2 text-green-600 dark:text-green-400">
+              <CheckCircle className="w-5 h-5" />
+              <span className="font-semibold">Todas completas!</span>
+            </div>
+          )}
+        </div>
+
+        {/* Question progress indicators */}
+        <div className="flex flex-wrap gap-2">
+          {questions.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => handleSelectQuestion(index)}
+              disabled={!completedQuestions.has(index) && index !== 0 && !completedQuestions.has(index - 1)}
+              className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-all ${
+                currentQuestionIndex === index
+                  ? 'bg-primary text-primary-foreground ring-2 ring-primary ring-offset-2'
+                  : completedQuestions.has(index)
+                  ? 'bg-green-500 text-white hover-elevate cursor-pointer'
+                  : 'bg-muted text-muted-foreground cursor-not-allowed opacity-50'
+              }`}
+              data-testid={`question-indicator-${index + 1}`}
+            >
+              {completedQuestions.has(index) ? (
+                <CheckCircle className="w-5 h-5" />
+              ) : (
+                <span>{index + 1}</span>
+              )}
+            </button>
+          ))}
+        </div>
+
+        {/* Current Question */}
+        <Card className="p-6">
+          <div className="space-y-4">
+            <p className="font-semibold text-lg text-foreground">
+              Pergunta {currentQuestionIndex + 1} de {questions.length}
+            </p>
+            <p className="text-xl font-display text-foreground">
+              {questions[currentQuestionIndex]}
+            </p>
+            
+            <Textarea
+              value={answers[currentQuestionIndex]}
+              onChange={(e) => handleAnswerChange(currentQuestionIndex, e.target.value)}
+              placeholder="Digite sua resposta aqui..."
+              className="min-h-[120px] text-lg"
+              data-testid={`input-answer-${currentQuestionIndex + 1}`}
+            />
+
+            <div className="flex justify-end">
+              <Button 
+                onClick={handleSubmitAnswer}
+                disabled={saveAnswersMutation.isPending}
+                size="lg"
+                data-testid="button-submit-answer"
+              >
+                {currentQuestionIndex === questions.length - 1 ? 'Finalizar' : 'Próxima'}
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+          </div>
+        </Card>
+
+        {allQuestionsCompleted && (
+          <Card className="p-6 bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-800">
+            <div className="flex items-center gap-3">
+              <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
+              <div>
+                <h4 className="font-bold text-lg text-green-900 dark:text-green-100">
+                  Excelente trabalho!
+                </h4>
+                <p className="text-green-700 dark:text-green-300">
+                  Você completou todas as perguntas. Continue assim! 🌟
+                </p>
+              </div>
+            </div>
+          </Card>
+        )}
+      </div>
     </div>
   );
 }
