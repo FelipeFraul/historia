@@ -14,10 +14,11 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
-// User storage table (required for Replit Auth)
+// User storage table
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  email: varchar("email").unique(),
+  email: varchar("email").unique().notNull(),
+  password: varchar("password").notNull(),
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
@@ -65,12 +66,33 @@ export const storyWords = pgTable("story_words", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const upsertUserSchema = z.object({
-  id: z.string(),
-  email: z.string().email().nullable(),
-  firstName: z.string().nullable(),
-  lastName: z.string().nullable(),
-  profileImageUrl: z.string().nullable(),
+export const registerUserSchema = z.object({
+  email: z.string().email("Email deve ser válido"),
+  password: z.string().min(6, "Senha deve ter no mínimo 6 caracteres"),
+  firstName: z.string().min(1, "Nome é obrigatório"),
+  lastName: z.string().min(1, "Sobrenome é obrigatório"),
+  childName: z.string().min(1, "Nome da criança é obrigatório"),
+  childEmail: z.string().email("Email da criança deve ser válido"),
+  age: z.number().min(8).max(12),
+  favoriteSubjects: z.array(z.string()).min(1, "Selecione pelo menos um assunto favorito"),
+  readingLevel: z.string().min(1, "Selecione um nível de leitura"),
+  parentEmail1: z.string().email("Email deve ser válido").optional().or(z.literal("")),
+  parentEmail2: z.string().email("Email deve ser válido").optional().or(z.literal("")),
+}).refine(
+  (data) => {
+    const hasParentEmail1 = data.parentEmail1 && data.parentEmail1.trim().length > 0;
+    const hasParentEmail2 = data.parentEmail2 && data.parentEmail2.trim().length > 0;
+    return hasParentEmail1 || hasParentEmail2;
+  },
+  {
+    message: "Pelo menos um email de pai ou mãe deve ser fornecido",
+    path: ["parentEmail1"],
+  }
+);
+
+export const loginUserSchema = z.object({
+  email: z.string().email("Email deve ser válido"),
+  password: z.string().min(1, "Senha é obrigatória"),
 });
 
 export const insertOnboardingSchema = createInsertSchema(onboarding)
@@ -119,7 +141,8 @@ export const insertStoryWordSchema = createInsertSchema(storyWords).omit({
   createdAt: true,
 });
 
-export type UpsertUser = z.infer<typeof upsertUserSchema>;
+export type RegisterUser = z.infer<typeof registerUserSchema>;
+export type LoginUser = z.infer<typeof loginUserSchema>;
 export type User = typeof users.$inferSelect;
 
 export type InsertOnboarding = z.infer<typeof insertOnboardingSchema>;
