@@ -122,7 +122,7 @@ export default function Landing() {
 
         {/* Hero Content */}
         <div className="container mx-auto px-6 py-12 relative z-10">
-          <div className="flex items-center justify-center min-h-[600px]">
+          <div className="flex items-center min-h-[600px]">
             {/* Left-aligned Title */}
             <div className="text-left space-y-8 max-w-4xl">
               <h1 className="text-7xl md:text-9xl font-black text-white leading-tight" style={{ fontFamily: 'Fredoka, sans-serif' }}>
