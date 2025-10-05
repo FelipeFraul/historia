@@ -1,0 +1,40 @@
+Essas informações permitem que o modelo “entenda” quem está aprendendo, como gosta de aprender e qual linguagem deve usar.
+Abaixo está o guia completo do cadastro ideal, dividido em três blocos: básicos, cognitivos e estilísticos.
+
+🧩 1. DADOS BÁSICOS (IDENTIFICAÇÃO E CONTEXTO)
+
+Essas informações orientam a IA sobre idade, ritmo e complexidade da linguagem.
+
+Campo	Tipo	Uso pela IA
+Nome	texto curto	Personalizar histórias (“Era uma vez o João...”).
+Idade	número	Define o vocabulário, tempo de leitura e nível de abstração.
+Série escolar	seleção	Ajusta o conteúdo ao currículo (ex: 3º ano → frações simples).
+Cidade / País	opcional	Adapta exemplos culturais (“festa junina”, “inverno com neve”).
+Idioma	seleção	Define o idioma base e regionalismos (pt-BR, pt-PT, etc.).
+🧠 2. PERFIL DE APRENDIZADO (COMO A CRIANÇA APRENDE MELHOR)
+
+Esses campos ensinam a IA qual abordagem narrativa usar (visual, lógica, emocional, musical, etc.).
+
+Campo	Tipo	Uso pela IA
+Estilo de aprendizado	múltipla escolha: “visual”, “auditivo”, “emocional”, “lógico”, “aventura”	Determina o tipo de metáfora e ritmo narrativo.
+Preferência de ritmo	“curto e rápido” / “detalhado e calmo”	Controla o tamanho dos parágrafos e pausas.
+Tipo de história favorita	“fábulas”, “mistério”, “aventura”, “vida real”, “fantasia”	Gera o enredo no estilo preferido.
+Personagem preferido	texto	Pode ser usado recorrentemente nas histórias (“A raposa Luna…”).
+💬 3. TOM DE VOZ E PALAVRAS-CHAVE (PERSONALIDADE DO CONTEÚDO)
+
+Esses campos ajudam a IA a alinhar o tom emocional e a sensibilidade do texto.
+
+Campo	Tipo	Uso pela IA
+Tom desejado	“divertido”, “calmo”, “inspirador”, “curioso”, “poético”	Define o tom da narrativa.
+Palavras proibidas	texto livre	Evita termos sensíveis ou que não combinam com o perfil.
+Valores que quero aprender	múltipla escolha: “amizade”, “respeito”, “autoconfiança”, “paciência”, etc.	A IA insere essas virtudes naturalmente nas histórias.
+Nível de desafio	“básico”, “intermediário”, “avançado”	Ajusta a complexidade das perguntas no final da história.
+💡 Resultado esperado
+
+Essas informações permitem que o sistema gere um perfil único de aprendizado, como:
+
+“Criança de 9 anos, gosta de aventuras e animais, prefere histórias curtas, tom divertido e foco em amizade e curiosidade.”
+
+Com base nisso, a IA vai criar algo como:
+
+“Era uma vez um esquilo curioso chamado Léo que queria descobrir por que as folhas mudavam de cor...”
