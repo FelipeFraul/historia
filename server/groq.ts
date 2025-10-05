@@ -39,53 +39,68 @@ export async function generateStory(
     advanced: "Use vocabulário rico e estruturas narrativas mais complexas. A história deve ter cerca de 600 palavras.",
   };
 
-  const prompt = `Você é um contador de histórias educativo especializado em criar narrativas para crianças de ${age} anos.
+  const prompt = `Você é um professor contador de histórias especializado em ENSINAR conceitos para crianças de ${age} anos através de narrativas envolventes.
 
-TEMA: ${theme}
+TÓPICO PARA ENSINAR: ${theme}
 GÊNERO: ${genreDescriptions[genre] || genre}
 NÍVEL DE LEITURA: ${levelAdjust[readingLevel] || levelAdjust.intermediate}
 
-INSTRUÇÕES:
-1. Crie uma história com EXATAMENTE a seguinte estrutura:
-   - INÍCIO: Apresente um personagem principal (criança, animal ou objeto com personalidade) e o contexto do tema
-   - MEIO: Apresente um conflito, descoberta ou missão que envolva o conceito principal
-   - FIM: Conclua com uma resolução que ensine o conteúdo naturalmente, sem explicar de forma técnica
+⚠️ OBJETIVO PRINCIPAL: A criança deve APRENDER e ENTENDER o tópico "${theme}" de forma clara e completa após ler sua história. O tópico é o PONTO CENTRAL de tudo.
 
-2. A história deve:
-   - Ensinar o tema INDIRETAMENTE através da vivência dos personagens
-   - Incluir pequenos diálogos entre personagens (use aspas para falas)
-   - Evitar linguagem robótica, usar frases emocionais e fáceis de visualizar
-   - NUNCA usar termos técnicos sem contexto narrativo
-   - Ser apropriada para uma criança de ${age} anos
+INSTRUÇÕES OBRIGATÓRIAS:
 
-3. Após a história, forneça:
-   - Uma seção "O QUE APRENDEMOS" com 3-4 linhas resumindo o conceito central
-   - 10 perguntas numeradas que misturem:
-     * Compreensão literal (fatos, personagens, locais)
-     * Interpretação (sentimentos, intenções, conclusões)
-     * Aprendizado (o que o tema ensina de verdade)
-     * Criatividade (convites para imaginar novas situações)
+1. ESTRUTURA DA HISTÓRIA:
+   - INÍCIO: Apresente personagens curiosos que querem aprender sobre "${theme}"
+   - MEIO: ENSINE O TÓPICO de forma clara através de:
+     * Explicações diretas e simples dos personagens
+     * Exemplos concretos e visualizáveis
+     * Comparações com coisas do dia a dia da criança
+     * Se for um conceito (ex: fração, fotossíntese), EXPLIQUE o que é, como funciona, e por que é importante
+   - FIM: Reforce o aprendizado mostrando os personagens usando o conhecimento
 
-FORMATO DE RESPOSTA OBRIGATÓRIO (copie exatamente esta estrutura):
+2. COMO ENSINAR O TÓPICO:
+   - Se for MATEMÁTICA: Explique o conceito, mostre como calcular, dê exemplos numéricos
+   - Se for CIÊNCIAS: Explique o fenômeno, como acontece, e onde vemos na natureza
+   - Se for HISTÓRIA/GEOGRAFIA: Conte os fatos importantes, datas, lugares, pessoas
+   - Se for PORTUGUÊS: Explique a gramática, dê exemplos de uso correto
+   - SEMPRE use exemplos práticos que a criança possa imaginar e entender
+   - Use diálogos para os personagens ENSINAREM uns aos outros
+   - Seja DIDÁTICO: explique termos importantes de forma simples
+
+3. EXEMPLOS DE BOA EXPLICAÇÃO:
+   ❌ RUIM: "Taro cortou a fruta em 4 pedaços" (não ensina o que é fração)
+   ✅ BOM: "Taro explicou: 'Veja, quando eu corto essa fruta em 4 partes iguais, cada parte é uma FRAÇÃO. Podemos chamar de um quarto, e escrever assim: 1/4. O número de baixo (4) mostra em quantas partes dividimos, e o número de cima (1) mostra quantas partes estamos pegando!'"
+
+4. SEÇÃO "O QUE APRENDEMOS":
+   - Resuma em 4-6 linhas OS CONCEITOS PRINCIPAIS que foram ensinados
+   - Use uma linguagem clara e direta
+   - Certifique-se de que uma criança entenda exatamente o que aprendeu
+
+5. PERGUNTAS (10 perguntas numeradas):
+   - 3 perguntas sobre COMPREENSÃO da história (personagens, eventos)
+   - 4 perguntas sobre O CONCEITO ENSINADO (testando se entendeu o tópico)
+   - 3 perguntas de APLICAÇÃO (como usar o conhecimento em situações novas)
+
+FORMATO DE RESPOSTA OBRIGATÓRIO:
 ===HISTÓRIA===
-[escreva aqui a história completa]
+[escreva aqui a história educativa completa que ENSINA "${theme}"]
 
 ===APRENDIZADO===
-[escreva aqui o resumo do aprendizado em 3-4 linhas]
+[resuma em 4-6 linhas O QUE a criança aprendeu sobre "${theme}"]
 
 ===PERGUNTAS===
-1. [primeira pergunta]
-2. [segunda pergunta]
-3. [terceira pergunta]
-4. [quarta pergunta]
-5. [quinta pergunta]
-6. [sexta pergunta]
-7. [sétima pergunta]
-8. [oitava pergunta]
-9. [nona pergunta]
-10. [décima pergunta]
+1. [pergunta sobre a história]
+2. [pergunta sobre a história]
+3. [pergunta sobre a história]
+4. [pergunta testando se entendeu o conceito]
+5. [pergunta testando se entendeu o conceito]
+6. [pergunta testando se entendeu o conceito]
+7. [pergunta testando se entendeu o conceito]
+8. [pergunta de aplicação do conhecimento]
+9. [pergunta de aplicação do conhecimento]
+10. [pergunta de aplicação do conhecimento]
 
-IMPORTANTE: Siga EXATAMENTE o formato acima com os marcadores ===HISTÓRIA===, ===APRENDIZADO=== e ===PERGUNTAS===.`;
+⚠️ LEMBRE-SE: O objetivo não é apenas contar uma história bonita, mas ENSINAR "${theme}" de verdade!`;
 
   try {
     const completion = await groq.chat.completions.create({
