@@ -194,7 +194,7 @@ export default function Landing() {
         </header>
 
         {/* Hero Content */}
-        <div className="container mx-auto px-6 py-12 relative z-10 h-full">
+        <div className="container mx-auto px-6 pt-32 pb-12 relative z-10 h-full">
           <div className="flex items-start min-h-[600px]">
             {/* Left-aligned Title */}
             <div className="text-left space-y-8 max-w-4xl" style={{ '--tw-space-y-reverse': 2 } as React.CSSProperties}>
