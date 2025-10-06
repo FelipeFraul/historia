@@ -1091,7 +1091,7 @@ export default function Landing() {
                 </h2>
                 
                 <p
-                  className="text-lg md:text-xl text-white/90 mb-8"
+                  className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                   data-testid="subtitle-comece"
                 >
@@ -1101,55 +1101,37 @@ export default function Landing() {
                 </p>
 
                 {/* Benefits List */}
-                <div className="space-y-4 mb-10">
-                  <div className="flex items-start gap-3">
-                    <span className="text-2xl">✨</span>
-                    <p
-                      className="text-white/90"
-                      style={{ fontFamily: "Nunito, sans-serif" }}
-                    >
-                      Porque seu filho merece aprender com significado, não por obrigação
-                    </p>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <span className="text-2xl">🎯</span>
-                    <p
-                      className="text-white/90"
-                      style={{ fontFamily: "Nunito, sans-serif" }}
-                    >
-                      Cada tema vira uma aventura que desperta perguntas, risadas e descobertas reais
-                    </p>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <span className="text-2xl">🌟</span>
-                    <p
-                      className="text-white/90"
-                      style={{ fontFamily: "Nunito, sans-serif" }}
-                    >
-                      Cada história é um convite pra sonhar, descobrir e crescer
-                    </p>
-                  </div>
+                <div className="space-y-5 mb-10">
+                  <p
+                    className="text-white/90 leading-relaxed"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Porque seu filho merece aprender com significado, não por obrigação. No histórIa, cada tema vira uma aventura que desperta perguntas, risadas e descobertas reais. Aqui, aprender é sentir, imaginar e entender o mundo com brilho nos olhos — do jeito que toda infância deveria ser.
+                  </p>
+                  <p
+                    className="text-white/90 leading-relaxed"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Cada história é um convite pra sonhar, descobrir e crescer. Porque o conhecimento é mais bonito quando vem com encantamento.
+                  </p>
                 </div>
 
                 {/* CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button
                     size="lg"
-                    className="text-lg px-10 py-6 bg-white text-cyan-600 hover:bg-gray-100 shadow-xl transform hover:scale-105 transition-all font-bold"
+                    className="text-lg px-10 py-6 bg-white text-cyan-600 hover:bg-gray-100 shadow-lg font-semibold"
                     onClick={handleLogin}
                     data-testid="button-cta-login"
                   >
-                    <LogIn className="mr-2 w-5 h-5" />
                     Entrar
                   </Button>
                   <Button
                     size="lg"
-                    variant="outline"
-                    className="text-lg px-10 py-6 border-2 border-white text-white hover:bg-white/10 shadow-xl transform hover:scale-105 transition-all font-bold"
+                    className="text-lg px-10 py-6 bg-white text-cyan-600 hover:bg-gray-100 shadow-lg font-semibold"
                     onClick={handleSignup}
                     data-testid="button-cta-signup"
                   >
-                    <UserPlus className="mr-2 w-5 h-5" />
                     Cadastrar
                   </Button>
                 </div>
