@@ -459,11 +459,11 @@ export default function Landing() {
             </p>
           </div>
 
-          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-visible relative">
-            <div className="grid md:grid-cols-3 gap-8 p-8 md:p-12 relative min-h-[400px]">
+          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-visible">
+            <div className="grid md:grid-cols-3 gap-8 p-8 md:p-12 relative">
               {/* Coluna 1 - Texto esquerda */}
               <div
-                className="text-base md:text-lg text-gray-700 leading-relaxed self-center z-10"
+                className="text-base md:text-lg text-gray-700 leading-relaxed self-center"
                 style={{ fontFamily: "Nunito, sans-serif" }}
               >
                 <p>
@@ -475,20 +475,19 @@ export default function Landing() {
               </div>
 
               {/* Coluna 2 - Imagem central */}
-              <div className="relative">
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-end justify-center">
+              <div className="relative h-full flex items-end justify-center">
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[160%]">
                   <img
                     src={unicornChildImage}
                     alt="Criança feliz aprendendo"
-                    className="object-contain"
-                    style={{ width: "24rem" }}
+                    className="w-full h-auto"
                   />
                 </div>
               </div>
 
               {/* Coluna 3 - Texto direita */}
               <div
-                className="text-base md:text-lg text-gray-700 leading-relaxed self-center z-10"
+                className="text-base md:text-lg text-gray-700 leading-relaxed self-center"
                 style={{ fontFamily: "Nunito, sans-serif" }}
               >
                 <p>
