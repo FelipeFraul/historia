@@ -378,8 +378,8 @@ export default function Landing() {
       >
 
         {/* Hero Content */}
-        <div className="container mx-auto px-6 pt-32 pb-12 relative z-10 h-full">
-          <div className="max-w-7xl mx-auto flex items-start min-h-[600px]">
+        <div className="container mx-auto px-6 relative z-10 h-full flex items-center">
+          <div className="max-w-7xl mx-auto w-full">
             {/* Left-aligned Title */}
             <div
               className="text-left space-y-8"
@@ -430,7 +430,7 @@ export default function Landing() {
                 src={heroGirlImage}
                 alt="Criança feliz com celular"
                 className="object-contain"
-                style={{ width: "46rem" }}
+                style={{ width: "41.4rem" }}
               />
             </div>
 
