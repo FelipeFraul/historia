@@ -412,7 +412,7 @@ export default function Home() {
                       {/* Carousel */}
                       <div className="overflow-hidden" ref={emblaRef}>
                         <div className="flex">
-                          {stories.slice(0, 4).map((story, index) => (
+                          {stories.map((story, index) => (
                             <div key={story.id} className="flex-[0_0_100%] min-w-0 pr-4">
                               <Card 
                                 className="bg-white p-6 md:p-8 shadow-lg hover-elevate cursor-pointer relative"
@@ -491,7 +491,7 @@ export default function Home() {
                       {/* Pagination dots */}
                       {stories.length > 1 && (
                         <div className="flex justify-center gap-2 mt-6" data-testid="pagination-dots">
-                          {stories.slice(0, 4).map((_, index) => (
+                          {stories.map((_, index) => (
                             <button
                               key={index}
                               className={`w-3 h-3 rounded-full transition-all ${
