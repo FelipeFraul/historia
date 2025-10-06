@@ -3,6 +3,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { useRandomColor } from "@/hooks/useRandomColor";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import type { Onboarding, Story } from "@shared/schema";
 import Header from "@/components/Header";
@@ -68,6 +69,7 @@ const genreColors: Record<Genre, string> = {
 export default function Home() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const colorTheme = useRandomColor();
   const [selectedGenre, setSelectedGenre] = useState<Genre | null>(null);
   const [theme, setTheme] = useState("");
   const [currentStory, setCurrentStory] = useState<Story | null>(null);
@@ -272,13 +274,14 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-purple-50 via-pink-50 to-orange-50">
+    <div className={`min-h-screen ${colorTheme.bg}`}>
       <Header 
         onHistoryClick={() => setHistoryOpen(true)}
         onNewStory={handleNewStory}
         hasStory={!!currentStory}
         childName={onboarding!.childName}
         onLogout={handleLogout}
+        navbarColor={colorTheme.navbar}
       />
       
       <main className="container mx-auto px-4 md:px-6 py-8 md:py-12 space-y-8 md:space-y-12">

@@ -7,11 +7,12 @@ interface HeaderProps {
   hasStory: boolean;
   childName?: string;
   onLogout?: () => void;
+  navbarColor?: string;
 }
 
-export default function Header({ onHistoryClick, onNewStory, hasStory, childName, onLogout }: HeaderProps) {
+export default function Header({ onHistoryClick, onNewStory, hasStory, childName, onLogout, navbarColor = "bg-gradient-to-r from-purple-600 to-pink-600" }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-50 w-full bg-gradient-to-r from-purple-600 to-pink-600 shadow-lg">
+    <header className={`sticky top-0 z-50 w-full ${navbarColor} shadow-lg`}>
       <div className="container flex h-16 md:h-20 items-center justify-between px-4 md:px-6">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-full bg-white/20 backdrop-blur-sm">
