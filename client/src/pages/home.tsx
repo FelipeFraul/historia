@@ -11,6 +11,7 @@ import GenreSelector, { Genre } from "@/components/GenreSelector";
 import ThemeInput from "@/components/ThemeInput";
 import InteractiveStory from "@/components/InteractiveStory";
 import StarRating from "@/components/StarRating";
+import StoryHeader from "@/components/StoryHeader";
 import HistoryModal, { StoryHistory } from "@/components/HistoryModal";
 import OnboardingQuestionnaire from "@/components/OnboardingQuestionnaire";
 import { Badge } from "@/components/ui/badge";
@@ -581,6 +582,20 @@ export default function Home() {
           </>
         ) : (
           <>
+            {/* Story Header with Title, Genre, Subject, Rating */}
+            <section className="max-w-4xl mx-auto mb-8">
+              <StoryHeader
+                theme={currentStory.theme}
+                genre={currentStory.genre}
+                subject={currentStory.subject}
+                storyExcerpt={currentStory.story.split(/[.!?]/)[0] + "."}
+                rating={currentStory.rating || 0}
+                onRatingChange={handleRatingChange}
+                titleColor={colorTheme.titleColor}
+              />
+            </section>
+
+            {/* Interactive Story Content */}
             <section className="max-w-4xl mx-auto">
               <InteractiveStory
                 storyId={currentStory.id}
@@ -589,14 +604,6 @@ export default function Home() {
                 questions={currentStory.questions}
                 titleColor={colorTheme.titleColor}
                 navbarColorHex={colorTheme.navbarColorHex}
-              />
-            </section>
-
-            <section className="max-w-2xl mx-auto mt-8">
-              <StarRating
-                rating={currentStory.rating || 0}
-                onRatingChange={handleRatingChange}
-                titleColor={colorTheme.titleColor}
               />
             </section>
           </>

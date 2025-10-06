@@ -230,13 +230,13 @@ export default function InteractiveStory({
         </div>
       </Card>
 
-      {/* Learning Section */}
+      {/* Learning Section - Below Story */}
       <Card className="p-6 md:p-8 bg-primary/5 border-primary/20">
-        <h3 className="text-2xl text-white font-bold text-foreground mb-4 flex items-center gap-2">
+        <h3 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
           <BookOpen className="w-6 h-6" />
           O que aprendemos
         </h3>
-        <p className="text-lg text-foreground leading-relaxed text-white">
+        <p className="text-lg text-foreground leading-relaxed" style={{ color: titleColor }} data-testid="text-learning">
           {learning}
         </p>
       </Card>
