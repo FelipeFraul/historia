@@ -30,12 +30,13 @@ export const onboarding = pgTable("onboarding", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   childName: text("child_name").notNull(),
-  childEmail: varchar("child_email").notNull(),
-  age: integer("age").notNull(),
-  favoriteSubjects: jsonb("favorite_subjects").notNull().$type<string[]>(),
+  childEmail: varchar("child_email"),
+  age: integer("age"),
   readingLevel: text("reading_level").notNull(),
-  parentEmail1: varchar("parent_email_1"),
-  parentEmail2: varchar("parent_email_2"),
+  fatherName: text("father_name"),
+  motherName: text("mother_name"),
+  fatherEmail: varchar("father_email"),
+  motherEmail: varchar("mother_email"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -75,21 +76,22 @@ export const registerUserSchema = z.object({
   firstName: z.string().min(1, "Nome é obrigatório"),
   lastName: z.string().min(1, "Sobrenome é obrigatório"),
   childName: z.string().min(1, "Nome da criança é obrigatório"),
-  childEmail: z.string().email("Email da criança deve ser válido"),
-  age: z.number().min(8).max(12),
-  favoriteSubjects: z.array(z.string()).min(1, "Selecione pelo menos um assunto favorito"),
+  childEmail: z.string().email("Email da criança deve ser válido").optional().or(z.literal("")),
+  age: z.number().min(0).max(16).optional(),
   readingLevel: z.string().min(1, "Selecione um nível de leitura"),
-  parentEmail1: z.string().email("Email deve ser válido").optional().or(z.literal("")),
-  parentEmail2: z.string().email("Email deve ser válido").optional().or(z.literal("")),
+  fatherName: z.string().optional().or(z.literal("")),
+  motherName: z.string().optional().or(z.literal("")),
+  fatherEmail: z.string().email("Email deve ser válido").optional().or(z.literal("")),
+  motherEmail: z.string().email("Email deve ser válido").optional().or(z.literal("")),
 }).refine(
   (data) => {
-    const hasParentEmail1 = data.parentEmail1 && data.parentEmail1.trim().length > 0;
-    const hasParentEmail2 = data.parentEmail2 && data.parentEmail2.trim().length > 0;
-    return hasParentEmail1 || hasParentEmail2;
+    const hasFatherEmail = data.fatherEmail && data.fatherEmail.trim().length > 0;
+    const hasMotherEmail = data.motherEmail && data.motherEmail.trim().length > 0;
+    return hasFatherEmail || hasMotherEmail;
   },
   {
-    message: "Pelo menos um email de pai ou mãe deve ser fornecido",
-    path: ["parentEmail1"],
+    message: "Pelo menos um email (pai ou mãe) deve ser fornecido",
+    path: ["fatherEmail"],
   }
 );
 
@@ -104,19 +106,22 @@ export const insertOnboardingSchema = createInsertSchema(onboarding)
     createdAt: true,
   })
   .extend({
-    childEmail: z.string().email("Email da criança deve ser válido"),
-    parentEmail1: z.string().email("Email deve ser válido").optional().or(z.literal("")),
-    parentEmail2: z.string().email("Email deve ser válido").optional().or(z.literal("")),
+    childEmail: z.string().email("Email da criança deve ser válido").optional().or(z.literal("")),
+    age: z.number().min(0).max(16).optional(),
+    fatherName: z.string().optional().or(z.literal("")),
+    motherName: z.string().optional().or(z.literal("")),
+    fatherEmail: z.string().email("Email deve ser válido").optional().or(z.literal("")),
+    motherEmail: z.string().email("Email deve ser válido").optional().or(z.literal("")),
   })
   .refine(
     (data) => {
-      const hasParentEmail1 = data.parentEmail1 && data.parentEmail1.trim().length > 0;
-      const hasParentEmail2 = data.parentEmail2 && data.parentEmail2.trim().length > 0;
-      return hasParentEmail1 || hasParentEmail2;
+      const hasFatherEmail = data.fatherEmail && data.fatherEmail.trim().length > 0;
+      const hasMotherEmail = data.motherEmail && data.motherEmail.trim().length > 0;
+      return hasFatherEmail || hasMotherEmail;
     },
     {
-      message: "Pelo menos um email de pai ou mãe deve ser fornecido",
-      path: ["parentEmail1"],
+      message: "Pelo menos um email (pai ou mãe) deve ser fornecido",
+      path: ["fatherEmail"],
     }
   );
 
