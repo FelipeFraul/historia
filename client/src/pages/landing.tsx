@@ -557,7 +557,8 @@ export default function Landing() {
                 style={{ fontFamily: "Nunito, sans-serif" }}
                 data-testid="subtitle-como-funciona"
               >
-                Escreva um tema, leia sua história e descubra o quanto aprender pode ser simples e encantador.
+                Escreva um tema, leia sua história e descubra o quanto aprender
+                pode ser simples e encantador.
               </p>
             </div>
 
@@ -584,7 +585,9 @@ export default function Landing() {
                   className="text-gray-700 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  Digite qualquer tema, de qualquer matéria.pode ser sobre animais, planetas, sentimentos ou o que quiser aprender hoje.
+                  Digite qualquer tema, de qualquer matéria. Pode ser sobre
+                  animais, planetas, ou o que quiser aprender que a IA vai te
+                  ensinar.
                 </p>
               </div>
 
@@ -609,7 +612,8 @@ export default function Landing() {
                   className="text-gray-700 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  A inteligência do histórIa transforma o tema em uma história feita só pra você, com personagens, aventuras e descobertas.
+                  A IA transforma o tema em uma história feita só pra você, com
+                  personagens, aventuras e descobertas.
                 </p>
               </div>
 
@@ -634,7 +638,8 @@ export default function Landing() {
                   className="text-gray-700 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  A história ensina de um jeito natural, com palavras simples e emoção verdadeira. É aprendizado que toca e fica.
+                  A história ensina de um jeito natural, com palavras simples e
+                  emoção verdadeira. É aprendizado que toca e fica.
                 </p>
               </div>
 
@@ -659,8 +664,246 @@ export default function Landing() {
                   className="text-gray-700 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  Ao final, você recebe 10 perguntas para refletir, imaginar e continuar aprendendo com a sua própria curiosidade.
+                  Ao final, você recebe 10 perguntas para refletir, imaginar e
+                  continuar aprendendo com a sua própria curiosidade.
                 </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trechos de Histórias Section */}
+      <section
+        id="trechos"
+        className="relative bg-gradient-to-br from-purple-600 via-violet-600 to-purple-700 py-20 md:py-28"
+      >
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-7xl mx-auto">
+            {/* Badge, Título e Subtítulo */}
+            <div className="text-center mb-12">
+              <div
+                className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
+                data-testid="badge-trechos"
+              >
+                <span
+                  className="font-semibold"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Exemplos reais de histórias
+                </span>
+              </div>
+              <h2
+                className="text-4xl md:text-6xl font-bold text-white mb-4"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+                data-testid="title-trechos"
+              >
+                Histórias que Ensinam
+              </h2>
+              <p
+                className="text-xl text-white/90 max-w-3xl mx-auto"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+                data-testid="subtitle-trechos"
+              >
+                Veja como a IA transforma cada tema em uma aventura educativa, misturando gêneros literários com aprendizado de verdade.
+              </p>
+            </div>
+
+            {/* Layout 30% / 70% */}
+            <div className="grid md:grid-cols-[30%_70%] gap-8">
+              {/* Coluna Esquerda - Gêneros */}
+              <div className="space-y-4">
+                <h3
+                  className="text-2xl font-bold text-white mb-6"
+                  style={{ fontFamily: "Fredoka, sans-serif" }}
+                >
+                  Gêneros Disponíveis
+                </h3>
+                <div className="space-y-3">
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border-l-4 border-purple-300">
+                    <p
+                      className="text-white font-semibold text-lg"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Fantasia
+                    </p>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border-l-4 border-purple-300">
+                    <p
+                      className="text-white font-semibold text-lg"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Ficção Científica
+                    </p>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border-l-4 border-purple-300">
+                    <p
+                      className="text-white font-semibold text-lg"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Aventura
+                    </p>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border-l-4 border-purple-300">
+                    <p
+                      className="text-white font-semibold text-lg"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Mistério
+                    </p>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border-l-4 border-purple-300">
+                    <p
+                      className="text-white font-semibold text-lg"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Mangá
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Coluna Direita - Citações */}
+              <div className="space-y-6">
+                {/* História 1 */}
+                <Card className="bg-white p-6 shadow-lg">
+                  <h4
+                    className="text-xl font-bold mb-2"
+                    style={{ fontFamily: "Fredoka, sans-serif", color: "#9333ea" }}
+                  >
+                    O Reino das Duas Asas
+                  </h4>
+                  <p
+                    className="text-sm text-gray-500 mb-3"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Fantasia – Crase
+                  </p>
+                  <p
+                    className="text-gray-700 italic mb-3 leading-relaxed"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    "No Reino das Letras, havia duas asas que só voavam juntas: a asa da palavra e a asa do lugar. Quando se encontravam, nascia uma nova força — e o caminho ficava completo."
+                  </p>
+                  <p
+                    className="text-sm text-purple-700 font-semibold"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Ensinamento: quando duas palavras pedem o som de um "a" só, nasce a crase — união que mostra direção e sentido.
+                  </p>
+                </Card>
+
+                {/* História 2 */}
+                <Card className="bg-white p-6 shadow-lg">
+                  <h4
+                    className="text-xl font-bold mb-2"
+                    style={{ fontFamily: "Fredoka, sans-serif", color: "#9333ea" }}
+                  >
+                    O Robô das Partes Iguais
+                  </h4>
+                  <p
+                    className="text-sm text-gray-500 mb-3"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Ficção Científica – Fração
+                  </p>
+                  <p
+                    className="text-gray-700 italic mb-3 leading-relaxed"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    "O robô F-4 precisava dividir uma barra de energia. Quando cortou em quatro pedaços, entendeu que cada parte era 1/4 do todo. Somando as partes, a barra voltava a ser inteira outra vez."
+                  </p>
+                  <p
+                    className="text-sm text-purple-700 font-semibold"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Ensinamento: a fração representa partes de um todo — 1/4, 1/2, etc.
+                  </p>
+                </Card>
+
+                {/* História 3 */}
+                <Card className="bg-white p-6 shadow-lg">
+                  <h4
+                    className="text-xl font-bold mb-2"
+                    style={{ fontFamily: "Fredoka, sans-serif", color: "#9333ea" }}
+                  >
+                    A Viagem dos Cinco Continentes
+                  </h4>
+                  <p
+                    className="text-sm text-gray-500 mb-3"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Aventura – Continentes
+                  </p>
+                  <p
+                    className="text-gray-700 italic mb-3 leading-relaxed"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    "Maya ganhou um globo e girava se perguntando sobre cada um dos continentes: América, Europa, África, Ásia e Oceania. Cada lugar tinha pessoas, comidas e histórias diferentes, mesmo sendo um único planeta."
+                  </p>
+                  <p
+                    className="text-sm text-purple-700 font-semibold"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Ensinamento: existem cinco continentes principais e cada um tem suas características culturais.
+                  </p>
+                </Card>
+
+                {/* História 4 */}
+                <Card className="bg-white p-6 shadow-lg">
+                  <h4
+                    className="text-xl font-bold mb-2"
+                    style={{ fontFamily: "Fredoka, sans-serif", color: "#9333ea" }}
+                  >
+                    O Segredo da Planta Brilhante
+                  </h4>
+                  <p
+                    className="text-sm text-gray-500 mb-3"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Mistério – Fotossíntese
+                  </p>
+                  <p
+                    className="text-gray-700 italic mb-3 leading-relaxed"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    "Tomás achou que sua planta era mágica porque brilhava toda manhã. A avó explicou que ela só estava comendo luz. Assim, ele aprendeu que as plantas se alimentam do sol para crescer."
+                  </p>
+                  <p
+                    className="text-sm text-purple-700 font-semibold"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Ensinamento: fotossíntese — as plantas produzem seu alimento com a luz do sol.
+                  </p>
+                </Card>
+
+                {/* História 5 */}
+                <Card className="bg-white p-6 shadow-lg">
+                  <h4
+                    className="text-xl font-bold mb-2"
+                    style={{ fontFamily: "Fredoka, sans-serif", color: "#9333ea" }}
+                  >
+                    A Viagem das Três Caravelas
+                  </h4>
+                  <p
+                    className="text-sm text-gray-500 mb-3"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Mangá – Descobrimento do Brasil
+                  </p>
+                  <p
+                    className="text-gray-700 italic mb-3 leading-relaxed"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    "Em 1500, Pedro Álvares Cabral partiu de Portugal com suas caravelas. Quando avistou uma terra nova, chamou de Ilha de Vera Cruz. O menino Kenji desenhou tudo e aprendeu que era o Brasil nascendo."
+                  </p>
+                  <p
+                    className="text-sm text-purple-700 font-semibold"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Ensinamento: o descobrimento do Brasil aconteceu em 1500, com Pedro Álvares Cabral e suas caravelas.
+                  </p>
+                </Card>
               </div>
             </div>
           </div>
