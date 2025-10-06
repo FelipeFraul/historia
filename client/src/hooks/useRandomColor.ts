@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export interface ColorTheme {
   bg: string;
@@ -36,11 +36,29 @@ const colorThemes: ColorTheme[] = [
   },
 ];
 
-export function useRandomColor(): ColorTheme {
-  const [colorTheme] = useState<ColorTheme>(() => {
-    const randomTheme = colorThemes[Math.floor(Math.random() * colorThemes.length)];
-    return randomTheme;
-  });
+const pageLoadId = Math.random().toString(36);
 
+function initializeColorTheme(): ColorTheme {
+  const storedPageId = sessionStorage.getItem("pageLoadId");
+  const stored = sessionStorage.getItem("colorTheme");
+  
+  if (storedPageId === pageLoadId && stored) {
+    try {
+      return JSON.parse(stored);
+    } catch {
+      // Storage corrupted, generate new theme
+    }
+  }
+  
+  const randomTheme = colorThemes[Math.floor(Math.random() * colorThemes.length)];
+  sessionStorage.setItem("pageLoadId", pageLoadId);
+  sessionStorage.setItem("colorTheme", JSON.stringify(randomTheme));
+  return randomTheme;
+}
+
+const sharedColorTheme = initializeColorTheme();
+
+export function useRandomColor(): ColorTheme {
+  const [colorTheme] = useState<ColorTheme>(sharedColorTheme);
   return colorTheme;
 }

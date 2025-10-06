@@ -367,11 +367,12 @@ export default function Home() {
                     return (
                       <Button
                         key={genre}
+                        variant="ghost"
                         onClick={() => setSelectedGenre(genre)}
                         className={`w-full justify-start gap-3 h-auto py-4 px-4 ${
                           isSelected
                             ? "bg-white text-purple-700 hover:bg-white hover:text-purple-700"
-                            : "bg-white/10 text-white hover:bg-white/20 hover:text-white"
+                            : "bg-white/10 text-white hover:bg-white/10 hover:text-white"
                         }`}
                         data-testid={`button-top-genre-${genre}`}
                       >
