@@ -18,7 +18,16 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Sparkles, ChevronRight, Quote, Star } from "lucide-react";
-import { Compass, Rocket, Search, Smile, Dog, Home as HomeIcon, Crown, BookText } from "lucide-react";
+import {
+  Compass,
+  Rocket,
+  Search,
+  Smile,
+  Dog,
+  Home as HomeIcon,
+  Crown,
+  BookText,
+} from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 
 interface OnboardingData {
@@ -77,16 +86,17 @@ export default function Home() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [showAllGenres, setShowAllGenres] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  
+
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
     align: "start",
   });
 
-  const { data: onboarding, isLoading: onboardingLoading } = useQuery<Onboarding>({
-    queryKey: ["/api/onboarding"],
-    retry: false,
-  });
+  const { data: onboarding, isLoading: onboardingLoading } =
+    useQuery<Onboarding>({
+      queryKey: ["/api/onboarding"],
+      retry: false,
+    });
 
   const { data: stories = [] } = useQuery<Story[]>({
     queryKey: ["/api/stories"],
@@ -139,7 +149,7 @@ export default function Home() {
     onSuccess: (story: Story) => {
       setCurrentStory(story);
       queryClient.invalidateQueries({ queryKey: ["/api/stories"] });
-      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
       toast({
         title: "História criada!",
         description: "Sua história mágica está pronta",
@@ -205,11 +215,11 @@ export default function Home() {
     setCurrentStory(null);
     setTheme("");
     setSelectedGenre(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSelectFromHistory = (id: string) => {
-    const story = stories.find(s => s.id === id);
+    const story = stories.find((s) => s.id === id);
     if (story) {
       setCurrentStory(story);
       setTheme(story.theme);
@@ -219,7 +229,7 @@ export default function Home() {
   };
 
   const handleLogout = () => {
-    window.location.href = '/api/logout';
+    window.location.href = "/api/logout";
   };
 
   const handleOnboardingComplete = (data: OnboardingData) => {
@@ -232,21 +242,24 @@ export default function Home() {
     }
   };
 
-  const history: StoryHistory[] = stories.map(story => ({
+  const history: StoryHistory[] = stories.map((story) => ({
     id: story.id,
     theme: story.theme,
     genre: story.genre as Genre,
     rating: story.rating || 0,
-    date: new Date(story.createdAt).toLocaleDateString('pt-BR'),
+    date: new Date(story.createdAt).toLocaleDateString("pt-BR"),
   }));
 
   // Calcular os 4 gêneros mais escolhidos pela criança
   const getTopGenres = (): Genre[] => {
-    const genreCounts = stories.reduce((acc, story) => {
-      const genre = story.genre as Genre;
-      acc[genre] = (acc[genre] || 0) + 1;
-      return acc;
-    }, {} as Record<Genre, number>);
+    const genreCounts = stories.reduce(
+      (acc, story) => {
+        const genre = story.genre as Genre;
+        acc[genre] = (acc[genre] || 0) + 1;
+        return acc;
+      },
+      {} as Record<Genre, number>,
+    );
 
     const sortedGenres = Object.entries(genreCounts)
       .sort(([, a], [, b]) => b - a)
@@ -290,7 +303,7 @@ export default function Home() {
         </div>
       </div>
     );
-  };
+  }
 
   if (!onboarding) {
     return <OnboardingQuestionnaire onComplete={handleOnboardingComplete} />;
@@ -298,7 +311,7 @@ export default function Home() {
 
   return (
     <div className={`min-h-screen ${colorTheme.bg}`}>
-      <Header 
+      <Header
         onHistoryClick={() => setHistoryOpen(true)}
         onNewStory={handleNewStory}
         hasStory={!!currentStory}
@@ -306,15 +319,15 @@ export default function Home() {
         onLogout={handleLogout}
         navbarColor={colorTheme.navbar}
       />
-      
+
       <main className="container mx-auto px-4 md:px-6 py-8 md:py-12 space-y-8 md:space-y-12">
         {!currentStory ? (
           <>
             {/* Header com Badge, Título e Subtítulo */}
             <section className="max-w-6xl mx-auto">
               <div className="text-center mb-8 md:mb-12">
-                <Badge 
-                  className="mb-4 text-sm px-4 py-1" 
+                <Badge
+                  className="mb-4 text-sm px-4 py-1"
                   data-testid="badge-welcome"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
@@ -332,7 +345,8 @@ export default function Home() {
                   style={{ fontFamily: "Nunito, sans-serif" }}
                   data-testid="text-subtitle"
                 >
-                  Escolha um gênero e crie uma nova história ou reveja suas criações anteriores
+                  Escolha um gênero e crie uma nova história ou reveja suas
+                  criações anteriores
                 </p>
               </div>
 
@@ -340,8 +354,8 @@ export default function Home() {
               <div className="grid md:grid-cols-[30%_70%] gap-6 md:gap-8">
                 {/* Coluna Esquerda - Gêneros */}
                 <div className="flex flex-col gap-3">
-                  <h3 
-                    className="text-lg font-bold text-gray-700 mb-2"
+                  <h3
+                    className="text-lg font-bold text-white-700 mb-2"
                     style={{ fontFamily: "Nunito, sans-serif" }}
                   >
                     Seus Gêneros Favoritos
@@ -349,7 +363,7 @@ export default function Home() {
                   {topGenres.map((genre) => {
                     const Icon = genreIcons[genre];
                     const isSelected = selectedGenre === genre;
-                    
+
                     return (
                       <Button
                         key={genre}
@@ -359,9 +373,13 @@ export default function Home() {
                             ? "text-white hover:text-white"
                             : "bg-card text-foreground hover:bg-card"
                         }`}
-                        style={isSelected ? {
-                          backgroundColor: `hsl(var(--${genreColors[genre]}))`,
-                        } : undefined}
+                        style={
+                          isSelected
+                            ? {
+                                backgroundColor: `hsl(var(--${genreColors[genre]}))`,
+                              }
+                            : undefined
+                        }
                         data-testid={`button-top-genre-${genre}`}
                       >
                         <Icon className="w-5 h-5" />
@@ -386,13 +404,15 @@ export default function Home() {
                     >
                       Ver Mais Gêneros
                     </span>
-                    <ChevronRight className={`w-5 h-5 transition-transform ${showAllGenres ? 'rotate-90' : ''}`} />
+                    <ChevronRight
+                      className={`w-5 h-5 transition-transform ${showAllGenres ? "rotate-90" : ""}`}
+                    />
                   </Button>
                 </div>
 
                 {/* Coluna Direita - Histórias Geradas ou Skeleton */}
                 <div>
-                  <h3 
+                  <h3
                     className="text-lg font-bold text-gray-700 mb-4"
                     style={{ fontFamily: "Nunito, sans-serif" }}
                   >
@@ -401,10 +421,22 @@ export default function Home() {
                   {stories.length === 0 ? (
                     <Card className="bg-white p-8 md:p-10 shadow-lg">
                       <div className="space-y-4">
-                        <Skeleton className="h-8 w-3/4" data-testid="skeleton-title" />
-                        <Skeleton className="h-4 w-1/2" data-testid="skeleton-subtitle" />
-                        <Skeleton className="h-32 w-full" data-testid="skeleton-content" />
-                        <Skeleton className="h-4 w-2/3" data-testid="skeleton-footer" />
+                        <Skeleton
+                          className="h-8 w-3/4"
+                          data-testid="skeleton-title"
+                        />
+                        <Skeleton
+                          className="h-4 w-1/2"
+                          data-testid="skeleton-subtitle"
+                        />
+                        <Skeleton
+                          className="h-32 w-full"
+                          data-testid="skeleton-content"
+                        />
+                        <Skeleton
+                          className="h-4 w-2/3"
+                          data-testid="skeleton-footer"
+                        />
                       </div>
                     </Card>
                   ) : (
@@ -413,18 +445,25 @@ export default function Home() {
                       <div className="overflow-hidden" ref={emblaRef}>
                         <div className="flex">
                           {stories.map((story, index) => (
-                            <div key={story.id} className="flex-[0_0_100%] min-w-0 pr-4">
-                              <Card 
+                            <div
+                              key={story.id}
+                              className="flex-[0_0_100%] min-w-0 pr-4"
+                            >
+                              <Card
                                 className="bg-white p-6 md:p-8 shadow-lg hover-elevate cursor-pointer relative"
-                                onClick={() => handleSelectFromHistory(story.id)}
+                                onClick={() =>
+                                  handleSelectFromHistory(story.id)
+                                }
                                 data-testid={`card-story-${story.id}`}
                               >
                                 {/* Aspas grandes no topo esquerdo */}
-                                <Quote 
+                                <Quote
                                   className="absolute top-4 left-4 w-12 h-12 md:w-16 md:h-16 opacity-20"
-                                  style={{ color: `hsl(var(--${genreColors[story.genre as Genre]}))` }}
+                                  style={{
+                                    color: `hsl(var(--${genreColors[story.genre as Genre]}))`,
+                                  }}
                                 />
-                                
+
                                 <div className="relative z-10 pl-8 md:pl-12">
                                   <div className="flex items-start justify-between gap-4 mb-2">
                                     <h4
@@ -443,7 +482,7 @@ export default function Home() {
                                         style={{
                                           backgroundColor: `hsl(var(--${genreColors[story.genre as Genre]}) / 0.15)`,
                                           color: `hsl(var(--${genreColors[story.genre as Genre]}))`,
-                                          fontFamily: "Nunito, sans-serif"
+                                          fontFamily: "Nunito, sans-serif",
                                         }}
                                         data-testid="badge-latest"
                                       >
@@ -456,7 +495,10 @@ export default function Home() {
                                     style={{ fontFamily: "Nunito, sans-serif" }}
                                     data-testid={`text-story-genre-${story.id}`}
                                   >
-                                    {genreLabels[story.genre as Genre]} – {new Date(story.createdAt).toLocaleDateString('pt-BR')}
+                                    {genreLabels[story.genre as Genre]} –{" "}
+                                    {new Date(
+                                      story.createdAt,
+                                    ).toLocaleDateString("pt-BR")}
                                   </p>
                                   <p
                                     className="text-base md:text-lg lg:text-xl text-gray-700 leading-relaxed italic mb-4"
@@ -465,10 +507,13 @@ export default function Home() {
                                   >
                                     "{story.story.substring(0, 150)}..."
                                   </p>
-                                  
+
                                   {/* Estrelas de rating */}
                                   {story.rating && story.rating > 0 && (
-                                    <div className="flex items-center gap-1" data-testid={`rating-${story.id}`}>
+                                    <div
+                                      className="flex items-center gap-1"
+                                      data-testid={`rating-${story.id}`}
+                                    >
                                       {[1, 2, 3, 4, 5].map((star) => (
                                         <Star
                                           key={star}
@@ -487,10 +532,13 @@ export default function Home() {
                           ))}
                         </div>
                       </div>
-                      
+
                       {/* Pagination dots */}
                       {stories.length > 1 && (
-                        <div className="flex justify-center gap-2 mt-6" data-testid="pagination-dots">
+                        <div
+                          className="flex justify-center gap-2 mt-6"
+                          data-testid="pagination-dots"
+                        >
                           {stories.map((_, index) => (
                             <button
                               key={index}
@@ -513,7 +561,7 @@ export default function Home() {
               {/* Mostrar todos os gêneros se expandido */}
               {showAllGenres && (
                 <section className="mt-8">
-                  <GenreSelector 
+                  <GenreSelector
                     selectedGenre={selectedGenre}
                     onSelectGenre={(genre) => {
                       setSelectedGenre(genre);
@@ -539,7 +587,7 @@ export default function Home() {
         ) : (
           <>
             <section className="max-w-4xl mx-auto">
-              <InteractiveStory 
+              <InteractiveStory
                 storyId={currentStory.id}
                 story={currentStory.story}
                 learning={currentStory.learning}
@@ -548,7 +596,7 @@ export default function Home() {
             </section>
 
             <section className="max-w-2xl mx-auto mt-8">
-              <StarRating 
+              <StarRating
                 rating={currentStory.rating || 0}
                 onRatingChange={handleRatingChange}
               />
@@ -557,7 +605,7 @@ export default function Home() {
         )}
       </main>
 
-      <HistoryModal 
+      <HistoryModal
         open={historyOpen}
         onOpenChange={setHistoryOpen}
         history={history}
