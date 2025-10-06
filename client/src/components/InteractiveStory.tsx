@@ -15,12 +15,19 @@ interface InteractiveStoryProps {
   questions: string[];
 }
 
-export default function InteractiveStory({ storyId, story, learning, questions }: InteractiveStoryProps) {
+export default function InteractiveStory({
+  storyId,
+  story,
+  learning,
+  questions,
+}: InteractiveStoryProps) {
   const { toast } = useToast();
   const [selectedWords, setSelectedWords] = useState<Set<string>>(new Set());
   const [answers, setAnswers] = useState<string[]>(Array(10).fill(""));
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [completedQuestions, setCompletedQuestions] = useState<Set<number>>(new Set());
+  const [completedQuestions, setCompletedQuestions] = useState<Set<number>>(
+    new Set(),
+  );
 
   // Fetch saved words
   const { data: savedWords = [] } = useQuery<StoryWord[]>({
@@ -35,10 +42,14 @@ export default function InteractiveStory({ storyId, story, learning, questions }
   // Save word mutation
   const saveWordMutation = useMutation({
     mutationFn: async (word: string) => {
-      return await apiRequest(`/api/stories/${storyId}/words`, "POST", { word });
+      return await apiRequest(`/api/stories/${storyId}/words`, "POST", {
+        word,
+      });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [`/api/stories/${storyId}/words`] });
+      queryClient.invalidateQueries({
+        queryKey: [`/api/stories/${storyId}/words`],
+      });
       toast({
         title: "Palavra adicionada!",
         description: "A definição foi salva no seu dicionário",
@@ -56,27 +67,36 @@ export default function InteractiveStory({ storyId, story, learning, questions }
   // Delete word mutation
   const deleteWordMutation = useMutation({
     mutationFn: async (wordId: string) => {
-      return await apiRequest(`/api/stories/${storyId}/words/${wordId}`, "DELETE");
+      return await apiRequest(
+        `/api/stories/${storyId}/words/${wordId}`,
+        "DELETE",
+      );
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [`/api/stories/${storyId}/words`] });
+      queryClient.invalidateQueries({
+        queryKey: [`/api/stories/${storyId}/words`],
+      });
     },
   });
 
   // Save answers mutation
   const saveAnswersMutation = useMutation({
     mutationFn: async (answersData: string[]) => {
-      return await apiRequest(`/api/stories/${storyId}/answers`, "POST", { answers: answersData });
+      return await apiRequest(`/api/stories/${storyId}/answers`, "POST", {
+        answers: answersData,
+      });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [`/api/stories/${storyId}/answers`] });
+      queryClient.invalidateQueries({
+        queryKey: [`/api/stories/${storyId}/answers`],
+      });
     },
   });
 
   const handleWordClick = (word: string) => {
     const cleanWord = word.toLowerCase().replace(/[^a-záàâãéèêíïóôõöúçñ]/g, "");
     if (cleanWord.length < 3) return;
-    
+
     const newSelected = new Set(selectedWords);
     if (newSelected.has(cleanWord)) {
       newSelected.delete(cleanWord);
@@ -92,20 +112,22 @@ export default function InteractiveStory({ storyId, story, learning, questions }
     return (
       <div className="text-lg md:text-xl leading-relaxed">
         {words.map((word, index) => {
-          const cleanWord = word.toLowerCase().replace(/[^a-záàâãéèêíïóôõöúçñ]/g, "");
-          const isSelected = savedWords.some(w => w.word === cleanWord);
+          const cleanWord = word
+            .toLowerCase()
+            .replace(/[^a-záàâãéèêíïóôõöúçñ]/g, "");
+          const isSelected = savedWords.some((w) => w.word === cleanWord);
           const isWord = cleanWord.length >= 3;
-          
+
           if (!isWord) {
             return <span key={index}>{word}</span>;
           }
-          
+
           return (
             <span
               key={index}
               onClick={() => handleWordClick(word)}
               className={`cursor-pointer hover:bg-primary/20 rounded px-1 transition-all duration-100 ${
-                isSelected ? 'bg-primary/30 font-semibold' : ''
+                isSelected ? "bg-primary/30 font-semibold" : ""
               }`}
               data-testid={`word-${cleanWord}`}
             >
@@ -125,7 +147,7 @@ export default function InteractiveStory({ storyId, story, learning, questions }
 
   const handleSubmitAnswer = () => {
     const currentAnswer = answers[currentQuestionIndex];
-    
+
     if (currentAnswer.trim().length < 5) {
       toast({
         title: "Resposta muito curta",
@@ -163,7 +185,7 @@ export default function InteractiveStory({ storyId, story, learning, questions }
 
   // Load saved answers when component mounts
   useEffect(() => {
-    if (savedAnswers && answers.every(a => a === "")) {
+    if (savedAnswers && answers.every((a) => a === "")) {
       setAnswers(savedAnswers.answers);
       const completed = new Set<number>();
       savedAnswers.answers.forEach((answer, index) => {
@@ -172,11 +194,13 @@ export default function InteractiveStory({ storyId, story, learning, questions }
         }
       });
       setCompletedQuestions(completed);
-      
-      const firstIncomplete = savedAnswers.answers.findIndex((a, i) => a.trim().length < 5);
+
+      const firstIncomplete = savedAnswers.answers.findIndex(
+        (a, i) => a.trim().length < 5,
+      );
       if (firstIncomplete !== -1) {
         setCurrentQuestionIndex(firstIncomplete);
-      } else if (savedAnswers.answers.every(a => a.trim().length >= 5)) {
+      } else if (savedAnswers.answers.every((a) => a.trim().length >= 5)) {
         setCurrentQuestionIndex(questions.length - 1);
       }
     }
@@ -190,7 +214,8 @@ export default function InteractiveStory({ storyId, story, learning, questions }
       <Card className="p-6 md:p-8" data-testid="card-interactive-story">
         <div className="mb-4">
           <p className="text-sm text-muted-foreground italic">
-            💡 Dica: Clique nas palavras que você não conhece para criar seu dicionário!
+            💡 Dica: Clique nas palavras que você não conhece para criar seu
+            dicionário!
           </p>
         </div>
         <div className="prose prose-lg max-w-none">
@@ -200,10 +225,10 @@ export default function InteractiveStory({ storyId, story, learning, questions }
 
       {/* Learning Section */}
       <Card className="p-6 md:p-8 bg-primary/5 border-primary/20">
-        <h3 className="text-2xl font-display font-bold text-foreground mb-4 flex items-center gap-2">
+        <h3 className="text-2xl text-white font-bold text-foreground mb-4 flex items-center gap-2">
           <span>💡</span> O que aprendemos
         </h3>
-        <p className="text-lg text-foreground leading-relaxed">
+        <p className="text-lg text-foreground leading-relaxed text-white">
           {learning}
         </p>
       </Card>
@@ -217,7 +242,7 @@ export default function InteractiveStory({ storyId, story, learning, questions }
               Meu Dicionário ({savedWords.length} palavras)
             </h3>
           </div>
-          
+
           <div className="grid gap-4 md:grid-cols-2">
             {savedWords.map((wordData) => (
               <Card key={wordData.id} className="p-4 hover-elevate">
@@ -226,7 +251,7 @@ export default function InteractiveStory({ storyId, story, learning, questions }
                     <h4 className="font-bold text-lg text-primary mb-2">
                       {wordData.word}
                     </h4>
-                    <p className="text-muted-foreground">
+                    <p className="text-muted-foreground ">
                       {wordData.definition}
                     </p>
                   </div>
@@ -248,8 +273,8 @@ export default function InteractiveStory({ storyId, story, learning, questions }
       {/* Questions - One at a time */}
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-2xl font-display font-bold text-foreground">
-            ❓ Perguntas para você responder
+          <h3 className="text-2xl font-display font-bold text-foreground text-white">
+            Perguntas para você responder
           </h3>
           {allQuestionsCompleted && (
             <div className="flex items-center gap-2 text-green-600 dark:text-green-400">
@@ -265,13 +290,17 @@ export default function InteractiveStory({ storyId, story, learning, questions }
             <button
               key={index}
               onClick={() => handleSelectQuestion(index)}
-              disabled={!completedQuestions.has(index) && index !== 0 && !completedQuestions.has(index - 1)}
-              className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-all ${
+              disabled={
+                !completedQuestions.has(index) &&
+                index !== 0 &&
+                !completedQuestions.has(index - 1)
+              }
+              className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold transition-all ${
                 currentQuestionIndex === index
-                  ? 'bg-primary text-primary-foreground ring-2 ring-primary ring-offset-2'
+                  ? "bg-primary text-primary-foreground ring-2 ring-primary ring-offset-2"
                   : completedQuestions.has(index)
-                  ? 'bg-green-500 text-white hover-elevate cursor-pointer'
-                  : 'bg-muted text-muted-foreground cursor-not-allowed opacity-50'
+                    ? "bg-green-500 text-white hover-elevate cursor-pointer"
+                    : "bg-muted text-muted-foreground cursor-not-allowed opacity-50"
               }`}
               data-testid={`question-indicator-${index + 1}`}
             >
@@ -293,23 +322,27 @@ export default function InteractiveStory({ storyId, story, learning, questions }
             <p className="text-xl font-display text-foreground">
               {questions[currentQuestionIndex]}
             </p>
-            
+
             <Textarea
               value={answers[currentQuestionIndex]}
-              onChange={(e) => handleAnswerChange(currentQuestionIndex, e.target.value)}
+              onChange={(e) =>
+                handleAnswerChange(currentQuestionIndex, e.target.value)
+              }
               placeholder="Digite sua resposta aqui..."
               className="min-h-[120px] text-lg"
               data-testid={`input-answer-${currentQuestionIndex + 1}`}
             />
 
             <div className="flex justify-end">
-              <Button 
+              <Button
                 onClick={handleSubmitAnswer}
                 disabled={saveAnswersMutation.isPending}
                 size="lg"
                 data-testid="button-submit-answer"
               >
-                {currentQuestionIndex === questions.length - 1 ? 'Finalizar' : 'Próxima'}
+                {currentQuestionIndex === questions.length - 1
+                  ? "Finalizar"
+                  : "Próxima"}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
