@@ -387,7 +387,7 @@ export default function Home() {
                             ? "bg-white hover:bg-white"
                             : "bg-white/10 text-white hover:bg-white/10 hover:text-white"
                         }`}
-                        style={isSelected ? { color: `hsl(var(--${genreColors[genre]}))` } : undefined}
+                        style={isSelected ? { color: colorTheme.titleColor } : undefined}
                         data-testid={`button-top-genre-${genre}`}
                       >
                         <Icon className="w-5 h-5" />
@@ -594,10 +594,7 @@ export default function Home() {
               {/* Modal de criação de história */}
               <Dialog open={showThemeModal} onOpenChange={setShowThemeModal}>
                 <DialogContent 
-                  className="max-w-2xl border-0 p-8 rounded-3xl"
-                  style={selectedGenre ? {
-                    background: `linear-gradient(to bottom right, hsl(var(--${genreColors[selectedGenre]})), hsl(var(--${genreColors[selectedGenre]}) / 0.8))`
-                  } : undefined}
+                  className={`max-w-2xl border-0 p-8 rounded-3xl ${colorTheme.bg}`}
                   data-testid="dialog-theme-input"
                 >
                   <DialogTitle className="text-2xl font-bold text-white text-center mb-6" style={{ fontFamily: "Fredoka, sans-serif" }}>
