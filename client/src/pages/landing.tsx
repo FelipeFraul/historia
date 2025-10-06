@@ -464,10 +464,18 @@ export default function Landing() {
             <div className="grid md:grid-cols-3 gap-8 p-8 md:p-12 relative min-h-[300px]">
               {/* Coluna 1 - Texto esquerda */}
               <div
-                className="text-base md:text-lg text-gray-700 leading-relaxed flex flex-col justify-center z-10"
-                style={{ fontFamily: "Nunito, sans-serif" }}
+                className="flex flex-col justify-center z-10"
               >
-                <p>
+                <h3 
+                  className="text-2xl md:text-3xl font-bold mb-3"
+                  style={{ fontFamily: "Fredoka, sans-serif", color: "#10b981" }}
+                >
+                  Aprender Sentindo
+                </h3>
+                <p
+                  className="text-base md:text-lg text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
                   Aprender por meio de histórias faz o conhecimento ganhar vida.
                   Cada texto do <span className="font-semibold">histórIa</span>{" "}
                   é criado com palavras simples, frases leves e emoções que
@@ -478,9 +486,9 @@ export default function Landing() {
 
               {/* Coluna 2 - Imagem central */}
               <div className="relative h-full">
-                <div 
-                  className="absolute left-1/2 transform -translate-x-1/2 w-[160%]"
-                  style={{ bottom: '-48px' }}
+                <div
+                  className="absolute left-1/2 transform -translate-x-1/2 w-[150%]"
+                  style={{ bottom: "-48px" }}
                 >
                   <img
                     src={unicornChildImage}
@@ -492,10 +500,18 @@ export default function Landing() {
 
               {/* Coluna 3 - Texto direita */}
               <div
-                className="text-base md:text-lg text-gray-700 leading-relaxed flex flex-col justify-center z-10"
-                style={{ fontFamily: "Nunito, sans-serif" }}
+                className="flex flex-col justify-center z-10"
               >
-                <p>
+                <h3 
+                  className="text-2xl md:text-3xl font-bold mb-3"
+                  style={{ fontFamily: "Fredoka, sans-serif", color: "#10b981" }}
+                >
+                  Descobrir Vivendo
+                </h3>
+                <p
+                  className="text-base md:text-lg text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
                   O objetivo é despertar perguntas, provocar descobertas e
                   mostrar que aprender pode ser leve e divertido. Cada história
                   deixa uma lembrança, e cada lembrança abre espaço para um novo
@@ -507,7 +523,6 @@ export default function Landing() {
         </div>
       </section>
 
-      
       {/* Como Funciona Section */}
       <section
         id="como-funciona"
