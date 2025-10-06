@@ -131,7 +131,7 @@ export default function Landing() {
       <section className="relative bg-gradient-to-br from-sky-400 to-sky-500 h-screen overflow-hidden">
         {/* Header */}
         <header className="relative z-20 container mx-auto px-6 py-6">
-          <div className="flex items-center justify-between">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
             {/* Logo */}
             <div
               className="text-white font-black text-3xl md:text-4xl tracking-tight"
