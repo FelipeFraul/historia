@@ -679,6 +679,7 @@ export default function Home() {
         history={history}
         onSelectStory={handleSelectFromHistory}
         titleColor={colorTheme.titleColor}
+        backgroundClass={colorTheme.bg}
       />
     </div>
   );

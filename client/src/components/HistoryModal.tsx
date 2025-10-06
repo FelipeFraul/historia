@@ -18,6 +18,7 @@ interface HistoryModalProps {
   history: StoryHistory[];
   onSelectStory: (id: string) => void;
   titleColor: string;
+  backgroundClass: string;
 }
 
 const genreLabels: Record<Genre, string> = {
@@ -44,22 +45,22 @@ const genreColors: Record<Genre, string> = {
   manga: "genre-manga",
 };
 
-export default function HistoryModal({ open, onOpenChange, history, onSelectStory, titleColor }: HistoryModalProps) {
+export default function HistoryModal({ open, onOpenChange, history, onSelectStory, titleColor, backgroundClass }: HistoryModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto" data-testid="modal-history" aria-describedby="history-description">
+      <DialogContent className={`max-w-2xl max-h-[80vh] overflow-y-auto border-0 p-8 rounded-3xl ${backgroundClass}`} data-testid="modal-history" aria-describedby="history-description">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-display font-bold" style={{ color: titleColor }}>
+          <DialogTitle className="text-2xl font-display font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif" }}>
             Suas Histórias
           </DialogTitle>
-          <DialogDescription id="history-description">
+          <DialogDescription id="history-description" className="text-white/90">
             Aqui estão todas as histórias que você já criou
           </DialogDescription>
         </DialogHeader>
         
         <div className="space-y-3 mt-4">
           {history.length === 0 ? (
-            <p className="text-center text-muted-foreground py-8">
+            <p className="text-center text-white/80 py-8">
               Você ainda não criou nenhuma história. Que tal começar agora?
             </p>
           ) : (
@@ -72,7 +73,7 @@ export default function HistoryModal({ open, onOpenChange, history, onSelectStor
                   onOpenChange(false);
                 }}
                 data-testid={`button-history-${item.id}`}
-                className="w-full h-auto p-4 hover-elevate justify-start"
+                className="w-full h-auto p-4 hover-elevate justify-start bg-white/90 hover:bg-white/95"
               >
                 <div className="flex items-start gap-4 w-full text-left">
                   <div 
