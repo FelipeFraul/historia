@@ -439,7 +439,7 @@ export default function Landing() {
                 className="font-semibold"
                 style={{ fontFamily: "Nunito, sans-serif" }}
               >
-                Feito com inteligência e imaginação
+                Aprender sentindo
               </span>
             </div>
             <h2
@@ -447,33 +447,20 @@ export default function Landing() {
               style={{ fontFamily: "Fredoka, sans-serif" }}
               data-testid="title-proposito"
             >
-              Onde cada tema vira uma história
+              Histórias que ensinam de verdade
             </h2>
             <p
               className="text-xl text-white/90 max-w-3xl mx-auto"
               style={{ fontFamily: "Nunito, sans-serif" }}
               data-testid="subtitle-proposito"
             >
-              Escreva um assunto, descubra uma aventura e aprenda enquanto
-              imagina.
+              Cada história desperta curiosidade, empatia e vontade de aprender.
             </p>
           </div>
 
           <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0">
             <div className="grid md:grid-cols-2 gap-0">
               <div className="p-8 md:p-12 order-2 md:order-1">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                    <Heart className="w-9 h-9 text-white" />
-                  </div>
-                  <h2
-                    className="text-3xl md:text-5xl font-bold text-gray-800"
-                    style={{ fontFamily: "Fredoka, sans-serif" }}
-                  >
-                    Propósito
-                  </h2>
-                </div>
-
                 <div
                   className="space-y-5 text-base md:text-lg text-gray-700 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
