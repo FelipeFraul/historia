@@ -12,6 +12,12 @@ import InteractiveStory from "@/components/InteractiveStory";
 import StarRating from "@/components/StarRating";
 import HistoryModal, { StoryHistory } from "@/components/HistoryModal";
 import OnboardingQuestionnaire from "@/components/OnboardingQuestionnaire";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Sparkles, ChevronRight } from "lucide-react";
+import { Compass, Rocket, Search, Smile, Dog, Home as HomeIcon, Crown, BookText } from "lucide-react";
 
 interface OnboardingData {
   childName: string;
@@ -23,6 +29,42 @@ interface OnboardingData {
   parentEmail2: string;
 }
 
+const genreIcons: Record<Genre, typeof Compass> = {
+  adventure: Compass,
+  fantasy: Sparkles,
+  scifi: Rocket,
+  mystery: Search,
+  comedy: Smile,
+  fable: Dog,
+  realism: HomeIcon,
+  fairytale: Crown,
+  manga: BookText,
+};
+
+const genreLabels: Record<Genre, string> = {
+  adventure: "Aventura",
+  fantasy: "Fantasia",
+  scifi: "Ficção Científica",
+  mystery: "Mistério",
+  comedy: "Comédia",
+  fable: "Fábula",
+  realism: "Realismo",
+  fairytale: "Contos de Fadas",
+  manga: "Mangá",
+};
+
+const genreColors: Record<Genre, string> = {
+  adventure: "genre-adventure",
+  fantasy: "genre-fantasy",
+  scifi: "genre-scifi",
+  mystery: "genre-mystery",
+  comedy: "genre-comedy",
+  fable: "genre-fable",
+  realism: "genre-realism",
+  fairytale: "genre-fairytale",
+  manga: "genre-manga",
+};
+
 export default function Home() {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -30,6 +72,7 @@ export default function Home() {
   const [theme, setTheme] = useState("");
   const [currentStory, setCurrentStory] = useState<Story | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [showAllGenres, setShowAllGenres] = useState(false);
 
   const { data: onboarding, isLoading: onboardingLoading } = useQuery<Onboarding>({
     queryKey: ["/api/onboarding"],
@@ -188,6 +231,29 @@ export default function Home() {
     date: new Date(story.createdAt).toLocaleDateString('pt-BR'),
   }));
 
+  // Calcular os 4 gêneros mais escolhidos pela criança
+  const getTopGenres = (): Genre[] => {
+    const genreCounts = stories.reduce((acc, story) => {
+      const genre = story.genre as Genre;
+      acc[genre] = (acc[genre] || 0) + 1;
+      return acc;
+    }, {} as Record<Genre, number>);
+
+    const sortedGenres = Object.entries(genreCounts)
+      .sort(([, a], [, b]) => b - a)
+      .map(([genre]) => genre as Genre);
+
+    // Se houver menos de 4 gêneros escolhidos, preencher com gêneros populares
+    const defaultGenres: Genre[] = ["adventure", "fantasy", "scifi", "mystery"];
+    const allGenres = [...sortedGenres, ...defaultGenres];
+    const uniqueGenres = Array.from(new Set(allGenres));
+    const topFour = uniqueGenres.slice(0, 4);
+
+    return topFour;
+  };
+
+  const topGenres = getTopGenres();
+
   if (onboardingLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-pink-50">
@@ -218,38 +284,187 @@ export default function Home() {
       <main className="container mx-auto px-4 md:px-6 py-8 md:py-12 space-y-8 md:space-y-12">
         {!currentStory ? (
           <>
+            {/* Header com Badge, Título e Subtítulo */}
             <section className="max-w-6xl mx-auto">
               <div className="text-center mb-8 md:mb-12">
+                <Badge 
+                  className="mb-4 text-sm px-4 py-1" 
+                  data-testid="badge-welcome"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Bem-vindo de volta!
+                </Badge>
                 <h2
                   className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4"
                   style={{ fontFamily: "Fredoka, sans-serif" }}
+                  data-testid="text-title"
                 >
-                  Olá, {onboarding!.childName}! 📚✨
+                  Olá, {onboarding!.childName}!
                 </h2>
                 <p
                   className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto"
                   style={{ fontFamily: "Nunito, sans-serif" }}
+                  data-testid="text-subtitle"
                 >
-                  Escolha um gênero, digite um tema e veja a mágica acontecer!
+                  Escolha um gênero e crie uma nova história ou reveja suas criações anteriores
                 </p>
               </div>
 
-              <GenreSelector 
-                selectedGenre={selectedGenre}
-                onSelectGenre={setSelectedGenre}
-              />
-            </section>
+              {/* Layout 30% / 70% - Similar às histórias de exemplo */}
+              <div className="grid md:grid-cols-[30%_70%] gap-6 md:gap-8">
+                {/* Coluna Esquerda - Gêneros */}
+                <div className="flex flex-col gap-3">
+                  <h3 
+                    className="text-lg font-bold text-gray-700 mb-2"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Seus Gêneros Favoritos
+                  </h3>
+                  {topGenres.map((genre) => {
+                    const Icon = genreIcons[genre];
+                    const isSelected = selectedGenre === genre;
+                    
+                    return (
+                      <Button
+                        key={genre}
+                        onClick={() => setSelectedGenre(genre)}
+                        className={`w-full justify-start gap-3 h-auto py-4 px-4 ${
+                          isSelected
+                            ? "text-white hover:text-white"
+                            : "bg-card text-foreground hover:bg-card"
+                        }`}
+                        style={isSelected ? {
+                          backgroundColor: `hsl(var(--${genreColors[genre]}))`,
+                        } : undefined}
+                        data-testid={`button-top-genre-${genre}`}
+                      >
+                        <Icon className="w-5 h-5" />
+                        <span
+                          className="font-semibold text-base"
+                          style={{ fontFamily: "Nunito, sans-serif" }}
+                        >
+                          {genreLabels[genre]}
+                        </span>
+                      </Button>
+                    );
+                  })}
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowAllGenres(!showAllGenres)}
+                    className="w-full justify-between gap-2 h-auto py-4 px-4"
+                    data-testid="button-view-more-genres"
+                  >
+                    <span
+                      className="font-semibold text-base"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Ver Mais Gêneros
+                    </span>
+                    <ChevronRight className={`w-5 h-5 transition-transform ${showAllGenres ? 'rotate-90' : ''}`} />
+                  </Button>
+                </div>
 
-            {selectedGenre && (
-              <section className="max-w-3xl mx-auto">
-                <ThemeInput
-                  theme={theme}
-                  onThemeChange={setTheme}
-                  onSubmit={handleGenerateStory}
-                  isGenerating={generateStoryMutation.isPending}
-                />
-              </section>
-            )}
+                {/* Coluna Direita - Histórias Geradas ou Skeleton */}
+                <div>
+                  <h3 
+                    className="text-lg font-bold text-gray-700 mb-4"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Suas Histórias
+                  </h3>
+                  {stories.length === 0 ? (
+                    <Card className="bg-white p-8 md:p-10 shadow-lg">
+                      <div className="space-y-4">
+                        <Skeleton className="h-8 w-3/4" data-testid="skeleton-title" />
+                        <Skeleton className="h-4 w-1/2" data-testid="skeleton-subtitle" />
+                        <Skeleton className="h-32 w-full" data-testid="skeleton-content" />
+                        <Skeleton className="h-4 w-2/3" data-testid="skeleton-footer" />
+                      </div>
+                    </Card>
+                  ) : (
+                    <div className="space-y-4">
+                      {stories.slice(0, 4).map((story, index) => (
+                        <Card 
+                          key={story.id} 
+                          className="bg-white p-6 shadow-lg hover-elevate cursor-pointer"
+                          onClick={() => handleSelectFromHistory(story.id)}
+                          data-testid={`card-story-${story.id}`}
+                        >
+                          <div className="space-y-3">
+                            <div className="flex items-start justify-between gap-4">
+                              <div className="flex-1">
+                                <h4
+                                  className="text-xl md:text-2xl font-bold mb-1"
+                                  style={{
+                                    fontFamily: "Fredoka, sans-serif",
+                                    color: `hsl(var(--${genreColors[story.genre as Genre]}))`,
+                                  }}
+                                  data-testid={`text-story-title-${story.id}`}
+                                >
+                                  {story.theme}
+                                </h4>
+                                <p
+                                  className="text-sm text-gray-500"
+                                  style={{ fontFamily: "Nunito, sans-serif" }}
+                                  data-testid={`text-story-genre-${story.id}`}
+                                >
+                                  {genreLabels[story.genre as Genre]} – {new Date(story.createdAt).toLocaleDateString('pt-BR')}
+                                </p>
+                              </div>
+                              {index === 0 && (
+                                <Badge
+                                  className="flex-shrink-0"
+                                  style={{
+                                    backgroundColor: `hsl(var(--${genreColors[story.genre as Genre]}) / 0.15)`,
+                                    color: `hsl(var(--${genreColors[story.genre as Genre]}))`,
+                                    fontFamily: "Nunito, sans-serif"
+                                  }}
+                                  data-testid="badge-latest"
+                                >
+                                  Mais recente
+                                </Badge>
+                              )}
+                            </div>
+                            <p
+                              className="text-base text-gray-700 leading-relaxed line-clamp-2"
+                              style={{ fontFamily: "Nunito, sans-serif" }}
+                              data-testid={`text-story-preview-${story.id}`}
+                            >
+                              {story.story.substring(0, 150)}...
+                            </p>
+                          </div>
+                        </Card>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Mostrar todos os gêneros se expandido */}
+              {showAllGenres && (
+                <section className="mt-8">
+                  <GenreSelector 
+                    selectedGenre={selectedGenre}
+                    onSelectGenre={(genre) => {
+                      setSelectedGenre(genre);
+                      setShowAllGenres(false);
+                    }}
+                  />
+                </section>
+              )}
+
+              {/* Input de tema quando um gênero é selecionado */}
+              {selectedGenre && (
+                <section className="max-w-3xl mx-auto mt-8">
+                  <ThemeInput
+                    theme={theme}
+                    onThemeChange={setTheme}
+                    onSubmit={handleGenerateStory}
+                    isGenerating={generateStoryMutation.isPending}
+                  />
+                </section>
+              )}
+            </section>
           </>
         ) : (
           <>
