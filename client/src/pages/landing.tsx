@@ -478,7 +478,10 @@ export default function Landing() {
 
               {/* Coluna 2 - Imagem central */}
               <div className="relative h-full">
-                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-[160%]">
+                <div 
+                  className="absolute left-1/2 transform -translate-x-1/2 w-[160%]"
+                  style={{ bottom: '-48px' }}
+                >
                   <img
                     src={unicornChildImage}
                     alt="Criança feliz aprendendo"
