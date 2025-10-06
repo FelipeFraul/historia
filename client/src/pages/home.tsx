@@ -40,14 +40,16 @@ import {
 import useEmblaCarousel from "embla-carousel-react";
 
 interface OnboardingData {
+  parentName: string;
+  parentEmail: string;
   childName: string;
   childEmail: string;
   age: string;
   readingLevel: string;
-  fatherName: string;
-  motherName: string;
-  fatherEmail: string;
-  motherEmail: string;
+  responsible1Name: string;
+  responsible1Email: string;
+  responsible2Name: string;
+  responsible2Email: string;
 }
 
 const genreIcons: Record<Genre, typeof Compass> = {
@@ -121,14 +123,16 @@ export default function Home() {
   const saveOnboardingMutation = useMutation({
     mutationFn: async (data: OnboardingData) => {
       return await apiRequest("/api/onboarding", "POST", {
+        parentName: data.parentName,
+        parentEmail: data.parentEmail,
         childName: data.childName,
         childEmail: data.childEmail.trim() || null,
         age: data.age ? parseInt(data.age) : null,
         readingLevel: data.readingLevel,
-        fatherName: data.fatherName.trim() || null,
-        motherName: data.motherName.trim() || null,
-        fatherEmail: data.fatherEmail.trim() || null,
-        motherEmail: data.motherEmail.trim() || null,
+        responsible1Name: data.responsible1Name.trim() || null,
+        responsible1Email: data.responsible1Email.trim() || null,
+        responsible2Name: data.responsible2Name.trim() || null,
+        responsible2Email: data.responsible2Email.trim() || null,
       });
     },
     onSuccess: () => {

@@ -29,14 +29,16 @@ export const users = pgTable("users", {
 export const onboarding = pgTable("onboarding", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  parentName: text("parent_name").notNull(),
+  parentEmail: varchar("parent_email").notNull(),
   childName: text("child_name").notNull(),
   childEmail: varchar("child_email"),
   age: integer("age"),
   readingLevel: text("reading_level").notNull(),
-  fatherName: text("father_name"),
-  motherName: text("mother_name"),
-  fatherEmail: varchar("father_email"),
-  motherEmail: varchar("mother_email"),
+  responsible1Name: text("responsible1_name"),
+  responsible1Email: varchar("responsible1_email"),
+  responsible2Name: text("responsible2_name"),
+  responsible2Email: varchar("responsible2_email"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -75,27 +77,17 @@ export const registerUserSchema = z.object({
   password: z.string().min(6, "Senha deve ter no mínimo 6 caracteres"),
   firstName: z.string().min(1, "Nome é obrigatório"),
   lastName: z.string().min(1, "Sobrenome é obrigatório"),
+  parentName: z.string().min(1, "Seu nome é obrigatório"),
+  parentEmail: z.string().email("Email deve ser válido"),
   childName: z.string().min(1, "Nome da criança é obrigatório"),
   childEmail: z.string().email("Email da criança deve ser válido").nullable().or(z.literal("")),
-  age: z.number().min(0).max(16).nullable().optional(),
+  age: z.number().nullable().optional(),
   readingLevel: z.string().min(1, "Selecione um nível de leitura"),
-  fatherName: z.string().nullable().or(z.literal("")),
-  motherName: z.string().nullable().or(z.literal("")),
-  fatherEmail: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
-  motherEmail: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
-}).refine(
-  (data) => {
-    const fatherEmail = data.fatherEmail?.trim() || "";
-    const motherEmail = data.motherEmail?.trim() || "";
-    const hasFatherEmail = fatherEmail.length > 0;
-    const hasMotherEmail = motherEmail.length > 0;
-    return hasFatherEmail || hasMotherEmail;
-  },
-  {
-    message: "Pelo menos um email (pai ou mãe) deve ser fornecido",
-    path: ["fatherEmail"],
-  }
-);
+  responsible1Name: z.string().nullable().or(z.literal("")),
+  responsible1Email: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
+  responsible2Name: z.string().nullable().or(z.literal("")),
+  responsible2Email: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
+});
 
 export const loginUserSchema = z.object({
   email: z.string().email("Email deve ser válido"),
@@ -109,25 +101,12 @@ export const insertOnboardingSchema = createInsertSchema(onboarding)
   })
   .extend({
     childEmail: z.string().email("Email da criança deve ser válido").nullable().or(z.literal("")),
-    age: z.number().min(0).max(16).nullable().optional(),
-    fatherName: z.string().nullable().or(z.literal("")),
-    motherName: z.string().nullable().or(z.literal("")),
-    fatherEmail: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
-    motherEmail: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
-  })
-  .refine(
-    (data) => {
-      const fatherEmail = data.fatherEmail?.trim() || "";
-      const motherEmail = data.motherEmail?.trim() || "";
-      const hasFatherEmail = fatherEmail.length > 0;
-      const hasMotherEmail = motherEmail.length > 0;
-      return hasFatherEmail || hasMotherEmail;
-    },
-    {
-      message: "Pelo menos um email (pai ou mãe) deve ser fornecido",
-      path: ["fatherEmail"],
-    }
-  );
+    age: z.number().nullable().optional(),
+    responsible1Name: z.string().nullable().or(z.literal("")),
+    responsible1Email: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
+    responsible2Name: z.string().nullable().or(z.literal("")),
+    responsible2Email: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
+  });
 
 export const insertStorySchema = createInsertSchema(stories).omit({
   id: true,

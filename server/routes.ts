@@ -43,13 +43,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create onboarding
       await storage.createOnboarding({
         userId: user.id,
+        parentName: data.parentName,
+        parentEmail: data.parentEmail,
         childName: data.childName,
-        childEmail: data.childEmail,
-        age: data.age,
-        favoriteSubjects: data.favoriteSubjects,
+        childEmail: data.childEmail || null,
+        age: data.age || null,
         readingLevel: data.readingLevel,
-        parentEmail1: data.parentEmail1 || "",
-        parentEmail2: data.parentEmail2 || "",
+        responsible1Name: data.responsible1Name || null,
+        responsible1Email: data.responsible1Email || null,
+        responsible2Name: data.responsible2Name || null,
+        responsible2Email: data.responsible2Email || null,
       });
 
       // Login the user
@@ -158,7 +161,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         theme,
         genre,
         onboarding.childName,
-        onboarding.age,
+        onboarding.age || 10,
         onboarding.readingLevel
       );
 
@@ -355,7 +358,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Generate definition using Groq
-      const definition = await generateWordDefinition(word, onboarding.age);
+      const definition = await generateWordDefinition(word, onboarding.age || 10);
       
       const data = insertStoryWordSchema.parse({
         storyId: req.params.id,
