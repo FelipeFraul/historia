@@ -775,7 +775,7 @@ export default function Landing() {
                   <Button
                     key={genre}
                     onClick={() => setSelectedStory(index)}
-                    className={`w-full justify-start text-left p-4 flex-1 ${
+                    className={`w-full justify-start text-left px-6 flex-1 ${
                       selectedStory === index
                         ? "bg-white text-purple-700 hover:bg-white"
                         : "bg-white/10 text-white hover:bg-white/20"
