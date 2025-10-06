@@ -427,7 +427,7 @@ export default function Landing() {
       {/* Propósito Section */}
       <section
         id="proposito"
-        className="relative bg-gradient-to-br from-cyan-500 via-blue-500 to-cyan-600 py-20 md:py-28"
+        className="relative bg-gradient-to-br from-emerald-500 via-green-500 to-emerald-600 py-20 md:py-28"
       >
         <div className="container mx-auto px-4 relative z-10">
           {/* Badge, Título e Subtítulo */}
@@ -459,11 +459,11 @@ export default function Landing() {
             </p>
           </div>
 
-          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0">
-            <div className="grid md:grid-cols-3 gap-8 items-end p-8 md:p-12">
+          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-visible">
+            <div className="grid md:grid-cols-3 gap-8 p-8 md:p-12">
               {/* Coluna 1 - Texto esquerda */}
               <div
-                className="text-base md:text-lg text-gray-700 leading-relaxed"
+                className="text-base md:text-lg text-gray-700 leading-relaxed self-center"
                 style={{ fontFamily: "Nunito, sans-serif" }}
               >
                 <p>
@@ -475,7 +475,7 @@ export default function Landing() {
               </div>
 
               {/* Coluna 2 - Imagem central */}
-              <div className="flex items-end justify-center">
+              <div className="relative flex items-end justify-center -mb-12 md:-mb-12">
                 <img
                   src={unicornChildImage}
                   alt="Criança feliz aprendendo"
@@ -486,7 +486,7 @@ export default function Landing() {
 
               {/* Coluna 3 - Texto direita */}
               <div
-                className="text-base md:text-lg text-gray-700 leading-relaxed"
+                className="text-base md:text-lg text-gray-700 leading-relaxed self-center"
                 style={{ fontFamily: "Nunito, sans-serif" }}
               >
                 <p>
