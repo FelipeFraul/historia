@@ -127,7 +127,7 @@ export default function Landing() {
   ];
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: true,
+    loop: false,
     align: "start",
     slidesToScroll: 1,
   });
@@ -883,7 +883,7 @@ export default function Landing() {
       {/* Testimonials Section */}
       <section
         id="testemunhos"
-        className="relative bg-gradient-to-br from-blue-500 via-cyan-500 to-teal-500 py-20 md:py-28"
+        className="relative bg-gradient-to-br from-amber-500 via-yellow-600 to-amber-600 py-20 md:py-28"
       >
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-7xl mx-auto">
@@ -922,7 +922,7 @@ export default function Landing() {
               {/* Navigation Buttons */}
               <Button
                 onClick={scrollPrev}
-                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 w-12 h-12 rounded-full bg-white text-blue-600 hover:bg-white/90 shadow-lg"
+                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 w-12 h-12 rounded-full bg-white text-amber-600 hover:bg-white/90 shadow-lg"
                 size="icon"
                 data-testid="button-testimonial-prev"
               >
@@ -930,7 +930,7 @@ export default function Landing() {
               </Button>
               <Button
                 onClick={scrollNext}
-                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 w-12 h-12 rounded-full bg-white text-blue-600 hover:bg-white/90 shadow-lg"
+                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 w-12 h-12 rounded-full bg-white text-amber-600 hover:bg-white/90 shadow-lg"
                 size="icon"
                 data-testid="button-testimonial-next"
               >
@@ -948,7 +948,7 @@ export default function Landing() {
                     >
                       <Card className="bg-white p-6 shadow-lg h-full">
                         <div className="flex flex-col h-full">
-                          <Quote className="w-10 h-10 text-cyan-300 mb-4" />
+                          <Quote className="w-10 h-10 text-amber-300 mb-4" />
                           <p
                             className="text-gray-700 leading-relaxed mb-6 flex-1"
                             style={{ fontFamily: "Nunito, sans-serif" }}
@@ -957,7 +957,7 @@ export default function Landing() {
                           </p>
                           <div>
                             <p
-                              className="font-bold text-blue-700 mb-1"
+                              className="font-bold text-amber-700 mb-1"
                               style={{ fontFamily: "Fredoka, sans-serif" }}
                             >
                               {testimonial.name}
