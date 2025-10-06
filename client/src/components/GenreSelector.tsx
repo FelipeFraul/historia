@@ -5,6 +5,7 @@ export type Genre = "adventure" | "fantasy" | "scifi" | "mystery" | "comedy" | "
 interface GenreSelectorProps {
   selectedGenre: Genre | null;
   onSelectGenre: (genre: Genre) => void;
+  modalMode?: boolean;
 }
 
 const genres: { id: Genre; name: string; icon: typeof Compass; color: string }[] = [
@@ -19,13 +20,15 @@ const genres: { id: Genre; name: string; icon: typeof Compass; color: string }[]
   { id: "manga", name: "Mangá", icon: BookText, color: "genre-manga" },
 ];
 
-export default function GenreSelector({ selectedGenre, onSelectGenre }: GenreSelectorProps) {
+export default function GenreSelector({ selectedGenre, onSelectGenre, modalMode = false }: GenreSelectorProps) {
   return (
     <div className="w-full">
-      <h2 className="text-xl md:text-2xl font-display font-bold text-foreground mb-4 text-center">
+      <h2 className={`text-xl md:text-2xl font-bold mb-6 text-center ${
+        modalMode ? 'text-white' : 'text-foreground'
+      }`} style={{ fontFamily: "Fredoka, sans-serif" }}>
         Escolha seu gênero favorito
       </h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9 gap-3 md:gap-4">
+      <div className={`grid ${modalMode ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9'} gap-3 md:gap-4`}>
         {genres.map((genre) => {
           const Icon = genre.icon;
           const isSelected = selectedGenre === genre.id;
@@ -36,38 +39,39 @@ export default function GenreSelector({ selectedGenre, onSelectGenre }: GenreSel
               onClick={() => onSelectGenre(genre.id)}
               data-testid={`button-genre-${genre.id}`}
               className={`
-                relative flex flex-col items-center justify-center gap-2 p-4 md:p-5
-                rounded-2xl border-2 transition-all
-                hover-elevate active-elevate-2
-                ${isSelected 
-                  ? `bg-${genre.color}/10 border-${genre.color}` 
-                  : 'bg-card border-card-border hover:border-border'
+                flex items-center gap-3 px-4 py-3 rounded-full transition-all
+                ${modalMode 
+                  ? (isSelected 
+                      ? 'bg-white/30 text-white hover:bg-white/40 font-bold'
+                      : 'bg-white/10 text-white hover:bg-white/20'
+                    )
+                  : (isSelected 
+                      ? `border-2` 
+                      : 'bg-card border-2 border-card-border hover:border-border'
+                    )
                 }
+                hover-elevate active-elevate-2
               `}
-              style={isSelected ? {
+              style={!modalMode && isSelected ? {
                 backgroundColor: `hsl(var(--${genre.color}) / 0.1)`,
                 borderColor: `hsl(var(--${genre.color}))`
               } : undefined}
             >
               <Icon 
-                className={`w-8 h-8 md:w-10 md:h-10 transition-colors ${
-                  isSelected ? '' : 'text-muted-foreground'
+                className={`w-5 h-5 flex-shrink-0 ${
+                  modalMode 
+                    ? 'text-white'
+                    : (isSelected ? '' : 'text-muted-foreground')
                 }`}
-                style={isSelected ? { color: `hsl(var(--${genre.color}))` } : undefined}
+                style={!modalMode && isSelected ? { color: `hsl(var(--${genre.color}))` } : undefined}
               />
-              <span className={`text-xs md:text-sm font-semibold text-center ${
-                isSelected ? 'text-foreground' : 'text-muted-foreground'
-              }`}>
+              <span className={`text-base ${
+                modalMode
+                  ? 'text-white'
+                  : (isSelected ? 'font-semibold text-foreground' : 'font-semibold text-muted-foreground')
+              }`} style={{ fontFamily: "Nunito, sans-serif" }}>
                 {genre.name}
               </span>
-              {isSelected && (
-                <div 
-                  className="absolute -top-1 -right-1 w-6 h-6 rounded-full flex items-center justify-center text-white font-bold text-xs"
-                  style={{ backgroundColor: `hsl(var(--${genre.color}))` }}
-                >
-                  ✓
-                </div>
-              )}
             </button>
           );
         })}

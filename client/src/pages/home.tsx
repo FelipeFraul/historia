@@ -18,6 +18,12 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { Sparkles, ChevronRight, Quote, Star } from "lucide-react";
 import {
   Compass,
@@ -554,18 +560,28 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Mostrar todos os gêneros se expandido */}
-              {showAllGenres && (
-                <section className="mt-8">
+              {/* Modal de todos os gêneros */}
+              <Dialog open={showAllGenres} onOpenChange={setShowAllGenres}>
+                <DialogContent 
+                  className={`max-w-2xl border-0 p-8 rounded-3xl ${colorTheme.bg}`}
+                  data-testid="dialog-all-genres"
+                >
+                  <DialogTitle className="sr-only">
+                    Escolha seu gênero favorito
+                  </DialogTitle>
+                  <DialogDescription className="sr-only">
+                    Selecione um gênero literário para sua história: Aventura, Fantasia, Ficção Científica, Mistério, Comédia, Fábula, Realismo, Contos de Fadas ou Mangá.
+                  </DialogDescription>
                   <GenreSelector
                     selectedGenre={selectedGenre}
                     onSelectGenre={(genre) => {
                       setSelectedGenre(genre);
                       setShowAllGenres(false);
                     }}
+                    modalMode={true}
                   />
-                </section>
-              )}
+                </DialogContent>
+              </Dialog>
 
               {/* Input de tema quando um gênero é selecionado */}
               {selectedGenre && (
