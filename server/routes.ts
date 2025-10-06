@@ -164,6 +164,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userId,
         theme,
         genre,
+        subject: result.subject,
         story: result.story,
         learning: result.learning,
         questions: result.questions,

@@ -44,6 +44,7 @@ export const stories = pgTable("stories", {
   userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   theme: text("theme").notNull(),
   genre: text("genre").notNull(),
+  subject: text("subject").notNull(),
   story: text("story").notNull(),
   learning: text("learning").notNull(),
   questions: jsonb("questions").notNull().$type<string[]>(),

@@ -15,6 +15,7 @@ export interface StoryResult {
   story: string;
   learning: string;
   questions: string[];
+  subject: string;
 }
 
 interface AgeProfile {
@@ -168,6 +169,9 @@ INSTRUÇÕES OBRIGATÓRIAS:
    - Aplicar o conhecimento em situações novas
 
 FORMATO DE RESPOSTA OBRIGATÓRIO:
+===MATÉRIA===
+[identifique APENAS UMA matéria escolar principal relacionada ao tema "${theme}". Escolha entre: Português, Matemática, Ciências, História, Geografia, Artes, Educação Física, Inglês, ou se for interdisciplinar escreva "Multidisciplinar"]
+
 ===HISTÓRIA===
 [escreva aqui a história educativa completa que ENSINA "${theme}" no estilo ${genreData?.name || genre} AUTÊNTICO com todas as características obrigatórias mencionadas]
 
@@ -212,14 +216,16 @@ FORMATO DE RESPOSTA OBRIGATÓRIO:
 
     const response = completion.choices[0]?.message?.content || "";
     
+    const subjectMatch = response.match(/===MATÉRIA===([\s\S]*?)===HISTÓRIA===/);
     const storyMatch = response.match(/===HISTÓRIA===([\s\S]*?)===APRENDIZADO===/);
     const learningMatch = response.match(/===APRENDIZADO===([\s\S]*?)===PERGUNTAS===/);
     const questionsMatch = response.match(/===PERGUNTAS===([\s\S]*?)$/);
 
-    if (!storyMatch || !learningMatch || !questionsMatch) {
+    if (!subjectMatch || !storyMatch || !learningMatch || !questionsMatch) {
       throw new Error("Resposta do Groq não está no formato esperado");
     }
 
+    const subject = subjectMatch[1].trim();
     const story = storyMatch[1].trim();
     const learning = learningMatch[1].trim();
     const questionsText = questionsMatch[1].trim();
@@ -236,6 +242,7 @@ FORMATO DE RESPOSTA OBRIGATÓRIO:
     }
 
     return {
+      subject,
       story,
       learning,
       questions,
