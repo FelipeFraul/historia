@@ -271,55 +271,50 @@ export default function Landing() {
         className="relative bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500 py-20 md:py-28"
       >
         <div className="container mx-auto px-4 relative z-10">
-          <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0">
-            <div className="grid md:grid-cols-2 gap-0">
-              <div className="relative h-64 md:h-auto overflow-hidden">
-                <img
-                  src={presentationImage}
-                  alt="Contação de histórias"
-                  className="w-full h-full object-cover"
-                />
+          <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 p-8 md:p-12">
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+              {/* Coluna Esquerda */}
+              <div className="flex flex-col items-start">
+                <h2
+                  className="text-4xl md:text-6xl font-bold mb-6"
+                  style={{ 
+                    fontFamily: "Fredoka, sans-serif",
+                    color: "#4FC3F7"
+                  }}
+                >
+                  7 Days
+                  <br />
+                  Free Trial
+                </h2>
+                <Button
+                  size="lg"
+                  className="text-lg px-8 py-6 bg-green-500 hover:bg-green-600 text-white shadow-lg rounded-full font-bold"
+                  data-testid="button-try-now"
+                >
+                  TRY NOW
+                </Button>
               </div>
 
-              <div className="p-8 md:p-12">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                    <Sparkles className="w-9 h-9 text-white" />
-                  </div>
-                  <h2
-                    className="text-3xl md:text-5xl font-bold text-gray-800"
-                    style={{ fontFamily: "Fredoka, sans-serif" }}
-                  >
-                    Apresentação
-                  </h2>
-                </div>
-
-                <div
-                  className="space-y-5 text-base md:text-lg text-gray-700 leading-relaxed"
-                  style={{ fontFamily: "Nunito, sans-serif" }}
+              {/* Coluna Direita */}
+              <div className="flex flex-col items-start">
+                <h2
+                  className="text-4xl md:text-6xl font-bold mb-6"
+                  style={{ 
+                    fontFamily: "Fredoka, sans-serif",
+                    color: "#4FC3F7"
+                  }}
                 >
-                  <p>
-                    O histórIa é um espaço onde cada aprendizado começa com uma
-                    história. Aqui, o que você quiser entender — matemática,
-                    ciências, sentimentos ou o mundo — vira uma aventura feita
-                    sob medida para você.
-                  </p>
-                  <p>
-                    Você só precisa escrever um tema. Pode ser algo como{" "}
-                    <strong>planetas</strong>, <strong>amizade</strong>,{" "}
-                    <strong>floresta amazônica</strong>,{" "}
-                    <strong>frações</strong>, <strong>dinossauros</strong>,{" "}
-                    <strong>paciência</strong> ou qualquer outro assunto que
-                    desperte curiosidade.
-                  </p>
-                  <p>
-                    A inteligência do histórIa transforma esse tema em uma
-                    narrativa única, com personagens, descobertas e lições
-                    escondidas nas entrelinhas. Cada história termina com{" "}
-                    <strong>10 perguntas especiais</strong> para pensar,
-                    imaginar e aprender de verdade.
-                  </p>
-                </div>
+                  Create &
+                  <br />
+                  Share
+                </h2>
+                <Button
+                  size="lg"
+                  className="text-lg px-8 py-6 bg-green-500 hover:bg-green-600 text-white shadow-lg rounded-full font-bold"
+                  data-testid="button-learn-more"
+                >
+                  LEARN MORE
+                </Button>
               </div>
             </div>
           </Card>
