@@ -584,7 +584,7 @@ export default function Landing() {
                   className="text-gray-700 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  Digite qualquer tema que desperte curiosidade — pode ser sobre animais, planetas, sentimentos ou o que quiser aprender hoje.
+                  Digite qualquer tema, de qualquer matéria.pode ser sobre animais, planetas, sentimentos ou o que quiser aprender hoje.
                 </p>
               </div>
 
