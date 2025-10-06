@@ -5,18 +5,25 @@ import { GoogleGenAI, Modality } from "@google/genai";
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
 
 export async function generateStoryImagePrompt(story: string, theme: string): Promise<string> {
-  const systemPrompt = `Você é um especialista em criar prompts para geração de imagens infantis.
+  const systemPrompt = `Você é um especialista em criar prompts para geração de imagens infantis educativas.
 Analise a história fornecida e crie um prompt detalhado para gerar uma imagem ilustrativa.
+
+IMPORTANTE: A imagem deve focar ESPECIFICAMENTE no momento/conceito relacionado ao TEMA PRINCIPAL.
+Por exemplo:
+- Se o tema é "crase", a imagem deve ilustrar a cena onde a crase está sendo explicada ou demonstrada
+- Se o tema é "sistema solar", a imagem deve mostrar os planetas e o espaço
+- Se o tema é "fotossíntese", a imagem deve mostrar plantas fazendo fotossíntese
+
 A imagem deve ser:
-- Lúdica e colorida
+- Lúdica e muito colorida
 - Apropriada para crianças de 8-12 anos
-- Estilo cartoon/desenho animado
-- Representar a cena ou momento principal da história
-- Muito colorida e vibrante
+- Estilo cartoon/desenho animado vibrante
+- Representar o momento CHAVE onde o tema principal é abordado na história
+- FOCAR visualmente no conceito do tema (${theme})
 
 Responda APENAS com o prompt em inglês, sem explicações adicionais.`;
 
-  const prompt = `História: ${story}\n\nTema: ${theme}\n\nCrie um prompt detalhado para gerar uma imagem ilustrativa desta história.`;
+  const prompt = `História completa: ${story}\n\nTEMA PRINCIPAL (FOCO DA IMAGEM): ${theme}\n\nCrie um prompt detalhado para gerar uma imagem que ilustre ESPECIFICAMENTE o momento da história onde o tema "${theme}" é abordado. A imagem deve ser o ponto chave visual representando "${theme}".`;
 
   const response = await ai.models.generateContent({
     model: "gemini-2.5-flash",
