@@ -43,10 +43,11 @@ interface OnboardingData {
   childName: string;
   childEmail: string;
   age: string;
-  favoriteSubjects: string[];
   readingLevel: string;
-  parentEmail1: string;
-  parentEmail2: string;
+  fatherName: string;
+  motherName: string;
+  fatherEmail: string;
+  motherEmail: string;
 }
 
 const genreIcons: Record<Genre, typeof Compass> = {
@@ -121,12 +122,13 @@ export default function Home() {
     mutationFn: async (data: OnboardingData) => {
       return await apiRequest("/api/onboarding", "POST", {
         childName: data.childName,
-        childEmail: data.childEmail,
-        age: parseInt(data.age),
-        favoriteSubjects: data.favoriteSubjects,
+        childEmail: data.childEmail || "",
+        age: data.age ? parseInt(data.age) : null,
         readingLevel: data.readingLevel,
-        parentEmail1: data.parentEmail1,
-        parentEmail2: data.parentEmail2,
+        fatherName: data.fatherName || "",
+        motherName: data.motherName || "",
+        fatherEmail: data.fatherEmail || "",
+        motherEmail: data.motherEmail || "",
       });
     },
     onSuccess: () => {
