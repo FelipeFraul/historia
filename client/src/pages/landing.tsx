@@ -1067,36 +1067,49 @@ export default function Landing() {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-7xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              {/* Left Column - Text Content */}
-              <div className="text-white">
-                <div
-                  className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-6"
-                  data-testid="badge-comece"
-                >
-                  <span
-                    className="font-semibold"
-                    style={{ fontFamily: "Nunito, sans-serif" }}
-                  >
-                    Quem Já Aprendeu
-                  </span>
-                </div>
-                
-                <h2
-                  className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
-                  style={{ fontFamily: "Fredoka, sans-serif" }}
-                  data-testid="title-comece"
-                >
-                  Vozes do história
-                </h2>
-                
-                <p
-                  className="text-lg md:text-xl text-white/90 mb-10 leading-relaxed"
+            {/* Badge, Título e Subtítulo - Centralizados */}
+            <div className="text-center mb-12">
+              <div
+                className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
+                data-testid="badge-comece"
+              >
+                <span
+                  className="font-semibold"
                   style={{ fontFamily: "Nunito, sans-serif" }}
-                  data-testid="subtitle-comece"
                 >
-                  Crianças, pais e professores contam como aprender virou algo
-                  leve, divertido e cheio de descobertas dentro do história.
+                  Quem Já Aprendeu
+                </span>
+              </div>
+              <h2
+                className="text-4xl md:text-6xl font-bold text-white mb-4"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+                data-testid="title-comece"
+              >
+                Vozes do história
+              </h2>
+              <p
+                className="text-xl text-white/90 max-w-3xl mx-auto"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+                data-testid="subtitle-comece"
+              >
+                Crianças, pais e professores contam como aprender virou algo
+                leve, divertido e cheio de descobertas dentro do história.
+              </p>
+            </div>
+
+            {/* Conteúdo em duas colunas */}
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              {/* Left Column - Text and Buttons */}
+              <div className="text-white">
+                <p
+                  className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Porque seu filho merece aprender com significado, não por
+                  obrigação. No histórIa, cada tema vira uma aventura que
+                  desperta perguntas, risadas e descobertas reais. Aqui,
+                  aprender é sentir, imaginar e entender o mundo com brilho nos
+                  olhos — do jeito que toda infância deveria ser.
                 </p>
 
                 {/* CTA Buttons */}
