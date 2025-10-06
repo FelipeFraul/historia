@@ -1060,87 +1060,113 @@ export default function Landing() {
       {/* Call to Action Section */}
       <section
         id="comece"
-        className="relative bg-gradient-to-br from-cyan-500 via-teal-500 to-cyan-600 py-20 md:py-28"
+        className="relative bg-gradient-to-br from-cyan-500 via-teal-500 to-cyan-600 py-20 md:py-28 overflow-hidden"
       >
+        {/* Glow effect */}
+        <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-blue-400/30 rounded-full blur-3xl" />
+        
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-7xl mx-auto">
-            {/* Badge, Título e Subtítulo */}
-            <div className="text-center mb-12">
-              <div
-                className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
-                data-testid="badge-comece"
-              >
-                <span
-                  className="font-semibold"
-                  style={{ fontFamily: "Nunito, sans-serif" }}
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              {/* Left Column - Text Content */}
+              <div className="text-white">
+                <div
+                  className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-6"
+                  data-testid="badge-comece"
                 >
-                  Comece Agora
-                </span>
-              </div>
-              <h2
-                className="text-4xl md:text-6xl font-bold text-white mb-6"
-                style={{ fontFamily: "Fredoka, sans-serif" }}
-                data-testid="title-comece"
-              >
-                Crie Sua Primeira História
-              </h2>
-              <p
-                className="text-xl text-white/90 max-w-3xl mx-auto mb-8"
-                style={{ fontFamily: "Nunito, sans-serif" }}
-                data-testid="subtitle-comece"
-              >
-                Um tema, uma ideia e um toque de imaginação. Deixe a
-                inteligência do histórIa transformar o aprendizado em uma
-                aventura feita só pra você.
-              </p>
-            </div>
+                  <span
+                    className="font-semibold"
+                    style={{ fontFamily: "Nunito, sans-serif" }}
+                  >
+                    Comece Agora
+                  </span>
+                </div>
+                
+                <h2
+                  className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
+                  style={{ fontFamily: "Fredoka, sans-serif" }}
+                  data-testid="title-comece"
+                >
+                  Crie Sua Primeira História
+                </h2>
+                
+                <p
+                  className="text-lg md:text-xl text-white/90 mb-8"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                  data-testid="subtitle-comece"
+                >
+                  Um tema, uma ideia e um toque de imaginação. Deixe a
+                  inteligência do histórIa transformar o aprendizado em uma
+                  aventura feita só pra você.
+                </p>
 
-            {/* Content Card */}
-            <Card className="max-w-4xl mx-auto bg-white p-8 md:p-12 shadow-2xl">
-              <div className="text-center space-y-6">
-                <p
-                  className="text-lg md:text-xl text-gray-700 leading-relaxed"
-                  style={{ fontFamily: "Nunito, sans-serif" }}
-                >
-                  Porque seu filho merece aprender com significado, não por
-                  obrigação. No histórIa, cada tema vira uma aventura que
-                  desperta perguntas, risadas e descobertas reais. Aqui,
-                  aprender é sentir, imaginar e entender o mundo com brilho nos
-                  olhos — do jeito que toda infância deveria ser.
-                </p>
-                <p
-                  className="text-lg md:text-xl text-gray-700 leading-relaxed"
-                  style={{ fontFamily: "Nunito, sans-serif" }}
-                >
-                  Cada história é um convite pra sonhar, descobrir e crescer.
-                  Porque o conhecimento é mais bonito quando vem com
-                  encantamento.
-                </p>
+                {/* Benefits List */}
+                <div className="space-y-4 mb-10">
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl">✨</span>
+                    <p
+                      className="text-white/90"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Porque seu filho merece aprender com significado, não por obrigação
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl">🎯</span>
+                    <p
+                      className="text-white/90"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Cada tema vira uma aventura que desperta perguntas, risadas e descobertas reais
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl">🌟</span>
+                    <p
+                      className="text-white/90"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Cada história é um convite pra sonhar, descobrir e crescer
+                    </p>
+                  </div>
+                </div>
 
                 {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-10">
+                <div className="flex flex-col sm:flex-row gap-4">
                   <Button
                     size="lg"
-                    className="text-xl px-12 py-7 w-full sm:w-auto bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 shadow-xl transform hover:scale-105 transition-all text-white"
+                    className="text-lg px-10 py-6 bg-white text-cyan-600 hover:bg-gray-100 shadow-xl transform hover:scale-105 transition-all font-bold"
                     onClick={handleLogin}
                     data-testid="button-cta-login"
                   >
-                    <LogIn className="mr-2 w-6 h-6" />
+                    <LogIn className="mr-2 w-5 h-5" />
                     Entrar
                   </Button>
                   <Button
                     size="lg"
                     variant="outline"
-                    className="text-xl px-12 py-7 w-full sm:w-auto border-2 border-cyan-600 text-cyan-700 hover:bg-cyan-50 shadow-xl transform hover:scale-105 transition-all"
+                    className="text-lg px-10 py-6 border-2 border-white text-white hover:bg-white/10 shadow-xl transform hover:scale-105 transition-all font-bold"
                     onClick={handleSignup}
                     data-testid="button-cta-signup"
                   >
-                    <UserPlus className="mr-2 w-6 h-6" />
+                    <UserPlus className="mr-2 w-5 h-5" />
                     Cadastrar
                   </Button>
                 </div>
               </div>
-            </Card>
+
+              {/* Right Column - Visual/Image */}
+              <div className="relative">
+                <div className="relative">
+                  <img
+                    src={heroGirlImage}
+                    alt="Criança aprendendo com história"
+                    className="w-full h-auto rounded-2xl shadow-2xl"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-cyan-900/20 via-transparent to-transparent rounded-2xl" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
