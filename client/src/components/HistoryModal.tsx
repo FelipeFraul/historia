@@ -17,6 +17,7 @@ interface HistoryModalProps {
   onOpenChange: (open: boolean) => void;
   history: StoryHistory[];
   onSelectStory: (id: string) => void;
+  titleColor: string;
 }
 
 const genreLabels: Record<Genre, string> = {
@@ -43,12 +44,12 @@ const genreColors: Record<Genre, string> = {
   manga: "genre-manga",
 };
 
-export default function HistoryModal({ open, onOpenChange, history, onSelectStory }: HistoryModalProps) {
+export default function HistoryModal({ open, onOpenChange, history, onSelectStory, titleColor }: HistoryModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto" data-testid="modal-history" aria-describedby="history-description">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-display font-bold">
+          <DialogTitle className="text-2xl font-display font-bold" style={{ color: titleColor }}>
             Suas Histórias
           </DialogTitle>
           <DialogDescription id="history-description">

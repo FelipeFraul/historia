@@ -587,6 +587,7 @@ export default function Home() {
                 story={currentStory.story}
                 learning={currentStory.learning}
                 questions={currentStory.questions}
+                titleColor={colorTheme.titleColor}
               />
             </section>
 
@@ -594,6 +595,7 @@ export default function Home() {
               <StarRating
                 rating={currentStory.rating || 0}
                 onRatingChange={handleRatingChange}
+                titleColor={colorTheme.titleColor}
               />
             </section>
           </>
@@ -605,6 +607,7 @@ export default function Home() {
         onOpenChange={setHistoryOpen}
         history={history}
         onSelectStory={handleSelectFromHistory}
+        titleColor={colorTheme.titleColor}
       />
     </div>
   );

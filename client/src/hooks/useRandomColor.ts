@@ -3,36 +3,44 @@ import { useState } from "react";
 export interface ColorTheme {
   bg: string;
   navbar: string;
+  titleColor: string;
 }
 
 const colorThemes: ColorTheme[] = [
   {
     bg: "bg-gradient-to-br from-sky-400 to-sky-500",
     navbar: "bg-sky-500",
+    titleColor: "#0369a1", // sky-700
   },
   {
     bg: "bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500",
     navbar: "bg-orange-500",
+    titleColor: "#c2410c", // orange-700
   },
   {
     bg: "bg-gradient-to-br from-emerald-500 via-green-500 to-emerald-600",
     navbar: "bg-emerald-500",
+    titleColor: "#047857", // emerald-700
   },
   {
     bg: "bg-gradient-to-br from-red-500 via-orange-500 to-red-600",
     navbar: "bg-red-500",
+    titleColor: "#b91c1c", // red-700
   },
   {
     bg: "bg-gradient-to-br from-purple-600 via-violet-600 to-purple-700",
     navbar: "bg-purple-600",
+    titleColor: "#6b21a8", // purple-800
   },
   {
     bg: "bg-gradient-to-br from-yellow-400 via-yellow-500 to-yellow-600",
     navbar: "bg-yellow-500",
+    titleColor: "#a16207", // yellow-700
   },
   {
     bg: "bg-gradient-to-br from-cyan-500 via-teal-500 to-cyan-600",
     navbar: "bg-cyan-600",
+    titleColor: "#0e7490", // cyan-700
   },
 ];
 

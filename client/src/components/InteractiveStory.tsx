@@ -13,6 +13,7 @@ interface InteractiveStoryProps {
   story: string;
   learning: string;
   questions: string[];
+  titleColor: string;
 }
 
 export default function InteractiveStory({
@@ -20,6 +21,7 @@ export default function InteractiveStory({
   story,
   learning,
   questions,
+  titleColor,
 }: InteractiveStoryProps) {
   const { toast } = useToast();
   const [selectedWords, setSelectedWords] = useState<Set<string>>(new Set());
@@ -237,7 +239,7 @@ export default function InteractiveStory({
       {savedWords.length > 0 && (
         <Card className="p-6 md:p-8">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-2xl font-display font-bold text-foreground flex items-center gap-2">
+            <h3 className="text-2xl font-display font-bold flex items-center gap-2" style={{ color: titleColor }}>
               <BookOpen className="w-6 h-6" />
               Meu Dicionário ({savedWords.length} palavras)
             </h3>
@@ -273,7 +275,7 @@ export default function InteractiveStory({
       {/* Questions - One at a time */}
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-2xl font-display font-bold text-foreground text-white">
+          <h3 className="text-2xl font-display font-bold text-white" style={{ color: titleColor }}>
             Perguntas para você responder
           </h3>
           {allQuestionsCompleted && (
@@ -319,7 +321,7 @@ export default function InteractiveStory({
             <p className="font-semibold text-lg text-foreground">
               Pergunta {currentQuestionIndex + 1} de {questions.length}
             </p>
-            <p className="text-xl font-display text-foreground">
+            <p className="text-xl font-display" style={{ color: titleColor }}>
               {questions[currentQuestionIndex]}
             </p>
 
