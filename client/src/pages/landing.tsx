@@ -40,40 +40,55 @@ export default function Landing() {
       title: "O Reino das Duas Asas",
       genre: "Fantasia",
       topic: "Crase",
-      quote: "No Reino das Letras, havia duas asas que só voavam juntas: a asa da palavra e a asa do lugar. Quando se encontravam, nascia uma nova força — e o caminho ficava completo.",
-      lesson: 'quando duas palavras pedem o som de um "a" só, nasce a crase — união que mostra direção e sentido.'
+      quote:
+        "No Reino das Letras, havia duas asas que só voavam juntas: a asa da palavra e a asa do lugar. Quando se encontravam, nascia uma nova força — e o caminho ficava completo.",
+      lesson:
+        'quando duas palavras pedem o som de um "a" só, união que mostra direção e sentido.',
     },
     {
       title: "O Robô das Partes Iguais",
       genre: "Ficção Científica",
       topic: "Fração",
-      quote: "O robô F-4 precisava dividir uma barra de energia. Quando cortou em quatro pedaços, entendeu que cada parte era 1/4 do todo. Somando as partes, a barra voltava a ser inteira outra vez.",
-      lesson: "a fração representa partes de um todo — 1/4, 1/2, etc."
+      quote:
+        "O robô F-4 precisava dividir uma barra de energia. Quando cortou em quatro pedaços, entendeu que cada parte era 1/4 do todo. Somando as partes, a barra voltava a ser inteira outra vez.",
+      lesson: "a fração representa partes de um todo — 1/4, 1/2, etc.",
     },
     {
       title: "A Viagem dos Cinco Continentes",
       genre: "Aventura",
       topic: "Continentes",
-      quote: "Maya ganhou um globo e girava se perguntando sobre cada um dos continentes: América, Europa, África, Ásia e Oceania. Cada lugar tinha pessoas, comidas e histórias diferentes, mesmo sendo um único planeta.",
-      lesson: "existem cinco continentes principais e cada um tem suas características culturais."
+      quote:
+        "Maya ganhou um globo e girava se perguntando sobre cada um dos continentes: América, Europa, África, Ásia e Oceania. Cada lugar tinha pessoas, comidas e histórias diferentes, mesmo sendo um único planeta.",
+      lesson:
+        "existem cinco continentes principais e cada um tem suas características culturais.",
     },
     {
       title: "O Segredo da Planta Brilhante",
       genre: "Mistério",
       topic: "Fotossíntese",
-      quote: "Tomás achou que sua planta era mágica porque brilhava toda manhã. A avó explicou que ela só estava comendo luz. Assim, ele aprendeu que as plantas se alimentam do sol para crescer.",
-      lesson: "fotossíntese — as plantas produzem seu alimento com a luz do sol."
+      quote:
+        "Tomás achou que sua planta era mágica porque brilhava toda manhã. A avó explicou que ela só estava comendo luz. Assim, ele aprendeu que as plantas se alimentam do sol para crescer.",
+      lesson:
+        "fotossíntese — as plantas produzem seu alimento com a luz do sol.",
     },
     {
       title: "A Viagem das Três Caravelas",
       genre: "Mangá",
       topic: "Descobrimento do Brasil",
-      quote: "Em 1500, Pedro Álvares Cabral partiu de Portugal com suas caravelas. Quando avistou uma terra nova, chamou de Ilha de Vera Cruz. O menino Kenji desenhou tudo e aprendeu que era o Brasil nascendo.",
-      lesson: "o descobrimento do Brasil aconteceu em 1500, com Pedro Álvares Cabral e suas caravelas."
-    }
+      quote:
+        "Em 1500, Pedro Álvares Cabral partiu de Portugal com suas caravelas. Quando avistou uma terra nova, chamou de Ilha de Vera Cruz. O menino Kenji desenhou tudo e aprendeu que era o Brasil nascendo.",
+      lesson:
+        "o descobrimento do Brasil aconteceu em 1500, com Pedro Álvares Cabral e suas caravelas.",
+    },
   ];
 
-  const genres = ["Fantasia", "Ficção Científica", "Aventura", "Mistério", "Mangá"];
+  const genres = [
+    "Fantasia",
+    "Ficção Científica",
+    "Aventura",
+    "Mistério",
+    "Mangá",
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -747,19 +762,20 @@ export default function Landing() {
                 style={{ fontFamily: "Nunito, sans-serif" }}
                 data-testid="subtitle-trechos"
               >
-                Veja como a IA transforma cada tema em uma aventura educativa, misturando gêneros literários com aprendizado de verdade.
+                Veja como a IA transforma cada tema em uma aventura em diversos
+                gêneros de forma educativa.
               </p>
             </div>
 
             {/* Layout 30% / 70% */}
             <div className="grid md:grid-cols-[30%_70%] gap-8">
               {/* Coluna Esquerda - Botões de Gêneros */}
-              <div className="space-y-3">
+              <div className="flex flex-col gap-3">
                 {genres.map((genre, index) => (
                   <Button
                     key={genre}
                     onClick={() => setSelectedStory(index)}
-                    className={`w-full justify-start text-left p-4 h-auto ${
+                    className={`w-full justify-start text-left p-4 flex-1 ${
                       selectedStory === index
                         ? "bg-white text-purple-700 hover:bg-white"
                         : "bg-white/10 text-white hover:bg-white/20"
@@ -781,11 +797,14 @@ export default function Landing() {
                 <Card className="bg-white p-8 md:p-10 shadow-lg relative">
                   {/* Aspas grandes no topo esquerdo */}
                   <Quote className="absolute top-6 left-6 w-16 h-16 text-purple-200" />
-                  
+
                   <div className="relative z-10 pl-12">
                     <h4
                       className="text-2xl md:text-3xl font-bold mb-2"
-                      style={{ fontFamily: "Fredoka, sans-serif", color: "#9333ea" }}
+                      style={{
+                        fontFamily: "Fredoka, sans-serif",
+                        color: "#9333ea",
+                      }}
                     >
                       {stories[selectedStory].title}
                     </h4>
@@ -793,7 +812,8 @@ export default function Landing() {
                       className="text-sm text-gray-500 mb-6"
                       style={{ fontFamily: "Nunito, sans-serif" }}
                     >
-                      {stories[selectedStory].genre} – {stories[selectedStory].topic}
+                      {stories[selectedStory].genre} –{" "}
+                      {stories[selectedStory].topic}
                     </p>
                     <p
                       className="text-lg md:text-xl text-gray-700 italic mb-6 leading-relaxed"
