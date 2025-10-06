@@ -460,11 +460,11 @@ export default function Landing() {
           </div>
 
           {/* Card principal */}
-          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-hidden">
-            <div className="grid md:grid-cols-3 gap-8 p-8 md:p-12 items-end">
+          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-visible relative">
+            <div className="grid md:grid-cols-3 gap-8 p-8 md:p-12 relative min-h-[300px]">
               {/* Coluna 1 - Texto esquerda */}
               <div
-                className="text-base md:text-lg text-gray-700 leading-relaxed flex flex-col justify-center"
+                className="text-base md:text-lg text-gray-700 leading-relaxed flex flex-col justify-center z-10"
                 style={{ fontFamily: "Nunito, sans-serif" }}
               >
                 <p>
@@ -477,20 +477,19 @@ export default function Landing() {
               </div>
 
               {/* Coluna 2 - Imagem central */}
-              <div className="flex justify-center items-end h-full">
-                <img
-                  src={unicornChildImage}
-                  alt="Criança feliz aprendendo"
-                  className="w-[140%] max-w-none md:w-[120%] lg:w-[100%] xl:w-[90%] h-auto object-contain"
-                  style={{
-                    alignSelf: "flex-end",
-                  }}
-                />
+              <div className="relative h-full">
+                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-[160%]">
+                  <img
+                    src={unicornChildImage}
+                    alt="Criança feliz aprendendo"
+                    className="w-full h-auto"
+                  />
+                </div>
               </div>
 
               {/* Coluna 3 - Texto direita */}
               <div
-                className="text-base md:text-lg text-gray-700 leading-relaxed flex flex-col justify-center"
+                className="text-base md:text-lg text-gray-700 leading-relaxed flex flex-col justify-center z-10"
                 style={{ fontFamily: "Nunito, sans-serif" }}
               >
                 <p>
