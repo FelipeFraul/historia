@@ -199,7 +199,10 @@ export default function Landing() {
         <div className="container mx-auto px-6 pt-32 pb-12 relative z-10 h-full">
           <div className="flex items-start min-h-[600px]">
             {/* Left-aligned Title */}
-            <div className="text-left space-y-8 max-w-4xl" style={{ '--tw-space-y-reverse': 2 } as React.CSSProperties}>
+            <div
+              className="text-left space-y-8 max-w-4xl"
+              style={{ "--tw-space-y-reverse": 2 } as React.CSSProperties}
+            >
               <h1
                 className="font-black text-white"
                 style={{
@@ -241,11 +244,11 @@ export default function Landing() {
 
             {/* Hero Image - positioned at bottom right */}
             <div className="absolute bottom-0 right-0 flex justify-end items-end">
-              <img 
-                src={heroGirlImage} 
-                alt="Criança feliz com celular" 
+              <img
+                src={heroGirlImage}
+                alt="Criança feliz com celular"
                 className="object-contain"
-                style={{ width: '46rem' }}
+                style={{ width: "46rem" }}
               />
             </div>
 
@@ -276,90 +279,144 @@ export default function Landing() {
           <div className="max-w-7xl mx-auto">
             {/* Badge, Título e Subtítulo */}
             <div className="text-center mb-12">
-              <div className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4" data-testid="badge-apresentacao">
-                <span className="font-semibold" style={{ fontFamily: "Nunito, sans-serif" }}>
+              <div
+                className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
+                data-testid="badge-apresentacao"
+              >
+                <span
+                  className="font-semibold"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
                   Feito com inteligência e imaginação
                 </span>
               </div>
-              <h2 
+              <h2
                 className="text-4xl md:text-6xl font-bold text-white mb-4"
                 style={{ fontFamily: "Fredoka, sans-serif" }}
                 data-testid="title-apresentacao"
               >
                 Onde cada tema vira uma história
               </h2>
-              <p 
+              <p
                 className="text-xl text-white/90 max-w-3xl mx-auto"
                 style={{ fontFamily: "Nunito, sans-serif" }}
                 data-testid="subtitle-apresentacao"
               >
-                Escreva um assunto, descubra uma aventura e aprenda enquanto imagina.
+                Escreva um assunto, descubra uma aventura e aprenda enquanto
+                imagina.
               </p>
             </div>
 
             {/* Cards em 4 colunas */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {/* Coluna 1 */}
-              <div className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center" data-testid="card-apresentacao-1">
+              <div
+                className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
+                data-testid="card-apresentacao-1"
+              >
                 <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
                   <Sparkles className="w-8 h-8 text-white" />
                 </div>
-                <h3 
+                <h3
                   className="text-2xl font-bold mb-3"
-                  style={{ fontFamily: "Fredoka, sans-serif", color: "#4FC3F7" }}
+                  style={{
+                    fontFamily: "Fredoka, sans-serif",
+                    color: "#4FC3F7",
+                  }}
                 >
                   Mundo Encantado
                 </h3>
-                <p className="text-gray-700 leading-relaxed" style={{ fontFamily: "Nunito, sans-serif" }}>
-                  O histórIa é um espaço onde cada aprendizado começa com uma história. Aqui, cada tema ganha vida de forma leve e divertida, misturando imaginação e conhecimento em uma só experiência.
+                <p
+                  className="text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Um espaço onde cada aprendizado começa com uma história. Aqui,
+                  cada tema ganha vida de forma leve e divertida, misturando
+                  imaginação e conhecimento em uma só experiência.
                 </p>
               </div>
 
               {/* Coluna 2 */}
-              <div className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center" data-testid="card-apresentacao-2">
+              <div
+                className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
+                data-testid="card-apresentacao-2"
+              >
                 <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
                   <Rocket className="w-8 h-8 text-white" />
                 </div>
-                <h3 
+                <h3
                   className="text-2xl font-bold mb-3"
-                  style={{ fontFamily: "Fredoka, sans-serif", color: "#4FC3F7" }}
+                  style={{
+                    fontFamily: "Fredoka, sans-serif",
+                    color: "#4FC3F7",
+                  }}
                 >
                   Aprender Brincando
                 </h3>
-                <p className="text-gray-700 leading-relaxed" style={{ fontFamily: "Nunito, sans-serif" }}>
-                  Tudo o que você quiser entender — matemática, ciências, sentimentos ou o mundo ao seu redor — se transforma em uma aventura feita sob medida para você e para o seu jeito de aprender.
+                <p
+                  className="text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Tudo o que você quiser entender — matemática, ciências,
+                  sentimentos ou o mundo ao seu redor — se transforma em uma
+                  aventura feita sob medida para você e para o seu jeito de
+                  aprender.
                 </p>
               </div>
 
               {/* Coluna 3 */}
-              <div className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center" data-testid="card-apresentacao-3">
+              <div
+                className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
+                data-testid="card-apresentacao-3"
+              >
                 <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
                   <Lightbulb className="w-8 h-8 text-white" />
                 </div>
-                <h3 
+                <h3
                   className="text-2xl font-bold mb-3"
-                  style={{ fontFamily: "Fredoka, sans-serif", color: "#4FC3F7" }}
+                  style={{
+                    fontFamily: "Fredoka, sans-serif",
+                    color: "#4FC3F7",
+                  }}
                 >
                   Escolha Livre
                 </h3>
-                <p className="text-gray-700 leading-relaxed" style={{ fontFamily: "Nunito, sans-serif" }}>
-                  Basta escrever um tema. Pode ser planetas, amizade, floresta amazônica, frações, dinossauros, paciência ou qualquer outro assunto que desperte sua curiosidade e vontade de descobrir mais.
+                <p
+                  className="text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Basta escrever um tema. Pode ser planetas, amizade, floresta
+                  amazônica, frações, dinossauros, paciência ou qualquer outro
+                  assunto que desperte sua curiosidade e vontade de descobrir
+                  mais.
                 </p>
               </div>
 
               {/* Coluna 4 */}
-              <div className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center" data-testid="card-apresentacao-4">
+              <div
+                className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
+                data-testid="card-apresentacao-4"
+              >
                 <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
                   <BookOpen className="w-8 h-8 text-white" />
                 </div>
-                <h3 
+                <h3
                   className="text-2xl font-bold mb-3"
-                  style={{ fontFamily: "Fredoka, sans-serif", color: "#4FC3F7" }}
+                  style={{
+                    fontFamily: "Fredoka, sans-serif",
+                    color: "#4FC3F7",
+                  }}
                 >
                   História Viva
                 </h3>
-                <p className="text-gray-700 leading-relaxed" style={{ fontFamily: "Nunito, sans-serif" }}>
-                  A inteligência do histórIa transforma esse tema em uma narrativa única, com personagens, descobertas e lições escondidas nas entrelinhas. No final, você recebe 10 perguntas especiais para pensar, imaginar e aprender de verdade.
+                <p
+                  className="text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  A inteligência do histórIa transforma esse tema em uma
+                  narrativa única, com personagens, descobertas e lições
+                  escondidas nas entrelinhas. No final, você recebe 10 perguntas
+                  especiais para pensar, imaginar e aprender de verdade.
                 </p>
               </div>
             </div>
@@ -375,24 +432,31 @@ export default function Landing() {
         <div className="container mx-auto px-4 relative z-10">
           {/* Badge, Título e Subtítulo */}
           <div className="text-center mb-12">
-            <div className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4" data-testid="badge-proposito">
-              <span className="font-semibold" style={{ fontFamily: "Nunito, sans-serif" }}>
+            <div
+              className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
+              data-testid="badge-proposito"
+            >
+              <span
+                className="font-semibold"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
                 Feito com inteligência e imaginação
               </span>
             </div>
-            <h2 
+            <h2
               className="text-4xl md:text-6xl font-bold text-white mb-4"
               style={{ fontFamily: "Fredoka, sans-serif" }}
               data-testid="title-proposito"
             >
               Onde cada tema vira uma história
             </h2>
-            <p 
+            <p
               className="text-xl text-white/90 max-w-3xl mx-auto"
               style={{ fontFamily: "Nunito, sans-serif" }}
               data-testid="subtitle-proposito"
             >
-              Escreva um assunto, descubra uma aventura e aprenda enquanto imagina.
+              Escreva um assunto, descubra uma aventura e aprenda enquanto
+              imagina.
             </p>
           </div>
 
@@ -448,24 +512,31 @@ export default function Landing() {
         <div className="container mx-auto px-4 relative z-10">
           {/* Badge, Título e Subtítulo */}
           <div className="text-center mb-12">
-            <div className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4" data-testid="badge-como-funciona">
-              <span className="font-semibold" style={{ fontFamily: "Nunito, sans-serif" }}>
+            <div
+              className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
+              data-testid="badge-como-funciona"
+            >
+              <span
+                className="font-semibold"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
                 Feito com inteligência e imaginação
               </span>
             </div>
-            <h2 
+            <h2
               className="text-4xl md:text-6xl font-bold text-white mb-4"
               style={{ fontFamily: "Fredoka, sans-serif" }}
               data-testid="title-como-funciona"
             >
               Onde cada tema vira uma história
             </h2>
-            <p 
+            <p
               className="text-xl text-white/90 max-w-3xl mx-auto"
               style={{ fontFamily: "Nunito, sans-serif" }}
               data-testid="subtitle-como-funciona"
             >
-              Escreva um assunto, descubra uma aventura e aprenda enquanto imagina.
+              Escreva um assunto, descubra uma aventura e aprenda enquanto
+              imagina.
             </p>
           </div>
 
@@ -566,24 +637,31 @@ export default function Landing() {
         <div className="container mx-auto px-4 relative z-10">
           {/* Badge, Título e Subtítulo */}
           <div className="text-center mb-12">
-            <div className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4" data-testid="badge-comece">
-              <span className="font-semibold" style={{ fontFamily: "Nunito, sans-serif" }}>
+            <div
+              className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
+              data-testid="badge-comece"
+            >
+              <span
+                className="font-semibold"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
                 Feito com inteligência e imaginação
               </span>
             </div>
-            <h2 
+            <h2
               className="text-4xl md:text-6xl font-bold text-white mb-4"
               style={{ fontFamily: "Fredoka, sans-serif" }}
               data-testid="title-comece"
             >
               Onde cada tema vira uma história
             </h2>
-            <p 
+            <p
               className="text-xl text-white/90 max-w-3xl mx-auto"
               style={{ fontFamily: "Nunito, sans-serif" }}
               data-testid="subtitle-comece"
             >
-              Escreva um assunto, descubra uma aventura e aprenda enquanto imagina.
+              Escreva um assunto, descubra uma aventura e aprenda enquanto
+              imagina.
             </p>
           </div>
 
