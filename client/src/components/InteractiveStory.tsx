@@ -6,6 +6,16 @@ import { Button } from "./ui/button";
 import { Textarea } from "./ui/textarea";
 import { BookOpen, X, CheckCircle, Circle, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "./ui/alert-dialog";
+import { Checkbox } from "./ui/checkbox";
 import type { StoryWord, StoryAnswers } from "@shared/schema";
 
 interface InteractiveStoryProps {
@@ -15,6 +25,8 @@ interface InteractiveStoryProps {
   questions: string[];
   titleColor: string;
   navbarColorHex: string;
+  imageUrl?: string | null;
+  theme: string;
 }
 
 export default function InteractiveStory({
@@ -24,6 +36,8 @@ export default function InteractiveStory({
   questions,
   titleColor,
   navbarColorHex,
+  imageUrl,
+  theme,
 }: InteractiveStoryProps) {
   const { toast } = useToast();
   const [selectedWords, setSelectedWords] = useState<Set<string>>(new Set());
@@ -32,6 +46,16 @@ export default function InteractiveStory({
   const [completedQuestions, setCompletedQuestions] = useState<Set<number>>(
     new Set(),
   );
+  const [showTipDialog, setShowTipDialog] = useState(false);
+  const [dontShowAgain, setDontShowAgain] = useState(false);
+
+  // Check if user wants to see the tip dialog
+  useEffect(() => {
+    const hideTip = localStorage.getItem("hideTipDialog");
+    if (!hideTip) {
+      setShowTipDialog(true);
+    }
+  }, []);
 
   // Fetch saved words
   const { data: savedWords = [] } = useQuery<StoryWord[]>({
@@ -210,21 +234,71 @@ export default function InteractiveStory({
     }
   }, [savedAnswers]);
 
+  const handleCloseTipDialog = () => {
+    if (dontShowAgain) {
+      localStorage.setItem("hideTipDialog", "true");
+    }
+    setShowTipDialog(false);
+  };
+
   const allQuestionsCompleted = completedQuestions.size === questions.length;
 
   return (
     <div className="space-y-8">
+      {/* Tip Dialog */}
+      <AlertDialog open={showTipDialog} onOpenChange={setShowTipDialog}>
+        <AlertDialogContent data-testid="dialog-tip">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-primary" />
+              Dica Importante!
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-base">
+              Clique nas palavras que você não conhece para criar seu dicionário pessoal!
+              As definições serão salvas automaticamente para você revisar depois.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="flex items-center gap-2 py-2">
+            <Checkbox
+              id="dont-show"
+              checked={dontShowAgain}
+              onCheckedChange={(checked) => setDontShowAgain(checked as boolean)}
+              data-testid="checkbox-dont-show"
+            />
+            <label
+              htmlFor="dont-show"
+              className="text-sm text-muted-foreground cursor-pointer"
+            >
+              Não mostrar esta dica novamente
+            </label>
+          </div>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={handleCloseTipDialog} data-testid="button-close-tip">
+              Entendi!
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       {/* Story */}
       <Card className="p-6 md:p-8" data-testid="card-interactive-story">
-        <div className="mb-4 flex items-start gap-2">
-          <span className="text-primary">
-            <BookOpen className="w-4 h-4 mt-0.5" />
-          </span>
-          <p className="text-sm text-muted-foreground italic">
-            Dica: Clique nas palavras que você não conhece para criar seu
-            dicionário!
-          </p>
-        </div>
+        {/* Story Image with Caption */}
+        {imageUrl && (
+          <div className="mb-6">
+            <div className="rounded-xl overflow-hidden shadow-lg">
+              <img 
+                src={imageUrl} 
+                alt={`Ilustração da história: ${theme}`}
+                className="w-full h-auto object-cover"
+                data-testid="story-image"
+              />
+            </div>
+            <p className="text-sm text-muted-foreground italic mt-3 text-center">
+              Ilustração representando o momento principal da história sobre <strong>{theme}</strong>
+            </p>
+          </div>
+        )}
+        
         <div className="prose prose-lg max-w-none">
           {renderClickableStory()}
         </div>
