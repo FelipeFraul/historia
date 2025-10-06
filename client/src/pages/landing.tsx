@@ -1078,7 +1078,7 @@ export default function Landing() {
                     className="font-semibold"
                     style={{ fontFamily: "Nunito, sans-serif" }}
                   >
-                    Comece Agora
+                    Quem Já Aprendeu
                   </span>
                 </div>
                 
@@ -1087,51 +1087,37 @@ export default function Landing() {
                   style={{ fontFamily: "Fredoka, sans-serif" }}
                   data-testid="title-comece"
                 >
-                  Crie Sua Primeira História
+                  Vozes do história
                 </h2>
                 
                 <p
-                  className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed"
+                  className="text-lg md:text-xl text-white/90 mb-10 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                   data-testid="subtitle-comece"
                 >
-                  Um tema, uma ideia e um toque de imaginação. Deixe a
-                  inteligência do histórIa transformar o aprendizado em uma
-                  aventura feita só pra você.
+                  Crianças, pais e professores contam como aprender virou algo
+                  leve, divertido e cheio de descobertas dentro do história.
                 </p>
-
-                {/* Benefits List */}
-                <div className="space-y-5 mb-10">
-                  <p
-                    className="text-white/90 leading-relaxed"
-                    style={{ fontFamily: "Nunito, sans-serif" }}
-                  >
-                    Porque seu filho merece aprender com significado, não por obrigação. No histórIa, cada tema vira uma aventura que desperta perguntas, risadas e descobertas reais. Aqui, aprender é sentir, imaginar e entender o mundo com brilho nos olhos — do jeito que toda infância deveria ser.
-                  </p>
-                  <p
-                    className="text-white/90 leading-relaxed"
-                    style={{ fontFamily: "Nunito, sans-serif" }}
-                  >
-                    Cada história é um convite pra sonhar, descobrir e crescer. Porque o conhecimento é mais bonito quando vem com encantamento.
-                  </p>
-                </div>
 
                 {/* CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button
                     size="lg"
-                    className="text-lg px-10 py-6 bg-white text-cyan-600 hover:bg-gray-100 shadow-lg font-semibold"
+                    className="text-lg px-12 py-6 w-full sm:w-auto bg-white hover:bg-cyan-400 text-cyan-500 shadow-lg rounded-full font-bold border-1 border-white"
                     onClick={handleLogin}
                     data-testid="button-cta-login"
                   >
+                    <LogIn className="mr-2 w-5 h-5" />
                     Entrar
                   </Button>
                   <Button
                     size="lg"
-                    className="text-lg px-10 py-6 bg-white text-cyan-600 hover:bg-gray-100 shadow-lg font-semibold"
+                    variant="outline"
+                    className="text-lg px-12 py-6 w-full sm:w-auto border-2 border-white bg-transparent text-white hover:bg-cyan-400 shadow-lg rounded-full font-bold"
                     onClick={handleSignup}
                     data-testid="button-cta-signup"
                   >
+                    <UserPlus className="mr-2 w-5 h-5" />
                     Cadastrar
                   </Button>
                 </div>
