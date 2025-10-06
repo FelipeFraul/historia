@@ -39,7 +39,7 @@ export async function generateStoryImage(
 Style: Colorful children's book illustration, playful cartoon style, vibrant colors, whimsical, educational, fun, engaging for kids aged 8-12`;
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.0-flash-preview-image-generation",
+      model: "gemini-2.5-flash-image",
       contents: [{ role: "user", parts: [{ text: enhancedPrompt }] }],
       config: {
         responseModalities: [Modality.TEXT, Modality.IMAGE],
