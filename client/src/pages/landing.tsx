@@ -378,15 +378,12 @@ export default function Landing() {
       >
 
         {/* Hero Content */}
-        <div className="container mx-auto px-6 relative z-10 h-full flex items-center">
+        <div className="container mx-auto px-6 relative z-10 h-full flex items-center pt-20">
           <div className="max-w-7xl mx-auto w-full">
             {/* Left-aligned Title */}
-            <div
-              className="text-left space-y-8"
-              style={{ "--tw-space-y-reverse": 2 } as React.CSSProperties}
-            >
+            <div className="text-left">
               <h1
-                className="font-black text-white"
+                className="font-black text-white mb-8"
                 style={{
                   fontFamily: "Fredoka, sans-serif",
                   fontSize: "6rem",
