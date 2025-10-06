@@ -18,13 +18,14 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Sparkles, ChevronRight, Quote, Star } from "lucide-react";
+import { Sparkles, ChevronRight, Quote, Star, Lightbulb } from "lucide-react";
 import {
   Compass,
   Rocket,
@@ -92,6 +93,7 @@ export default function Home() {
   const [currentStory, setCurrentStory] = useState<Story | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [showAllGenres, setShowAllGenres] = useState(false);
+  const [showThemeModal, setShowThemeModal] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -375,12 +377,16 @@ export default function Home() {
                       <Button
                         key={genre}
                         variant="ghost"
-                        onClick={() => setSelectedGenre(genre)}
+                        onClick={() => {
+                          setSelectedGenre(genre);
+                          setShowThemeModal(true);
+                        }}
                         className={`w-full justify-start gap-3 h-auto py-4 px-4 ${
                           isSelected
-                            ? "bg-white text-purple-700 hover:bg-white hover:text-purple-700"
+                            ? "bg-white hover:bg-white"
                             : "bg-white/10 text-white hover:bg-white/10 hover:text-white"
                         }`}
+                        style={isSelected ? { color: `hsl(var(--${genreColors[genre]}))` } : undefined}
                         data-testid={`button-top-genre-${genre}`}
                       >
                         <Icon className="w-5 h-5" />
@@ -577,23 +583,63 @@ export default function Home() {
                     onSelectGenre={(genre) => {
                       setSelectedGenre(genre);
                       setShowAllGenres(false);
+                      setShowThemeModal(true);
                     }}
                     modalMode={true}
                   />
                 </DialogContent>
               </Dialog>
 
-              {/* Input de tema quando um gênero é selecionado */}
-              {selectedGenre && (
-                <section className="max-w-3xl mx-auto mt-8">
-                  <ThemeInput
-                    theme={theme}
-                    onThemeChange={setTheme}
-                    onSubmit={handleGenerateStory}
-                    isGenerating={generateStoryMutation.isPending}
-                  />
-                </section>
-              )}
+              {/* Modal de criação de história */}
+              <Dialog open={showThemeModal} onOpenChange={setShowThemeModal}>
+                <DialogContent 
+                  className={`max-w-2xl border-0 p-8 rounded-3xl ${colorTheme.bg}`}
+                  data-testid="dialog-theme-input"
+                >
+                  <DialogTitle className="text-2xl font-bold text-white text-center mb-6" style={{ fontFamily: "Fredoka, sans-serif" }}>
+                    Sobre o que você quer aprender hoje?
+                  </DialogTitle>
+                  <DialogDescription className="sr-only">
+                    Digite o tema ou assunto da sua história e clique em Criar História Mágica
+                  </DialogDescription>
+                  <div className="space-y-4">
+                    <div className="relative">
+                      <Lightbulb className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-white" />
+                      <Input
+                        type="text"
+                        value={theme}
+                        onChange={(e) => setTheme(e.target.value)}
+                        placeholder="Ex: A importância da água para os seres vivos"
+                        data-testid="input-theme"
+                        className="h-16 md:h-20 pl-14 pr-4 text-lg md:text-xl rounded-2xl border-2 border-white/30 bg-white text-gray-900 placeholder:text-gray-500 focus:border-white focus:ring-2 focus:ring-white/50"
+                        style={{ fontFamily: "Nunito, sans-serif" }}
+                        disabled={generateStoryMutation.isPending}
+                      />
+                    </div>
+                    <Button
+                      onClick={() => {
+                        if (theme.trim()) {
+                          handleGenerateStory();
+                          setShowThemeModal(false);
+                        }
+                      }}
+                      disabled={!theme.trim() || generateStoryMutation.isPending}
+                      data-testid="button-create-story"
+                      className="w-full h-14 md:h-16 text-lg md:text-xl font-bold rounded-full bg-white text-purple-700 hover:bg-white/90 shadow-lg"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      {generateStoryMutation.isPending ? (
+                        "Criando sua história mágica..."
+                      ) : (
+                        <>
+                          <Sparkles className="w-5 h-5 mr-2" />
+                          Criar História Mágica
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
             </section>
           </>
         ) : (
