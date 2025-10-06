@@ -463,9 +463,7 @@ export default function Landing() {
           <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-visible relative">
             <div className="grid md:grid-cols-3 gap-8 p-8 md:p-12 relative min-h-[300px]">
               {/* Coluna 1 - Texto esquerda */}
-              <div
-                className="flex flex-col justify-center z-10"
-              >
+              <div className="flex flex-col justify-center z-10">
                 <h3 
                   className="text-2xl md:text-3xl font-bold mb-3"
                   style={{ fontFamily: "Fredoka, sans-serif", color: "#10b981" }}
@@ -477,10 +475,9 @@ export default function Landing() {
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
                   Aprender por meio de histórias faz o conhecimento ganhar vida.
-                  Cada texto do <span className="font-semibold">histórIa</span>{" "}
-                  é criado com palavras simples, frases leves e emoções que
-                  ajudam você a entender o que está lendo — sem precisar decorar
-                  ou se esforçar demais.
+                  Cada texto do histórIa é criado com palavras simples, frases
+                  leves e emoções que ajudam você a entender o que está lendo —
+                  sem precisar decorar ou se esforçar demais.
                 </p>
               </div>
 
@@ -499,9 +496,7 @@ export default function Landing() {
               </div>
 
               {/* Coluna 3 - Texto direita */}
-              <div
-                className="flex flex-col justify-center z-10"
-              >
+              <div className="flex flex-col justify-center z-10">
                 <h3 
                   className="text-2xl md:text-3xl font-bold mb-3"
                   style={{ fontFamily: "Fredoka, sans-serif", color: "#10b981" }}
