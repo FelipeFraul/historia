@@ -459,7 +459,7 @@ export default function Landing() {
             </p>
           </div>
 
-          <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0">
+          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0">
             <div className="grid md:grid-cols-2 gap-0">
               <div className="p-8 md:p-12 order-2 md:order-1">
                 <div className="flex items-center gap-4 mb-6">
@@ -539,7 +539,7 @@ export default function Landing() {
             </p>
           </div>
 
-          <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 p-8 md:p-12">
+          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 p-8 md:p-12">
             <div className="flex items-center gap-4 mb-8">
               <div className="w-16 h-16 bg-gradient-to-br from-pink-400 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
                 <Wand2 className="w-9 h-9 text-white" />
@@ -664,7 +664,7 @@ export default function Landing() {
             </p>
           </div>
 
-          <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 overflow-hidden">
+          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-hidden">
             <div className="relative h-72 md:h-96 overflow-hidden">
               <img
                 src={finalImage}
