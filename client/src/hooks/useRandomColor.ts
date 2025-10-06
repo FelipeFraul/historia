@@ -37,18 +37,10 @@ const colorThemes: ColorTheme[] = [
 ];
 
 export function useRandomColor(): ColorTheme {
-  const [colorTheme, setColorTheme] = useState<ColorTheme>(() => {
-    const stored = sessionStorage.getItem("colorTheme");
-    if (stored) {
-      return JSON.parse(stored);
-    }
+  const [colorTheme] = useState<ColorTheme>(() => {
     const randomTheme = colorThemes[Math.floor(Math.random() * colorThemes.length)];
     return randomTheme;
   });
-
-  useEffect(() => {
-    sessionStorage.setItem("colorTheme", JSON.stringify(colorTheme));
-  }, [colorTheme]);
 
   return colorTheme;
 }

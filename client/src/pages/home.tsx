@@ -327,21 +327,21 @@ export default function Home() {
             <section className="max-w-6xl mx-auto">
               <div className="text-center mb-8 md:mb-12">
                 <Badge
-                  className="mb-4 text-sm px-4 py-1"
+                  className="mb-4 text-sm px-4 py-1 rounded-full bg-white/20"
                   data-testid="badge-welcome"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
                   Bem-vindo de volta!
                 </Badge>
                 <h2
-                  className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4"
+                  className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4"
                   style={{ fontFamily: "Fredoka, sans-serif" }}
                   data-testid="text-title"
                 >
                   Olá, {onboarding!.childName}!
                 </h2>
                 <p
-                  className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto"
+                  className="text-lg md:text-xl text-white max-w-2xl mx-auto"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                   data-testid="text-subtitle"
                 >
@@ -355,7 +355,7 @@ export default function Home() {
                 {/* Coluna Esquerda - Gêneros */}
                 <div className="flex flex-col gap-3">
                   <h3
-                    className="text-lg font-bold text-white-700 mb-2"
+                    className="text-lg font-bold text-white mb-2"
                     style={{ fontFamily: "Nunito, sans-serif" }}
                   >
                     Seus Gêneros Favoritos
@@ -370,16 +370,9 @@ export default function Home() {
                         onClick={() => setSelectedGenre(genre)}
                         className={`w-full justify-start gap-3 h-auto py-4 px-4 ${
                           isSelected
-                            ? "text-white hover:text-white"
-                            : "bg-card text-foreground hover:bg-card"
+                            ? "bg-white text-purple-700 hover:bg-white hover:text-purple-700"
+                            : "bg-white/10 text-white hover:bg-white/20 hover:text-white"
                         }`}
-                        style={
-                          isSelected
-                            ? {
-                                backgroundColor: `hsl(var(--${genreColors[genre]}))`,
-                              }
-                            : undefined
-                        }
                         data-testid={`button-top-genre-${genre}`}
                       >
                         <Icon className="w-5 h-5" />
@@ -399,12 +392,13 @@ export default function Home() {
                     data-testid="button-view-more-genres"
                   >
                     <span
-                      className="font-semibold text-base"
+                      className="font-semibold text-base text-white"
                       style={{ fontFamily: "Nunito, sans-serif" }}
                     >
                       Ver Mais Gêneros
                     </span>
                     <ChevronRight
+                      color="#FFFFFF"
                       className={`w-5 h-5 transition-transform ${showAllGenres ? "rotate-90" : ""}`}
                     />
                   </Button>
@@ -413,7 +407,7 @@ export default function Home() {
                 {/* Coluna Direita - Histórias Geradas ou Skeleton */}
                 <div>
                   <h3
-                    className="text-lg font-bold text-gray-700 mb-4"
+                    className="text-lg font-bold text-white mb-4"
                     style={{ fontFamily: "Nunito, sans-serif" }}
                   >
                     Suas Histórias
