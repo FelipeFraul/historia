@@ -463,20 +463,14 @@ export default function Landing() {
           <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-visible relative">
             <div className="grid md:grid-cols-3 gap-8 p-8 md:p-12 relative min-h-[300px]">
               {/* Coluna 1 - Texto esquerda */}
-              <div className="flex flex-col justify-center z-10">
-                <h3 
-                  className="text-2xl md:text-3xl font-bold mb-3"
-                  style={{ fontFamily: "Fredoka, sans-serif", color: "#10b981" }}
-                >
-                  Aprender Sentindo
-                </h3>
-                <p
-                  className="text-base md:text-lg text-gray-700 leading-relaxed"
-                  style={{ fontFamily: "Nunito, sans-serif" }}
-                >
+              <div
+                className="text-base md:text-lg text-gray-700 leading-relaxed flex flex-col justify-center z-10"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                <p>
                   Aprender por meio de histórias faz o conhecimento ganhar vida.
-                  Cada texto do histórIa é criado com palavras simples, frases
-                  leves e emoções que ajudam você a entender o que está lendo —
+                  Conteúdo educativo é transformado em uma aventura, onde cada
+                  palavras, cada frases ajudam você a entender o que está lendo,
                   sem precisar decorar ou se esforçar demais.
                 </p>
               </div>
@@ -484,7 +478,7 @@ export default function Landing() {
               {/* Coluna 2 - Imagem central */}
               <div className="relative h-full">
                 <div
-                  className="absolute left-1/2 transform -translate-x-1/2 w-[150%]"
+                  className="absolute left-1/2 transform -translate-x-1/2 w-[160%]"
                   style={{ bottom: "-48px" }}
                 >
                   <img
@@ -496,21 +490,15 @@ export default function Landing() {
               </div>
 
               {/* Coluna 3 - Texto direita */}
-              <div className="flex flex-col justify-center z-10">
-                <h3 
-                  className="text-2xl md:text-3xl font-bold mb-3"
-                  style={{ fontFamily: "Fredoka, sans-serif", color: "#10b981" }}
-                >
-                  Descobrir Vivendo
-                </h3>
-                <p
-                  className="text-base md:text-lg text-gray-700 leading-relaxed"
-                  style={{ fontFamily: "Nunito, sans-serif" }}
-                >
+              <div
+                className="text-base md:text-lg text-gray-700 leading-relaxed flex flex-col justify-center z-10"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                <p>
                   O objetivo é despertar perguntas, provocar descobertas e
                   mostrar que aprender pode ser leve e divertido. Cada história
                   deixa uma lembrança, e cada lembrança abre espaço para um novo
-                  olhar sobre o mundo.
+                  olhar sobre o lindo e maravilhoso mundo da fantasia.
                 </p>
               </div>
             </div>
