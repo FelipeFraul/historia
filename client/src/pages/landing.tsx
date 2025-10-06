@@ -12,6 +12,8 @@ import {
   Youtube,
   Star,
   Clock,
+  Rocket,
+  Lightbulb,
 } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -271,53 +273,47 @@ export default function Landing() {
         className="relative bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500 py-20 md:py-28"
       >
         <div className="container mx-auto px-4 relative z-10">
-          <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 p-8 md:p-12">
-            <div className="grid md:grid-cols-2 gap-8 md:gap-12">
-              {/* Coluna Esquerda */}
-              <div className="flex flex-col items-start">
-                <h2
-                  className="text-4xl md:text-6xl font-bold mb-6"
-                  style={{ 
-                    fontFamily: "Fredoka, sans-serif",
-                    color: "#4FC3F7"
-                  }}
-                >
-                  7 Days
-                  <br />
-                  Free Trial
-                </h2>
-                <Button
-                  size="lg"
-                  className="text-lg px-8 py-6 bg-green-500 hover:bg-green-600 text-white shadow-lg rounded-full font-bold"
-                  data-testid="button-try-now"
-                >
-                  TRY NOW
-                </Button>
+          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Coluna 1 */}
+            <div className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center" data-testid="card-apresentacao-1">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                <Sparkles className="w-8 h-8 text-white" />
               </div>
-
-              {/* Coluna Direita */}
-              <div className="flex flex-col items-start">
-                <h2
-                  className="text-4xl md:text-6xl font-bold mb-6"
-                  style={{ 
-                    fontFamily: "Fredoka, sans-serif",
-                    color: "#4FC3F7"
-                  }}
-                >
-                  Create &
-                  <br />
-                  Share
-                </h2>
-                <Button
-                  size="lg"
-                  className="text-lg px-8 py-6 bg-green-500 hover:bg-green-600 text-white shadow-lg rounded-full font-bold"
-                  data-testid="button-learn-more"
-                >
-                  LEARN MORE
-                </Button>
-              </div>
+              <p className="text-gray-700 leading-relaxed" style={{ fontFamily: "Nunito, sans-serif" }}>
+                O histórIa é um espaço onde cada aprendizado começa com uma história. Aqui, cada tema ganha vida de forma leve e divertida, misturando imaginação e conhecimento em uma só experiência.
+              </p>
             </div>
-          </Card>
+
+            {/* Coluna 2 */}
+            <div className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center" data-testid="card-apresentacao-2">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                <Rocket className="w-8 h-8 text-white" />
+              </div>
+              <p className="text-gray-700 leading-relaxed" style={{ fontFamily: "Nunito, sans-serif" }}>
+                Tudo o que você quiser entender — matemática, ciências, sentimentos ou o mundo ao seu redor — se transforma em uma aventura feita sob medida para você e para o seu jeito de aprender.
+              </p>
+            </div>
+
+            {/* Coluna 3 */}
+            <div className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center" data-testid="card-apresentacao-3">
+              <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                <Lightbulb className="w-8 h-8 text-white" />
+              </div>
+              <p className="text-gray-700 leading-relaxed" style={{ fontFamily: "Nunito, sans-serif" }}>
+                Basta escrever um tema. Pode ser planetas, amizade, floresta amazônica, frações, dinossauros, paciência ou qualquer outro assunto que desperte sua curiosidade e vontade de descobrir mais.
+              </p>
+            </div>
+
+            {/* Coluna 4 */}
+            <div className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center" data-testid="card-apresentacao-4">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                <BookOpen className="w-8 h-8 text-white" />
+              </div>
+              <p className="text-gray-700 leading-relaxed" style={{ fontFamily: "Nunito, sans-serif" }}>
+                A inteligência do histórIa transforma esse tema em uma narrativa única, com personagens, descobertas e lições escondidas nas entrelinhas. No final, você recebe 10 perguntas especiais para pensar, imaginar e aprender de verdade.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
