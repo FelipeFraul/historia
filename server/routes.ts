@@ -164,10 +164,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Generate image for the story
       let imageUrl = null;
+      let imageCaption = null;
       try {
-        console.log("🎨 Generating image prompt...");
-        const imagePrompt = await generateStoryImagePrompt(result.story, theme);
-        console.log("📝 Image prompt:", imagePrompt);
+        console.log("🎨 Generating image prompt and caption...");
+        const imageData = await generateStoryImagePrompt(result.story, theme);
+        console.log("📝 Image prompt:", imageData.prompt);
+        console.log("📝 Image caption:", imageData.caption);
         
         const imagesDir = path.join(process.cwd(), "public", "story-images");
         if (!fs.existsSync(imagesDir)) {
@@ -178,15 +180,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const imagePath = path.join(imagesDir, `story-${timestamp}.png`);
         
         console.log("🖼️ Generating image...");
-        await generateStoryImage(imagePrompt, imagePath);
+        await generateStoryImage(imageData.prompt, imagePath);
         
         imageUrl = `/story-images/story-${timestamp}.png`;
+        imageCaption = imageData.caption;
         console.log("✅ Image generated successfully:", imageUrl);
       } catch (imageError) {
         console.error("❌ Error generating image:", imageError);
       }
 
-      // Save story with image
+      // Save story with image and caption
       const story = await storage.createStory({
         userId,
         theme,
@@ -196,6 +199,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         learning: result.learning,
         questions: result.questions,
         imageUrl,
+        imageCaption,
       });
 
       res.json(story);

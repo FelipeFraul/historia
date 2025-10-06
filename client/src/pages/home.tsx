@@ -672,6 +672,7 @@ export default function Home() {
                 titleColor={colorTheme.titleColor}
                 navbarColorHex={colorTheme.navbarColorHex}
                 imageUrl={currentStory.imageUrl}
+                imageCaption={currentStory.imageCaption}
                 theme={currentStory.theme}
               />
             </section>

@@ -4,9 +4,11 @@ import { GoogleGenAI, Modality } from "@google/genai";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
 
-export async function generateStoryImagePrompt(story: string, theme: string): Promise<string> {
+export async function generateStoryImagePrompt(story: string, theme: string): Promise<{ prompt: string; caption: string }> {
   const systemPrompt = `Você é um especialista em criar prompts para geração de imagens infantis educativas.
-Analise a história fornecida e crie um prompt detalhado para gerar uma imagem ilustrativa.
+Analise a história fornecida e crie:
+1. Um prompt detalhado em INGLÊS para gerar a imagem
+2. Uma legenda curta e descritiva em PORTUGUÊS sobre o momento chave da história
 
 IMPORTANTE: A imagem deve focar ESPECIFICAMENTE no momento/conceito relacionado ao TEMA PRINCIPAL.
 Por exemplo:
@@ -21,9 +23,13 @@ A imagem deve ser:
 - Representar o momento CHAVE onde o tema principal é abordado na história
 - FOCAR visualmente no conceito do tema (${theme})
 
-Responda APENAS com o prompt em inglês, sem explicações adicionais.`;
+Responda EXATAMENTE no formato JSON:
+{
+  "prompt": "prompt em inglês para geração da imagem",
+  "caption": "legenda em português descrevendo o momento chave ilustrado (máximo 2 linhas)"
+}`;
 
-  const prompt = `História completa: ${story}\n\nTEMA PRINCIPAL (FOCO DA IMAGEM): ${theme}\n\nCrie um prompt detalhado para gerar uma imagem que ilustre ESPECIFICAMENTE o momento da história onde o tema "${theme}" é abordado. A imagem deve ser o ponto chave visual representando "${theme}".`;
+  const prompt = `História completa: ${story}\n\nTEMA PRINCIPAL (FOCO DA IMAGEM): ${theme}\n\nCrie um prompt detalhado para gerar uma imagem que ilustre ESPECIFICAMENTE o momento da história onde o tema "${theme}" é abordado. A imagem deve ser o ponto chave visual representando "${theme}".\n\nRetorne o JSON com prompt e caption.`;
 
   const response = await ai.models.generateContent({
     model: "gemini-2.5-flash",
@@ -33,7 +39,24 @@ Responda APENAS com o prompt em inglês, sem explicações adicionais.`;
     contents: prompt,
   });
 
-  return response.text || "";
+  const text = response.text || "{}";
+  
+  try {
+    // Remove markdown code blocks if present
+    const cleanText = text.replace(/```json\n?/g, "").replace(/```\n?/g, "").trim();
+    const parsed = JSON.parse(cleanText);
+    return {
+      prompt: parsed.prompt || "",
+      caption: parsed.caption || "Ilustração representando o momento principal da história"
+    };
+  } catch (error) {
+    console.error("Failed to parse JSON response:", error);
+    // Fallback: use the text as prompt
+    return {
+      prompt: text,
+      caption: "Ilustração representando o momento principal da história"
+    };
+  }
 }
 
 export async function generateStoryImage(

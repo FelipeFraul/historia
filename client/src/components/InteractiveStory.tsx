@@ -26,6 +26,7 @@ interface InteractiveStoryProps {
   titleColor: string;
   navbarColorHex: string;
   imageUrl?: string | null;
+  imageCaption?: string | null;
   theme: string;
 }
 
@@ -37,6 +38,7 @@ export default function InteractiveStory({
   titleColor,
   navbarColorHex,
   imageUrl,
+  imageCaption,
   theme,
 }: InteractiveStoryProps) {
   const { toast } = useToast();
@@ -293,8 +295,8 @@ export default function InteractiveStory({
                 data-testid="story-image"
               />
             </div>
-            <p className="text-sm text-muted-foreground italic mt-3 text-center">
-              Ilustração representando o momento principal da história sobre <strong>{theme}</strong>
+            <p className="text-sm text-muted-foreground italic mt-3 text-center" data-testid="image-caption">
+              {imageCaption || `Ilustração representando o momento principal da história sobre ${theme}`}
             </p>
           </div>
         )}

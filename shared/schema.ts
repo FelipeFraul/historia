@@ -49,6 +49,7 @@ export const stories = pgTable("stories", {
   learning: text("learning").notNull(),
   questions: jsonb("questions").notNull().$type<string[]>(),
   imageUrl: text("image_url"),
+  imageCaption: text("image_caption"),
   rating: integer("rating").default(0),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
