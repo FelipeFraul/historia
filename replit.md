@@ -78,10 +78,11 @@ Preferred communication style: Simple, everyday language.
    - id, email, firstName, lastName, profileImageUrl
    - Timestamps for creation and updates
 
-3. **onboarding** - Child profile and preferences
+3. **onboarding** - Child profile and parent information
    - userId (foreign key to users)
-   - childName, childEmail, age, favoriteSubjects (JSON array), readingLevel
-   - parentEmail1, parentEmail2 (at least one required for progress notifications)
+   - childName (required), childEmail (optional), age (optional, 0-16), readingLevel (required)
+   - fatherName (optional), motherName (optional), fatherEmail (optional), motherEmail (optional)
+   - At least one parent email required for progress notifications
    - Stores personalization data for story generation
 
 4. **stories** - Generated story content

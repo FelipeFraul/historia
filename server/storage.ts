@@ -102,22 +102,15 @@ export class DatabaseStorage implements IStorage {
   async createOnboarding(insertOnboarding: InsertOnboarding): Promise<Onboarding> {
     const [result] = await db
       .insert(onboarding)
-      .values({
-        ...insertOnboarding,
-        favoriteSubjects: insertOnboarding.favoriteSubjects as string[],
-      })
+      .values(insertOnboarding)
       .returning();
     return result;
   }
 
   async updateOnboarding(userId: string, updates: Partial<InsertOnboarding>): Promise<Onboarding | undefined> {
-    const updateData: any = { ...updates };
-    if (updates.favoriteSubjects) {
-      updateData.favoriteSubjects = updates.favoriteSubjects as string[];
-    }
     const [result] = await db
       .update(onboarding)
-      .set(updateData)
+      .set(updates)
       .where(eq(onboarding.userId, userId))
       .returning();
     return result;

@@ -76,17 +76,19 @@ export const registerUserSchema = z.object({
   firstName: z.string().min(1, "Nome é obrigatório"),
   lastName: z.string().min(1, "Sobrenome é obrigatório"),
   childName: z.string().min(1, "Nome da criança é obrigatório"),
-  childEmail: z.string().email("Email da criança deve ser válido").optional().or(z.literal("")),
-  age: z.number().min(0).max(16).optional(),
+  childEmail: z.string().email("Email da criança deve ser válido").nullable().or(z.literal("")),
+  age: z.number().min(0).max(16).nullable().optional(),
   readingLevel: z.string().min(1, "Selecione um nível de leitura"),
-  fatherName: z.string().optional().or(z.literal("")),
-  motherName: z.string().optional().or(z.literal("")),
-  fatherEmail: z.string().email("Email deve ser válido").optional().or(z.literal("")),
-  motherEmail: z.string().email("Email deve ser válido").optional().or(z.literal("")),
+  fatherName: z.string().nullable().or(z.literal("")),
+  motherName: z.string().nullable().or(z.literal("")),
+  fatherEmail: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
+  motherEmail: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
 }).refine(
   (data) => {
-    const hasFatherEmail = data.fatherEmail && data.fatherEmail.trim().length > 0;
-    const hasMotherEmail = data.motherEmail && data.motherEmail.trim().length > 0;
+    const fatherEmail = data.fatherEmail?.trim() || "";
+    const motherEmail = data.motherEmail?.trim() || "";
+    const hasFatherEmail = fatherEmail.length > 0;
+    const hasMotherEmail = motherEmail.length > 0;
     return hasFatherEmail || hasMotherEmail;
   },
   {
@@ -106,17 +108,19 @@ export const insertOnboardingSchema = createInsertSchema(onboarding)
     createdAt: true,
   })
   .extend({
-    childEmail: z.string().email("Email da criança deve ser válido").optional().or(z.literal("")),
-    age: z.number().min(0).max(16).optional(),
-    fatherName: z.string().optional().or(z.literal("")),
-    motherName: z.string().optional().or(z.literal("")),
-    fatherEmail: z.string().email("Email deve ser válido").optional().or(z.literal("")),
-    motherEmail: z.string().email("Email deve ser válido").optional().or(z.literal("")),
+    childEmail: z.string().email("Email da criança deve ser válido").nullable().or(z.literal("")),
+    age: z.number().min(0).max(16).nullable().optional(),
+    fatherName: z.string().nullable().or(z.literal("")),
+    motherName: z.string().nullable().or(z.literal("")),
+    fatherEmail: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
+    motherEmail: z.string().email("Email deve ser válido").nullable().or(z.literal("")),
   })
   .refine(
     (data) => {
-      const hasFatherEmail = data.fatherEmail && data.fatherEmail.trim().length > 0;
-      const hasMotherEmail = data.motherEmail && data.motherEmail.trim().length > 0;
+      const fatherEmail = data.fatherEmail?.trim() || "";
+      const motherEmail = data.motherEmail?.trim() || "";
+      const hasFatherEmail = fatherEmail.length > 0;
+      const hasMotherEmail = motherEmail.length > 0;
       return hasFatherEmail || hasMotherEmail;
     },
     {

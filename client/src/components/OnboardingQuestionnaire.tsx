@@ -36,20 +36,27 @@ export default function OnboardingQuestionnaire({ onComplete }: OnboardingQuesti
   const handleSubmit = () => {
     onComplete({
       childName,
-      childEmail,
+      childEmail: childEmail.trim() || "",
       age,
       readingLevel,
-      fatherName,
-      motherName,
-      fatherEmail,
-      motherEmail,
+      fatherName: fatherName.trim() || "",
+      motherName: motherName.trim() || "",
+      fatherEmail: fatherEmail.trim() || "",
+      motherEmail: motherEmail.trim() || "",
     });
+  };
+
+  const isValidEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email.trim());
   };
 
   const canProceed = () => {
     if (step === 1) {
-      const hasValidFatherEmail = fatherEmail.trim().length > 0 && fatherEmail.includes("@");
-      const hasValidMotherEmail = motherEmail.trim().length > 0 && motherEmail.includes("@");
+      const hasFatherEmail = fatherEmail.trim().length > 0;
+      const hasMotherEmail = motherEmail.trim().length > 0;
+      const hasValidFatherEmail = hasFatherEmail && isValidEmail(fatherEmail);
+      const hasValidMotherEmail = hasMotherEmail && isValidEmail(motherEmail);
       return hasValidFatherEmail || hasValidMotherEmail;
     }
     if (step === 2) return childName.trim().length > 0;

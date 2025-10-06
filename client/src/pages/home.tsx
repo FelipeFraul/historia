@@ -122,13 +122,13 @@ export default function Home() {
     mutationFn: async (data: OnboardingData) => {
       return await apiRequest("/api/onboarding", "POST", {
         childName: data.childName,
-        childEmail: data.childEmail || "",
+        childEmail: data.childEmail.trim() || null,
         age: data.age ? parseInt(data.age) : null,
         readingLevel: data.readingLevel,
-        fatherName: data.fatherName || "",
-        motherName: data.motherName || "",
-        fatherEmail: data.fatherEmail || "",
-        motherEmail: data.motherEmail || "",
+        fatherName: data.fatherName.trim() || null,
+        motherName: data.motherName.trim() || null,
+        fatherEmail: data.fatherEmail.trim() || null,
+        motherEmail: data.motherEmail.trim() || null,
       });
     },
     onSuccess: () => {
