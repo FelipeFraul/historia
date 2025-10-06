@@ -26,7 +26,7 @@ import purposeImage from "@assets/stock_images/children_reading_boo_baa59212.jpg
 import techImage from "@assets/stock_images/education_technology_60a256c7.jpg";
 import finalImage from "@assets/stock_images/children_reading_boo_e5c485b8.jpg";
 import heroGirlImage from "@assets/b1c4bbac-f6c3-43a4-a10e-3f538c92d272_1759707915912.png";
-import unicornChildImage from "@assets/ChatGPT Image 5 de out. de 2025, 22_28_05_1759714122692.png";
+import unicornChildImage from "@assets/ChatGPT Image 5 de out. de 2025, 22_28_05_1759716153637.png";
 
 export default function Landing() {
   const parallaxRef = useRef<HTMLDivElement>(null);
@@ -459,42 +459,45 @@ export default function Landing() {
             </p>
           </div>
 
-          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-visible">
-            <div className="grid md:grid-cols-3 gap-8 p-8 md:p-12 relative">
+          {/* Card principal */}
+          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-hidden">
+            <div className="grid md:grid-cols-3 gap-8 p-8 md:p-12 items-end">
               {/* Coluna 1 - Texto esquerda */}
               <div
-                className="text-base md:text-lg text-gray-700 leading-relaxed self-center"
+                className="text-base md:text-lg text-gray-700 leading-relaxed flex flex-col justify-center"
                 style={{ fontFamily: "Nunito, sans-serif" }}
               >
                 <p>
-                  Aprender por meio de histórias faz o conhecimento ganhar
-                  vida. Cada texto do histórIa é criado com palavras simples,
-                  frases leves e emoções que ajudam você a entender o que está
-                  lendo — sem precisar decorar ou se esforçar demais.
+                  Aprender por meio de histórias faz o conhecimento ganhar vida.
+                  Cada texto do <span className="font-semibold">histórIa</span>{" "}
+                  é criado com palavras simples, frases leves e emoções que
+                  ajudam você a entender o que está lendo — sem precisar decorar
+                  ou se esforçar demais.
                 </p>
               </div>
 
               {/* Coluna 2 - Imagem central */}
-              <div className="relative h-full flex items-end justify-center">
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[160%]">
-                  <img
-                    src={unicornChildImage}
-                    alt="Criança feliz aprendendo"
-                    className="w-full h-auto"
-                  />
-                </div>
+              <div className="flex justify-center items-end h-full">
+                <img
+                  src={unicornChildImage}
+                  alt="Criança feliz aprendendo"
+                  className="w-[140%] max-w-none md:w-[120%] lg:w-[100%] xl:w-[90%] h-auto object-contain"
+                  style={{
+                    alignSelf: "flex-end",
+                  }}
+                />
               </div>
 
               {/* Coluna 3 - Texto direita */}
               <div
-                className="text-base md:text-lg text-gray-700 leading-relaxed self-center"
+                className="text-base md:text-lg text-gray-700 leading-relaxed flex flex-col justify-center"
                 style={{ fontFamily: "Nunito, sans-serif" }}
               >
                 <p>
                   O objetivo é despertar perguntas, provocar descobertas e
                   mostrar que aprender pode ser leve e divertido. Cada história
-                  deixa uma lembrança, e cada lembrança abre espaço para um
-                  novo olhar sobre o mundo.
+                  deixa uma lembrança, e cada lembrança abre espaço para um novo
+                  olhar sobre o mundo.
                 </p>
               </div>
             </div>
@@ -502,6 +505,7 @@ export default function Landing() {
         </div>
       </section>
 
+      
       {/* Como Funciona Section */}
       <section
         id="como-funciona"
