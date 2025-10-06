@@ -84,6 +84,7 @@ const genreColors: Record<Genre, string> = {
   manga: "genre-manga",
 };
 
+
 export default function Home() {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -593,7 +594,10 @@ export default function Home() {
               {/* Modal de criação de história */}
               <Dialog open={showThemeModal} onOpenChange={setShowThemeModal}>
                 <DialogContent 
-                  className={`max-w-2xl border-0 p-8 rounded-3xl ${colorTheme.bg}`}
+                  className="max-w-2xl border-0 p-8 rounded-3xl"
+                  style={selectedGenre ? {
+                    background: `linear-gradient(to bottom right, hsl(var(--${genreColors[selectedGenre]})), hsl(var(--${genreColors[selectedGenre]}) / 0.8))`
+                  } : undefined}
                   data-testid="dialog-theme-input"
                 >
                   <DialogTitle className="text-2xl font-bold text-white text-center mb-6" style={{ fontFamily: "Fredoka, sans-serif" }}>
