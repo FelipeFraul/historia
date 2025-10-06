@@ -214,7 +214,7 @@ export default function Landing() {
               </h1>
 
               {/* Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 items-start m-0">
+              <div className="flex flex-col sm:flex-row gap-4 items-start">
                 <Button
                   size="lg"
                   className="text-lg px-12 py-6 w-full sm:w-auto bg-white hover:bg-orange-500 text-sky-400 shadow-lg rounded-full font-bold border-1 border-white"
