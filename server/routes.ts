@@ -14,6 +14,9 @@ import {
   insertStoryWordSchema
 } from "@shared/schema";
 import { generateStory, generateWordDefinition } from "./groq";
+import { generateStoryImagePrompt, generateStoryImage } from "./gemini";
+import * as path from "path";
+import * as fs from "fs";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   setupLocalAuth(app);
@@ -159,7 +162,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
         onboarding.readingLevel
       );
 
-      // Save story
+      // Generate image for the story
+      let imageUrl = null;
+      try {
+        console.log("🎨 Generating image prompt...");
+        const imagePrompt = await generateStoryImagePrompt(result.story, theme);
+        console.log("📝 Image prompt:", imagePrompt);
+        
+        const imagesDir = path.join(process.cwd(), "public", "story-images");
+        if (!fs.existsSync(imagesDir)) {
+          fs.mkdirSync(imagesDir, { recursive: true });
+        }
+        
+        const timestamp = Date.now();
+        const imagePath = path.join(imagesDir, `story-${timestamp}.png`);
+        
+        console.log("🖼️ Generating image...");
+        await generateStoryImage(imagePrompt, imagePath);
+        
+        imageUrl = `/story-images/story-${timestamp}.png`;
+        console.log("✅ Image generated successfully:", imageUrl);
+      } catch (imageError) {
+        console.error("❌ Error generating image:", imageError);
+      }
+
+      // Save story with image
       const story = await storage.createStory({
         userId,
         theme,
@@ -168,6 +195,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         story: result.story,
         learning: result.learning,
         questions: result.questions,
+        imageUrl,
       });
 
       res.json(story);

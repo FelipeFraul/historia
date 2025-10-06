@@ -658,6 +658,20 @@ export default function Home() {
               />
             </section>
 
+            {/* Story Image */}
+            {currentStory.imageUrl && (
+              <section className="max-w-4xl mx-auto mb-8">
+                <div className="rounded-3xl overflow-hidden shadow-xl">
+                  <img 
+                    src={currentStory.imageUrl} 
+                    alt={`Ilustração da história: ${currentStory.theme}`}
+                    className="w-full h-auto object-cover"
+                    data-testid="story-image"
+                  />
+                </div>
+              </section>
+            )}
+
             {/* Interactive Story Content */}
             <section className="max-w-4xl mx-auto">
               <InteractiveStory
