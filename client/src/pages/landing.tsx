@@ -16,10 +16,13 @@ import {
   Lightbulb,
   PenLine,
   Quote,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import useEmblaCarousel from "embla-carousel-react";
 
 // Import images
 import heroImage from "@assets/stock_images/children_reading_boo_a6f52914.jpg";
@@ -89,6 +92,48 @@ export default function Landing() {
     "Mistério",
     "Mangá",
   ];
+
+  const testimonials = [
+    {
+      name: "Felipe Proença",
+      role: "Pai do Tom",
+      text: "O Tom aprendeu o que é fração rindo. Ele me explicou usando uma história de pizza e ainda disse: 'Viu, pai? 1/2 é quando a gente divide de verdade!'.",
+    },
+    {
+      name: "Ana Carvalho",
+      role: "Dono de Escola",
+      text: "Os alunos passaram a prestar atenção de outro jeito. As histórias do histórIa despertam curiosidade antes mesmo da explicação do professor.",
+    },
+    {
+      name: "Renata Mendes",
+      role: "Mãe do Bento",
+      text: "O Bento ficou encantado com a história da fotossíntese. Disse que as plantas 'comem luz' e quis plantar uma flor no mesmo dia.",
+    },
+    {
+      name: "Dona Lurdes",
+      role: "Avó",
+      text: "Ler as histórias junto com minha neta virou o nosso momento favorito. A gente aprende, ri e conversa sobre o que cada uma ensina.",
+    },
+    {
+      name: "Ricardo Matos",
+      role: "Professor",
+      text: "Com o histórIa, temas como gramática e ciências deixaram de ser um problema. A turma entende o conteúdo sem perceber que está estudando.",
+    },
+    {
+      name: "Rafael Raimundo",
+      role: "Tio do Vicente",
+      text: "O Vicente me pediu pra ouvir a história de novo antes de dormir. Quando uma criança quer repetir o que aprendeu, é porque aprendeu de verdade.",
+    },
+  ];
+
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: true,
+    align: "start",
+    slidesToScroll: 1,
+  });
+
+  const scrollPrev = () => emblaApi?.scrollPrev();
+  const scrollNext = () => emblaApi?.scrollNext();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -829,6 +874,106 @@ export default function Landing() {
                     </p>
                   </div>
                 </Card>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section
+        id="testemunhos"
+        className="relative bg-gradient-to-br from-blue-500 via-cyan-500 to-teal-500 py-20 md:py-28"
+      >
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-7xl mx-auto">
+            {/* Badge, Título e Subtítulo */}
+            <div className="text-center mb-12">
+              <div
+                className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
+                data-testid="badge-testemunhos"
+              >
+                <span
+                  className="font-semibold"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Quem Já Aprendeu
+                </span>
+              </div>
+              <h2
+                className="text-4xl md:text-6xl font-bold text-white mb-4"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+                data-testid="title-testemunhos"
+              >
+                Vozes do histórIa
+              </h2>
+              <p
+                className="text-xl text-white/90 max-w-3xl mx-auto"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+                data-testid="subtitle-testemunhos"
+              >
+                Crianças, pais e professores contam como aprender virou algo
+                leve, divertido e cheio de descobertas dentro do histórIa.
+              </p>
+            </div>
+
+            {/* Carousel Container */}
+            <div className="relative">
+              {/* Navigation Buttons */}
+              <Button
+                onClick={scrollPrev}
+                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 w-12 h-12 rounded-full bg-white text-blue-600 hover:bg-white/90 shadow-lg"
+                size="icon"
+                data-testid="button-testimonial-prev"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </Button>
+              <Button
+                onClick={scrollNext}
+                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 w-12 h-12 rounded-full bg-white text-blue-600 hover:bg-white/90 shadow-lg"
+                size="icon"
+                data-testid="button-testimonial-next"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </Button>
+
+              {/* Embla Carousel */}
+              <div className="overflow-hidden" ref={emblaRef}>
+                <div className="flex gap-6">
+                  {testimonials.map((testimonial, index) => (
+                    <div
+                      key={index}
+                      className="flex-[0_0_calc(25%-18px)] min-w-0"
+                      data-testid={`testimonial-card-${index}`}
+                    >
+                      <Card className="bg-white p-6 shadow-lg h-full">
+                        <div className="flex flex-col h-full">
+                          <Quote className="w-10 h-10 text-cyan-300 mb-4" />
+                          <p
+                            className="text-gray-700 leading-relaxed mb-6 flex-1"
+                            style={{ fontFamily: "Nunito, sans-serif" }}
+                          >
+                            "{testimonial.text}"
+                          </p>
+                          <div>
+                            <p
+                              className="font-bold text-blue-700 mb-1"
+                              style={{ fontFamily: "Fredoka, sans-serif" }}
+                            >
+                              {testimonial.name}
+                            </p>
+                            <p
+                              className="text-sm text-gray-500"
+                              style={{ fontFamily: "Nunito, sans-serif" }}
+                            >
+                              {testimonial.role}
+                            </p>
+                          </div>
+                        </div>
+                      </Card>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
