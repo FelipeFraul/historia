@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { BookOpen } from "lucide-react";
+import { LogIn, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -39,76 +39,126 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-primary/5 via-background to-accent/5">
-      <Card className="w-full max-w-md p-8 md:p-12 rounded-3xl shadow-2xl">
-        <div className="flex justify-center mb-6">
-          <div className="relative">
-            <div className="absolute inset-0 bg-primary/20 rounded-full blur-2xl"></div>
-            <div className="relative p-6 bg-primary/10 rounded-full">
-              <BookOpen className="w-16 h-16 text-primary" />
-            </div>
-          </div>
-        </div>
-
-        <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-2 text-center">
-          Entrar
-        </h1>
-        
-        <p className="text-lg text-muted-foreground mb-8 text-center">
-          Faça login para continuar sua jornada de aprendizado! ✨
-        </p>
-
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="seu@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              data-testid="input-email"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="password">Senha</Label>
-            <Input
-              id="password"
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              data-testid="input-password"
-            />
-          </div>
-
-          <Button
-            type="submit"
-            className="w-full"
-            size="lg"
-            disabled={isLoading}
-            data-testid="button-submit-login"
-          >
-            {isLoading ? "Entrando..." : "Entrar"}
-          </Button>
-        </form>
-
-        <div className="mt-6 text-center">
-          <p className="text-sm text-muted-foreground">
-            Não tem uma conta?{" "}
-            <button
-              onClick={() => setLocation("/signup")}
-              className="text-primary font-semibold hover:underline"
-              data-testid="link-signup"
+    <div className="min-h-screen relative bg-gradient-to-br from-cyan-500 via-teal-500 to-cyan-600 overflow-hidden">
+      {/* Glow effect */}
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-400/30 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-teal-400/30 rounded-full blur-3xl" />
+      
+      <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
+        <Card className="w-full max-w-md p-8 md:p-12 bg-white shadow-2xl">
+          {/* Logo */}
+          <div className="text-center mb-8">
+            <h1
+              className="text-4xl md:text-5xl font-black text-gray-800"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
             >
-              Cadastre-se
-            </button>
-          </p>
-        </div>
-      </Card>
+              HISTOR<span className="text-cyan-500">IA</span>
+            </h1>
+            <p
+              className="text-gray-600 mt-2"
+              style={{ fontFamily: "Nunito, sans-serif" }}
+            >
+              Aprender com histórias feitas para você
+            </p>
+          </div>
+
+          <div className="text-center mb-8">
+            <h2
+              className="text-3xl md:text-4xl font-bold text-gray-800 mb-2"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
+            >
+              Entrar
+            </h2>
+            <p
+              className="text-lg text-gray-600"
+              style={{ fontFamily: "Nunito, sans-serif" }}
+            >
+              Continue sua jornada de aprendizado
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <Label
+                htmlFor="email"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                Email
+              </Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="seu@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                data-testid="input-email"
+                className="h-12"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label
+                htmlFor="password"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                Senha
+              </Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                data-testid="input-password"
+                className="h-12"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              />
+            </div>
+
+            <Button
+              type="submit"
+              className="w-full text-lg px-12 py-6 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 shadow-lg rounded-full font-bold text-white"
+              size="lg"
+              disabled={isLoading}
+              data-testid="button-submit-login"
+              style={{ fontFamily: "Nunito, sans-serif" }}
+            >
+              <LogIn className="mr-2 w-5 h-5" />
+              {isLoading ? "Entrando..." : "Entrar"}
+            </Button>
+          </form>
+
+          <div className="mt-8 text-center">
+            <p
+              className="text-sm text-gray-600"
+              style={{ fontFamily: "Nunito, sans-serif" }}
+            >
+              Não tem uma conta?{" "}
+              <button
+                onClick={() => setLocation("/signup")}
+                className="text-cyan-600 font-semibold hover:text-cyan-700"
+                data-testid="link-signup"
+              >
+                Cadastre-se
+              </button>
+            </p>
+          </div>
+
+          <div className="mt-6">
+            <Button
+              onClick={() => setLocation("/")}
+              variant="ghost"
+              className="w-full text-gray-600 hover:text-gray-800"
+              style={{ fontFamily: "Nunito, sans-serif" }}
+            >
+              ← Voltar para a página inicial
+            </Button>
+          </div>
+        </Card>
+      </div>
     </div>
   );
 }

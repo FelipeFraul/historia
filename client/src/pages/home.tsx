@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/useAuth";
@@ -12,7 +12,6 @@ import InteractiveStory from "@/components/InteractiveStory";
 import StarRating from "@/components/StarRating";
 import HistoryModal, { StoryHistory } from "@/components/HistoryModal";
 import OnboardingQuestionnaire from "@/components/OnboardingQuestionnaire";
-import { Button } from "@/components/ui/button";
 
 interface OnboardingData {
   childName: string;
@@ -32,19 +31,16 @@ export default function Home() {
   const [currentStory, setCurrentStory] = useState<Story | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
 
-  // Fetch onboarding data
   const { data: onboarding, isLoading: onboardingLoading } = useQuery<Onboarding>({
     queryKey: ["/api/onboarding"],
     retry: false,
   });
 
-  // Fetch stories history
   const { data: stories = [] } = useQuery<Story[]>({
     queryKey: ["/api/stories"],
     enabled: !!onboarding,
   });
 
-  // Save onboarding mutation
   const saveOnboardingMutation = useMutation({
     mutationFn: async (data: OnboardingData) => {
       return await apiRequest("/api/onboarding", "POST", {
@@ -84,7 +80,6 @@ export default function Home() {
     },
   });
 
-  // Generate story mutation
   const generateStoryMutation = useMutation({
     mutationFn: async (data: { theme: string; genre: string }) => {
       return await apiRequest("/api/stories/generate", "POST", data);
@@ -118,7 +113,6 @@ export default function Home() {
     },
   });
 
-  // Update rating mutation
   const updateRatingMutation = useMutation({
     mutationFn: async ({ id, rating }: { id: string; rating: number }) => {
       return await apiRequest(`/api/stories/${id}/rating`, "PATCH", { rating });
@@ -186,7 +180,6 @@ export default function Home() {
     }
   };
 
-  // Convert stories to history format
   const history: StoryHistory[] = stories.map(story => ({
     id: story.id,
     theme: story.theme,
@@ -197,18 +190,23 @@ export default function Home() {
 
   if (onboardingLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-xl text-gray-500">Carregando...</div>
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-pink-50">
+        <div
+          className="text-2xl text-purple-600 font-semibold"
+          style={{ fontFamily: "Nunito, sans-serif" }}
+        >
+          Carregando...
+        </div>
       </div>
     );
-  }
+  };
 
   if (!onboarding) {
     return <OnboardingQuestionnaire onComplete={handleOnboardingComplete} />;
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-b from-purple-50 via-pink-50 to-orange-50">
       <Header 
         onHistoryClick={() => setHistoryOpen(true)}
         onNewStory={handleNewStory}
@@ -222,10 +220,16 @@ export default function Home() {
           <>
             <section className="max-w-6xl mx-auto">
               <div className="text-center mb-8 md:mb-12">
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground mb-4">
+                <h2
+                  className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4"
+                  style={{ fontFamily: "Fredoka, sans-serif" }}
+                >
                   Olá, {onboarding!.childName}! 📚✨
                 </h2>
-                <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+                <p
+                  className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
                   Escolha um gênero, digite um tema e veja a mágica acontecer!
                 </p>
               </div>
