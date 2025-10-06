@@ -460,7 +460,7 @@ export default function Landing() {
           </div>
 
           <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0">
-            <div className="grid md:grid-cols-3 gap-8 items-center p-8 md:p-12">
+            <div className="grid md:grid-cols-3 gap-8 items-end p-8 md:p-12">
               {/* Coluna 1 - Texto esquerda */}
               <div
                 className="text-base md:text-lg text-gray-700 leading-relaxed"
@@ -475,11 +475,12 @@ export default function Landing() {
               </div>
 
               {/* Coluna 2 - Imagem central */}
-              <div className="flex items-center justify-center">
+              <div className="flex items-end justify-center">
                 <img
                   src={unicornChildImage}
                   alt="Criança feliz aprendendo"
-                  className="w-full max-w-xs mx-auto"
+                  className="w-full"
+                  style={{ transform: 'scale(1.6)', transformOrigin: 'bottom center' }}
                 />
               </div>
 
