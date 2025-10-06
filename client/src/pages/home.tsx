@@ -35,6 +35,7 @@ import {
   Home as HomeIcon,
   Crown,
   BookText,
+  Heart,
 } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 
@@ -58,6 +59,7 @@ const genreIcons: Record<Genre, typeof Compass> = {
   realism: HomeIcon,
   fairytale: Crown,
   manga: BookText,
+  princess: Heart,
 };
 
 const genreLabels: Record<Genre, string> = {
@@ -70,6 +72,7 @@ const genreLabels: Record<Genre, string> = {
   realism: "Realismo",
   fairytale: "Contos de Fadas",
   manga: "Mangá",
+  princess: "Princesas",
 };
 
 const genreColors: Record<Genre, string> = {
@@ -82,6 +85,7 @@ const genreColors: Record<Genre, string> = {
   realism: "genre-realism",
   fairytale: "genre-fairytale",
   manga: "genre-manga",
+  princess: "genre-princess",
 };
 
 

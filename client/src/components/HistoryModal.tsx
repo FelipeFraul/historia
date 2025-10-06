@@ -31,6 +31,7 @@ const genreLabels: Record<Genre, string> = {
   realism: "Realismo",
   fairytale: "Contos de Fadas",
   manga: "Mangá",
+  princess: "Princesas",
 };
 
 const genreColors: Record<Genre, string> = {
@@ -43,6 +44,7 @@ const genreColors: Record<Genre, string> = {
   realism: "genre-realism",
   fairytale: "genre-fairytale",
   manga: "genre-manga",
+  princess: "genre-princess",
 };
 
 export default function HistoryModal({ open, onOpenChange, history, onSelectStory, titleColor, backgroundClass }: HistoryModalProps) {

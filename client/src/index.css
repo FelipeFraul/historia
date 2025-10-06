@@ -109,6 +109,7 @@ html {
   --genre-realism: 20 60% 55%;
   --genre-fairytale: 320 70% 70%;
   --genre-manga: 340 85% 55%;
+  --genre-princess: 330 85% 65%;
 
   /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
 
@@ -232,6 +233,7 @@ html {
   --genre-realism: 20 55% 65%;
   --genre-fairytale: 320 65% 75%;
   --genre-manga: 340 80% 65%;
+  --genre-princess: 330 80% 70%;
 
   /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
   --sidebar-primary-border: hsl(var(--sidebar-primary));

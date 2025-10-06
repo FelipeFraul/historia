@@ -1,6 +1,6 @@
-import { Compass, Sparkles, Rocket, Search, Smile, Dog, Home, Crown, BookText } from "lucide-react";
+import { Compass, Sparkles, Rocket, Search, Smile, Dog, Home, Crown, BookText, Heart } from "lucide-react";
 
-export type Genre = "adventure" | "fantasy" | "scifi" | "mystery" | "comedy" | "fable" | "realism" | "fairytale" | "manga";
+export type Genre = "adventure" | "fantasy" | "scifi" | "mystery" | "comedy" | "fable" | "realism" | "fairytale" | "manga" | "princess";
 
 interface GenreSelectorProps {
   selectedGenre: Genre | null;
@@ -18,6 +18,7 @@ const genres: { id: Genre; name: string; icon: typeof Compass; color: string }[]
   { id: "realism", name: "Realismo", icon: Home, color: "genre-realism" },
   { id: "fairytale", name: "Contos de Fadas", icon: Crown, color: "genre-fairytale" },
   { id: "manga", name: "Mangá", icon: BookText, color: "genre-manga" },
+  { id: "princess", name: "Princesas", icon: Heart, color: "genre-princess" },
 ];
 
 export default function GenreSelector({ selectedGenre, onSelectGenre, modalMode = false }: GenreSelectorProps) {
