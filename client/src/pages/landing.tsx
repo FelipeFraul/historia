@@ -10,6 +10,7 @@ import {
   Facebook,
   Twitter,
   Youtube,
+  Instagram,
   Star,
   Clock,
   Rocket,
@@ -1153,61 +1154,214 @@ export default function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-100 py-12">
+      <footer className="bg-gray-100 py-16">
         <div className="container mx-auto px-4">
-          <div className="max-w-7xl mx-auto text-center">
-            <div
-              className="text-gray-800 font-black text-3xl mb-4"
-              style={{ fontFamily: "Fredoka, sans-serif" }}
-            >
-              HISTOR<span className="text-cyan-500">IA</span>
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+              {/* About HISTOR IA */}
+              <div className="lg:col-span-2">
+                <div
+                  className="text-gray-800 font-black text-3xl mb-4"
+                  style={{ fontFamily: "Fredoka, sans-serif" }}
+                >
+                  HISTOR<span className="text-cyan-500">IA</span>
+                </div>
+                <p
+                  className="text-gray-600 text-base mb-6 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Transformando aprendizado em aventura. Histórias personalizadas
+                  criadas com inteligência artificial para despertar a curiosidade
+                  e o amor pelo conhecimento em cada criança.
+                </p>
+                {/* Social Icons */}
+                <div className="flex gap-4">
+                  <a
+                    href="#"
+                    className="text-gray-600 hover:text-cyan-600 transition-colors"
+                    data-testid="footer-twitter"
+                  >
+                    <Twitter className="w-5 h-5" />
+                  </a>
+                  <a
+                    href="#"
+                    className="text-gray-600 hover:text-cyan-600 transition-colors"
+                    data-testid="footer-facebook"
+                  >
+                    <Facebook className="w-5 h-5" />
+                  </a>
+                  <a
+                    href="#"
+                    className="text-gray-600 hover:text-cyan-600 transition-colors"
+                    data-testid="footer-instagram"
+                  >
+                    <Instagram className="w-5 h-5" />
+                  </a>
+                  <a
+                    href="#"
+                    className="text-gray-600 hover:text-cyan-600 transition-colors"
+                    data-testid="footer-youtube"
+                  >
+                    <Youtube className="w-5 h-5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Navegação */}
+              <div>
+                <h3
+                  className="text-gray-800 font-bold text-sm uppercase mb-4"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Navegação
+                </h3>
+                <ul className="space-y-3">
+                  <li>
+                    <a
+                      href="#hero"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Home
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#apresentacao"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Apresentação
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#proposito"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Propósito
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#como-funciona"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Como Funciona
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Recursos */}
+              <div>
+                <h3
+                  className="text-gray-800 font-bold text-sm uppercase mb-4"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Recursos
+                </h3>
+                <ul className="space-y-3">
+                  <li>
+                    <a
+                      href="#trechos"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Exemplos de Histórias
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#testemunhos"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Testemunhos
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#comece"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Comece Agora
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Suporte */}
+              <div>
+                <h3
+                  className="text-gray-800 font-bold text-sm uppercase mb-4"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Suporte
+                </h3>
+                <ul className="space-y-3">
+                  <li>
+                    <a
+                      href="#"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Ajuda
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Contato
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Política de Privacidade
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      className="text-gray-600 hover:text-cyan-600 transition-colors"
+                      style={{ fontFamily: "Nunito, sans-serif" }}
+                    >
+                      Termos de Uso
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <p
-              className="text-gray-600 text-base mb-6"
-              style={{ fontFamily: "Nunito, sans-serif" }}
-            >
-              Aprender com histórias feitas para você
-            </p>
-            <div className="flex justify-center gap-4 mb-6">
-              <a
-                href="#hero"
-                className="text-gray-600 hover:text-cyan-600 transition-colors"
+
+            {/* Copyright */}
+            <div className="border-t border-gray-300 pt-8">
+              <p
+                className="text-gray-500 text-sm text-center"
                 style={{ fontFamily: "Nunito, sans-serif" }}
               >
-                Home
-              </a>
-              <span className="text-gray-400">•</span>
-              <a
-                href="#apresentacao"
-                className="text-gray-600 hover:text-cyan-600 transition-colors"
-                style={{ fontFamily: "Nunito, sans-serif" }}
-              >
-                Apresentação
-              </a>
-              <span className="text-gray-400">•</span>
-              <a
-                href="#proposito"
-                className="text-gray-600 hover:text-cyan-600 transition-colors"
-                style={{ fontFamily: "Nunito, sans-serif" }}
-              >
-                Propósito
-              </a>
-              <span className="text-gray-400">•</span>
-              <a
-                href="#comece"
-                className="text-gray-600 hover:text-cyan-600 transition-colors"
-                style={{ fontFamily: "Nunito, sans-serif" }}
-              >
-                Comece Agora
-              </a>
+                © 2025 HISTOR<span className="text-cyan-500">IA</span>. Todos os
+                direitos reservados. Desenvolvido por{" "}
+                <a
+                  href="https://www.linkedin.com/in/felipefraul/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cyan-600 hover:text-cyan-700 font-semibold"
+                >
+                  Felipe Fraul
+                </a>{" "}
+                em vibe coding.
+              </p>
             </div>
-            <p
-              className="text-gray-500 text-sm"
-              style={{ fontFamily: "Nunito, sans-serif" }}
-            >
-              © 2025 HISTOR<span className="text-cyan-500">IA</span>. Todos os
-              direitos reservados.
-            </p>
           </div>
         </div>
       </footer>
