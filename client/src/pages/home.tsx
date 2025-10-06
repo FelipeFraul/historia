@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Sparkles, ChevronRight } from "lucide-react";
+import { Sparkles, ChevronRight, Quote, Star } from "lucide-react";
 import { Compass, Rocket, Search, Smile, Dog, Home as HomeIcon, Crown, BookText } from "lucide-react";
 
 interface OnboardingData {
@@ -385,35 +385,32 @@ export default function Home() {
                       </div>
                     </Card>
                   ) : (
-                    <div className="space-y-4">
+                    <div className="flex flex-col gap-3">
                       {stories.slice(0, 4).map((story, index) => (
                         <Card 
                           key={story.id} 
-                          className="bg-white p-6 shadow-lg hover-elevate cursor-pointer"
+                          className="bg-white p-6 shadow-lg hover-elevate cursor-pointer relative flex-1"
                           onClick={() => handleSelectFromHistory(story.id)}
                           data-testid={`card-story-${story.id}`}
                         >
-                          <div className="space-y-3">
-                            <div className="flex items-start justify-between gap-4">
-                              <div className="flex-1">
-                                <h4
-                                  className="text-xl md:text-2xl font-bold mb-1"
-                                  style={{
-                                    fontFamily: "Fredoka, sans-serif",
-                                    color: `hsl(var(--${genreColors[story.genre as Genre]}))`,
-                                  }}
-                                  data-testid={`text-story-title-${story.id}`}
-                                >
-                                  {story.theme}
-                                </h4>
-                                <p
-                                  className="text-sm text-gray-500"
-                                  style={{ fontFamily: "Nunito, sans-serif" }}
-                                  data-testid={`text-story-genre-${story.id}`}
-                                >
-                                  {genreLabels[story.genre as Genre]} – {new Date(story.createdAt).toLocaleDateString('pt-BR')}
-                                </p>
-                              </div>
+                          {/* Aspas grandes no topo esquerdo */}
+                          <Quote 
+                            className="absolute top-4 left-4 w-12 h-12 opacity-20"
+                            style={{ color: `hsl(var(--${genreColors[story.genre as Genre]}))` }}
+                          />
+                          
+                          <div className="relative z-10 pl-8">
+                            <div className="flex items-start justify-between gap-4 mb-2">
+                              <h4
+                                className="text-xl md:text-2xl font-bold"
+                                style={{
+                                  fontFamily: "Fredoka, sans-serif",
+                                  color: `hsl(var(--${genreColors[story.genre as Genre]}))`,
+                                }}
+                                data-testid={`text-story-title-${story.id}`}
+                              >
+                                {story.theme}
+                              </h4>
                               {index === 0 && (
                                 <Badge
                                   className="flex-shrink-0"
@@ -429,12 +426,35 @@ export default function Home() {
                               )}
                             </div>
                             <p
-                              className="text-base text-gray-700 leading-relaxed line-clamp-2"
+                              className="text-sm text-gray-500 mb-3"
+                              style={{ fontFamily: "Nunito, sans-serif" }}
+                              data-testid={`text-story-genre-${story.id}`}
+                            >
+                              {genreLabels[story.genre as Genre]} – {new Date(story.createdAt).toLocaleDateString('pt-BR')}
+                            </p>
+                            <p
+                              className="text-base md:text-lg text-gray-700 leading-relaxed italic line-clamp-2 mb-3"
                               style={{ fontFamily: "Nunito, sans-serif" }}
                               data-testid={`text-story-preview-${story.id}`}
                             >
-                              {story.story.substring(0, 150)}...
+                              "{story.story.substring(0, 120)}..."
                             </p>
+                            
+                            {/* Estrelas de rating */}
+                            {story.rating && story.rating > 0 && (
+                              <div className="flex items-center gap-1" data-testid={`rating-${story.id}`}>
+                                {[1, 2, 3, 4, 5].map((star) => (
+                                  <Star
+                                    key={star}
+                                    className={`w-4 h-4 ${
+                                      star <= (story.rating || 0)
+                                        ? "fill-yellow-400 text-yellow-400"
+                                        : "fill-gray-200 text-gray-200"
+                                    }`}
+                                  />
+                                ))}
+                              </div>
+                            )}
                           </div>
                         </Card>
                       ))}
