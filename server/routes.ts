@@ -334,6 +334,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(wordData);
     } catch (error: any) {
       console.error("Error saving story word:", error);
+      
+      if (error.message?.includes('503') || error.message?.includes('over capacity')) {
+        return res.status(503).json({ 
+          message: "O serviço de IA está temporariamente sobrecarregado. Tente novamente em alguns segundos." 
+        });
+      }
+      
       res.status(400).json({ message: error.message });
     }
   });

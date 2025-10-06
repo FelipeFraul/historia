@@ -14,6 +14,7 @@ interface InteractiveStoryProps {
   learning: string;
   questions: string[];
   titleColor: string;
+  navbarColorHex: string;
 }
 
 export default function InteractiveStory({
@@ -22,6 +23,7 @@ export default function InteractiveStory({
   learning,
   questions,
   titleColor,
+  navbarColorHex,
 }: InteractiveStoryProps) {
   const { toast } = useToast();
   const [selectedWords, setSelectedWords] = useState<Set<string>>(new Set());
@@ -173,7 +175,7 @@ export default function InteractiveStory({
       });
     } else {
       toast({
-        title: "Parabéns! 🎉",
+        title: "Parabéns!",
         description: "Você completou todas as perguntas!",
       });
     }
@@ -214,9 +216,12 @@ export default function InteractiveStory({
     <div className="space-y-8">
       {/* Story */}
       <Card className="p-6 md:p-8" data-testid="card-interactive-story">
-        <div className="mb-4">
+        <div className="mb-4 flex items-start gap-2">
+          <span className="text-primary">
+            <BookOpen className="w-4 h-4 mt-0.5" />
+          </span>
           <p className="text-sm text-muted-foreground italic">
-            💡 Dica: Clique nas palavras que você não conhece para criar seu
+            Dica: Clique nas palavras que você não conhece para criar seu
             dicionário!
           </p>
         </div>
@@ -228,7 +233,8 @@ export default function InteractiveStory({
       {/* Learning Section */}
       <Card className="p-6 md:p-8 bg-primary/5 border-primary/20">
         <h3 className="text-2xl text-white font-bold text-foreground mb-4 flex items-center gap-2">
-          <span>💡</span> O que aprendemos
+          <BookOpen className="w-6 h-6" />
+          O que aprendemos
         </h3>
         <p className="text-lg text-foreground leading-relaxed text-white">
           {learning}
@@ -275,7 +281,7 @@ export default function InteractiveStory({
       {/* Questions - One at a time */}
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-2xl font-display font-bold text-white" style={{ color: titleColor }}>
+          <h3 className="text-2xl font-display font-bold text-white">
             Perguntas para você responder
           </h3>
           {allQuestionsCompleted && (
@@ -288,35 +294,49 @@ export default function InteractiveStory({
 
         {/* Question progress indicators */}
         <div className="flex flex-wrap gap-2">
-          {questions.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => handleSelectQuestion(index)}
-              disabled={
-                !completedQuestions.has(index) &&
-                index !== 0 &&
-                !completedQuestions.has(index - 1)
-              }
-              className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold transition-all ${
-                currentQuestionIndex === index
-                  ? "bg-primary text-primary-foreground ring-2 ring-primary ring-offset-2"
-                  : completedQuestions.has(index)
-                    ? "bg-green-500 text-white hover-elevate cursor-pointer"
-                    : "bg-muted text-muted-foreground cursor-not-allowed opacity-50"
-              }`}
-              data-testid={`question-indicator-${index + 1}`}
-            >
-              {completedQuestions.has(index) ? (
-                <CheckCircle className="w-5 h-5" />
-              ) : (
-                <span>{index + 1}</span>
-              )}
-            </button>
-          ))}
+          {questions.map((_, index) => {
+            const isActive = currentQuestionIndex === index;
+            const isCompleted = completedQuestions.has(index);
+            const isDisabled = !isCompleted && index !== 0 && !completedQuestions.has(index - 1);
+            
+            let buttonStyle: React.CSSProperties = {};
+            let buttonClass = "w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-all";
+            
+            if (isDisabled) {
+              buttonClass += " bg-muted text-muted-foreground cursor-not-allowed";
+            } else if (isCompleted) {
+              buttonClass += " bg-green-700 text-white hover-elevate cursor-pointer";
+            } else if (isActive) {
+              // Active button - with ring
+              buttonClass += " text-white ring-2 ring-offset-2 ring-offset-background cursor-pointer";
+              buttonStyle.backgroundColor = navbarColorHex;
+            } else {
+              // Inactive but available - same appearance, will differentiate with subtle scale on hover
+              buttonClass += " text-white hover:scale-105 cursor-pointer";
+              buttonStyle.backgroundColor = navbarColorHex;
+            }
+            
+            return (
+              <button
+                key={index}
+                onClick={() => handleSelectQuestion(index)}
+                disabled={isDisabled}
+                className={buttonClass}
+                style={buttonStyle}
+                data-testid={`question-indicator-${index + 1}`}
+              >
+                {isCompleted ? (
+                  <CheckCircle className="w-5 h-5" />
+                ) : (
+                  <span>{index + 1}</span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* Current Question */}
-        <Card className="p-6">
+        <Card className="p-6 bg-white dark:bg-card">
           <div className="space-y-4">
             <p className="font-semibold text-lg text-foreground">
               Pergunta {currentQuestionIndex + 1} de {questions.length}
@@ -340,6 +360,8 @@ export default function InteractiveStory({
                 onClick={handleSubmitAnswer}
                 disabled={saveAnswersMutation.isPending}
                 size="lg"
+                className="text-white"
+                style={{ backgroundColor: navbarColorHex }}
                 data-testid="button-submit-answer"
               >
                 {currentQuestionIndex === questions.length - 1

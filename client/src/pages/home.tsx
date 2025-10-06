@@ -588,6 +588,7 @@ export default function Home() {
                 learning={currentStory.learning}
                 questions={currentStory.questions}
                 titleColor={colorTheme.titleColor}
+                navbarColorHex={colorTheme.navbarColorHex}
               />
             </section>
 
