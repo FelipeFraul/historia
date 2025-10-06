@@ -197,7 +197,7 @@ export default function Landing() {
         <div className="container mx-auto px-6 py-12 relative z-10 h-full">
           <div className="flex items-start min-h-[600px]">
             {/* Left-aligned Title */}
-            <div className="text-left space-y-8 max-w-4xl">
+            <div className="text-left space-y-8 max-w-4xl" style={{ '--tw-space-y-reverse': 2 } as React.CSSProperties}>
               <h1
                 className="font-black text-white"
                 style={{
@@ -214,7 +214,7 @@ export default function Landing() {
               </h1>
 
               {/* Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 items-start mt-8">
+              <div className="flex flex-col sm:flex-row gap-4 items-start m-0">
                 <Button
                   size="lg"
                   className="text-lg px-12 py-6 w-full sm:w-auto bg-white hover:bg-orange-500 text-sky-400 shadow-lg rounded-full font-bold border-1 border-white"
