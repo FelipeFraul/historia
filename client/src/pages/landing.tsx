@@ -26,6 +26,7 @@ import purposeImage from "@assets/stock_images/children_reading_boo_baa59212.jpg
 import techImage from "@assets/stock_images/education_technology_60a256c7.jpg";
 import finalImage from "@assets/stock_images/children_reading_boo_e5c485b8.jpg";
 import heroGirlImage from "@assets/b1c4bbac-f6c3-43a4-a10e-3f538c92d272_1759707915912.png";
+import unicornChildImage from "@assets/ChatGPT Image 5 de out. de 2025, 22_28_05_1759714122692.png";
 
 export default function Landing() {
   const parallaxRef = useRef<HTMLDivElement>(null);
@@ -459,31 +460,40 @@ export default function Landing() {
           </div>
 
           <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0">
-            <div className="grid md:grid-cols-2 gap-0">
-              <div className="p-8 md:p-12 order-2 md:order-1">
-                <div
-                  className="space-y-5 text-base md:text-lg text-gray-700 leading-relaxed"
-                  style={{ fontFamily: "Nunito, sans-serif" }}
-                >
-                  <p>
-                    Aprender por meio de histórias faz o conhecimento ganhar
-                    vida. Cada texto é criado com cuidado para usar palavras
-                    simples, frases leves e emoções que ajudam você a entender o
-                    que está lendo — sem precisar decorar.
-                  </p>
-                  <p>
-                    O objetivo é que cada história desperte perguntas, e cada
-                    pergunta desperte um novo olhar sobre o mundo.
-                  </p>
-                </div>
+            <div className="grid md:grid-cols-3 gap-8 items-center p-8 md:p-12">
+              {/* Coluna 1 - Texto esquerda */}
+              <div
+                className="text-base md:text-lg text-gray-700 leading-relaxed"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                <p>
+                  Aprender por meio de histórias faz o conhecimento ganhar
+                  vida. Cada texto do histórIa é criado com palavras simples,
+                  frases leves e emoções que ajudam você a entender o que está
+                  lendo — sem precisar decorar ou se esforçar demais.
+                </p>
               </div>
 
-              <div className="relative h-64 md:h-auto overflow-hidden order-1 md:order-2">
+              {/* Coluna 2 - Imagem central */}
+              <div className="flex items-center justify-center">
                 <img
-                  src={purposeImage}
-                  alt="Aprendizado com propósito"
-                  className="w-full h-full object-cover"
+                  src={unicornChildImage}
+                  alt="Criança feliz aprendendo"
+                  className="w-full max-w-xs mx-auto"
                 />
+              </div>
+
+              {/* Coluna 3 - Texto direita */}
+              <div
+                className="text-base md:text-lg text-gray-700 leading-relaxed"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                <p>
+                  O objetivo é despertar perguntas, provocar descobertas e
+                  mostrar que aprender pode ser leve e divertido. Cada história
+                  deixa uma lembrança, e cada lembrança abre espaço para um
+                  novo olhar sobre o mundo.
+                </p>
               </div>
             </div>
           </Card>
