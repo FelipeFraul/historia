@@ -128,7 +128,7 @@ export default function Landing() {
       </div>
 
       {/* Hero Section - FUNTYX Style */}
-      <section className="relative bg-gradient-to-br from-sky-400 to-sky-500 overflow-hidden" style={{ aspectRatio: '7/1' }}>
+      <section className="relative bg-gradient-to-br from-sky-400 to-sky-500 h-screen overflow-hidden">
         {/* Header */}
         <header className="relative z-20 container mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
@@ -274,7 +274,6 @@ export default function Landing() {
       <section
         id="apresentacao"
         className="relative bg-gradient-to-br from-orange-400 via-yellow-400 to-orange-500 py-20 md:py-28"
-        style={{ aspectRatio: '7/1' }}
       >
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-7xl mx-auto">
@@ -428,7 +427,6 @@ export default function Landing() {
       <section
         id="proposito"
         className="relative bg-gradient-to-br from-cyan-500 via-blue-500 to-cyan-600 py-20 md:py-28"
-        style={{ aspectRatio: '7/1' }}
       >
         <div className="container mx-auto px-4 relative z-10">
           {/* Badge, Título e Subtítulo */}
@@ -509,7 +507,6 @@ export default function Landing() {
       <section
         id="como-funciona"
         className="relative bg-gradient-to-br from-pink-500 via-purple-500 to-pink-600 py-20 md:py-28"
-        style={{ aspectRatio: '7/1' }}
       >
         <div className="container mx-auto px-4 relative z-10">
           {/* Badge, Título e Subtítulo */}
@@ -635,7 +632,6 @@ export default function Landing() {
       <section
         id="comece"
         className="relative bg-gradient-to-br from-green-500 via-yellow-500 to-green-600 py-20 md:py-28"
-        style={{ aspectRatio: '7/1' }}
       >
         <div className="container mx-auto px-4 relative z-10">
           {/* Badge, Título e Subtítulo */}
