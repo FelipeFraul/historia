@@ -14,6 +14,7 @@ import {
   Clock,
   Rocket,
   Lightbulb,
+  PenLine,
 } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -516,7 +517,7 @@ export default function Landing() {
                   O objetivo é despertar perguntas, provocar descobertas e
                   mostrar que aprender pode ser leve e divertido. Cada história
                   deixa uma lembrança, e cada lembrança abre espaço para um novo
-                  olhar sobre o delicioso mundo.
+                  olhar sobre o delicioso mundo do faz de conta.
                 </p>
               </div>
             </div>
@@ -527,125 +528,142 @@ export default function Landing() {
       {/* Como Funciona Section */}
       <section
         id="como-funciona"
-        className="relative bg-gradient-to-br from-pink-500 via-purple-500 to-pink-600 py-20 md:py-28"
+        className="relative bg-gradient-to-br from-red-500 via-orange-500 to-red-600 py-20 md:py-28"
       >
         <div className="container mx-auto px-4 relative z-10">
-          {/* Badge, Título e Subtítulo */}
-          <div className="text-center mb-12">
-            <div
-              className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
-              data-testid="badge-como-funciona"
-            >
-              <span
-                className="font-semibold"
-                style={{ fontFamily: "Nunito, sans-serif" }}
+          <div className="max-w-7xl mx-auto">
+            {/* Badge, Título e Subtítulo */}
+            <div className="text-center mb-12">
+              <div
+                className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
+                data-testid="badge-como-funciona"
               >
-                Feito com inteligência e imaginação
-              </span>
-            </div>
-            <h2
-              className="text-4xl md:text-6xl font-bold text-white mb-4"
-              style={{ fontFamily: "Fredoka, sans-serif" }}
-              data-testid="title-como-funciona"
-            >
-              Onde cada tema vira uma história
-            </h2>
-            <p
-              className="text-xl text-white/90 max-w-3xl mx-auto"
-              style={{ fontFamily: "Nunito, sans-serif" }}
-              data-testid="subtitle-como-funciona"
-            >
-              Escreva um assunto, descubra uma aventura e aprenda enquanto
-              imagina.
-            </p>
-          </div>
-
-          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 p-8 md:p-12">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-16 h-16 bg-gradient-to-br from-pink-400 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                <Wand2 className="w-9 h-9 text-white" />
+                <span
+                  className="font-semibold"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Passo a passo mágico
+                </span>
               </div>
               <h2
-                className="text-3xl md:text-5xl font-bold text-gray-800"
+                className="text-4xl md:text-6xl font-bold text-white mb-4"
                 style={{ fontFamily: "Fredoka, sans-serif" }}
+                data-testid="title-como-funciona"
               >
-                Como funciona
+                Como Funciona
               </h2>
+              <p
+                className="text-xl text-white/90 max-w-3xl mx-auto"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+                data-testid="subtitle-como-funciona"
+              >
+                Escreva um tema, leia sua história e descubra o quanto aprender pode ser simples e encantador.
+              </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
-              <div className="relative h-64 md:h-80 overflow-hidden rounded-2xl shadow-lg">
-                <img
-                  src={techImage}
-                  alt="Tecnologia educacional"
-                  className="w-full h-full object-cover"
-                />
+            {/* Cards em 4 colunas */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {/* Coluna 1 */}
+              <div
+                className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
+                data-testid="card-como-funciona-1"
+              >
+                <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                  <PenLine className="w-8 h-8 text-white" />
+                </div>
+                <h3
+                  className="text-2xl font-bold mb-3"
+                  style={{
+                    fontFamily: "Fredoka, sans-serif",
+                    color: "#ef4444",
+                  }}
+                >
+                  Escreva Algo
+                </h3>
+                <p
+                  className="text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Digite qualquer tema que desperte curiosidade — pode ser sobre animais, planetas, sentimentos ou o que quiser aprender hoje.
+                </p>
               </div>
 
-              <div className="space-y-4">
-                {/* Step 1 */}
-                <Card className="bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-300 p-5 shadow-md">
-                  <div className="flex gap-4 items-start">
-                    <div className="flex-shrink-0 w-11 h-11 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md">
-                      1
-                    </div>
-                    <p
-                      className="text-base md:text-lg text-gray-800 leading-relaxed font-medium"
-                      style={{ fontFamily: "Nunito, sans-serif" }}
-                    >
-                      Digite um tema no campo abaixo.
-                    </p>
-                  </div>
-                </Card>
+              {/* Coluna 2 */}
+              <div
+                className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
+                data-testid="card-como-funciona-2"
+              >
+                <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                  <Wand2 className="w-8 h-8 text-white" />
+                </div>
+                <h3
+                  className="text-2xl font-bold mb-3"
+                  style={{
+                    fontFamily: "Fredoka, sans-serif",
+                    color: "#ef4444",
+                  }}
+                >
+                  A IA Cria
+                </h3>
+                <p
+                  className="text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  A inteligência do histórIa transforma o tema em uma história feita só pra você, com personagens, aventuras e descobertas.
+                </p>
+              </div>
 
-                {/* Step 2 */}
-                <Card className="bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-300 p-5 shadow-md">
-                  <div className="flex gap-4 items-start">
-                    <div className="flex-shrink-0 w-11 h-11 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md">
-                      2
-                    </div>
-                    <p
-                      className="text-base md:text-lg text-gray-800 leading-relaxed font-medium"
-                      style={{ fontFamily: "Nunito, sans-serif" }}
-                    >
-                      Espere alguns segundos.
-                    </p>
-                  </div>
-                </Card>
+              {/* Coluna 3 */}
+              <div
+                className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
+                data-testid="card-como-funciona-3"
+              >
+                <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                  <Heart className="w-8 h-8 text-white" />
+                </div>
+                <h3
+                  className="text-2xl font-bold mb-3"
+                  style={{
+                    fontFamily: "Fredoka, sans-serif",
+                    color: "#ef4444",
+                  }}
+                >
+                  Leia e Sinta
+                </h3>
+                <p
+                  className="text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  A história ensina de um jeito natural, com palavras simples e emoção verdadeira. É aprendizado que toca e fica.
+                </p>
+              </div>
 
-                {/* Step 3 */}
-                <Card className="bg-gradient-to-r from-orange-50 to-yellow-50 border-2 border-orange-300 p-5 shadow-md">
-                  <div className="flex gap-4 items-start">
-                    <div className="flex-shrink-0 w-11 h-11 bg-gradient-to-br from-orange-500 to-yellow-600 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md">
-                      3
-                    </div>
-                    <p
-                      className="text-base md:text-lg text-gray-800 leading-relaxed font-medium"
-                      style={{ fontFamily: "Nunito, sans-serif" }}
-                    >
-                      Leia sua história e responda às perguntas.
-                    </p>
-                  </div>
-                </Card>
-
-                {/* Step 4 */}
-                <Card className="bg-gradient-to-r from-green-50 to-cyan-50 border-2 border-green-300 p-5 shadow-md">
-                  <div className="flex gap-4 items-start">
-                    <div className="flex-shrink-0 w-11 h-11 bg-gradient-to-br from-green-500 to-cyan-600 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md">
-                      4
-                    </div>
-                    <p
-                      className="text-base md:text-lg text-gray-800 leading-relaxed font-medium"
-                      style={{ fontFamily: "Nunito, sans-serif" }}
-                    >
-                      Se quiser, peça uma nova história sobre o mesmo tema — a
-                      cada vez ela será diferente.
-                    </p>
-                  </div>
-                </Card>
+              {/* Coluna 4 */}
+              <div
+                className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
+                data-testid="card-como-funciona-4"
+              >
+                <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                  <Lightbulb className="w-8 h-8 text-white" />
+                </div>
+                <h3
+                  className="text-2xl font-bold mb-3"
+                  style={{
+                    fontFamily: "Fredoka, sans-serif",
+                    color: "#ef4444",
+                  }}
+                >
+                  Pense e Explore
+                </h3>
+                <p
+                  className="text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Ao final, você recebe 10 perguntas para refletir, imaginar e continuar aprendendo com a sua própria curiosidade.
+                </p>
               </div>
             </div>
-          </Card>
+          </div>
         </div>
       </section>
 
