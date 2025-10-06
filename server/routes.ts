@@ -85,9 +85,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     })(req, res, next);
   });
 
-  app.post('/api/logout', (req, res) => {
+  app.get('/api/logout', (req, res) => {
     req.logout(() => {
-      res.json({ message: "Logout realizado com sucesso" });
+      req.session.destroy((err) => {
+        if (err) {
+          console.error("Error destroying session:", err);
+        }
+        res.redirect('/');
+      });
     });
   });
 
