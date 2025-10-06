@@ -274,47 +274,36 @@ export default function Landing() {
           <Card className="max-w-6xl mx-auto bg-white shadow-2xl border-0 p-8 md:p-12">
             <div className="grid md:grid-cols-2 gap-8 md:gap-12">
               {/* Coluna Esquerda */}
-              <div className="flex flex-col items-start">
-                <h2
-                  className="text-4xl md:text-6xl font-bold mb-6"
-                  style={{ 
-                    fontFamily: "Fredoka, sans-serif",
-                    color: "#4FC3F7"
-                  }}
+              <div className="flex flex-col">
+                <p
+                  className="text-base md:text-lg text-gray-700 leading-relaxed mb-6"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  7 Days
-                  <br />
-                  Free Trial
-                </h2>
-                <Button
-                  size="lg"
-                  className="text-lg px-8 py-6 bg-green-500 hover:bg-green-600 text-white shadow-lg rounded-full font-bold"
-                  data-testid="button-try-now"
+                  O histórIa é um espaço onde cada aprendizado começa com uma história.
+                  Aqui, o que você quiser entender — matemática, ciências, sentimentos ou o mundo — vira uma aventura feita sob medida para você.
+                </p>
+                <p
+                  className="text-base md:text-lg text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  TRY NOW
-                </Button>
+                  Você só precisa escrever um tema. Pode ser algo como planetas, amizade, floresta amazônica, frações, dinossauros, paciência ou qualquer outro assunto que desperte curiosidade.
+                </p>
               </div>
 
               {/* Coluna Direita */}
-              <div className="flex flex-col items-start">
-                <h2
-                  className="text-4xl md:text-6xl font-bold mb-6"
-                  style={{ 
-                    fontFamily: "Fredoka, sans-serif",
-                    color: "#4FC3F7"
-                  }}
+              <div className="flex flex-col">
+                <p
+                  className="text-base md:text-lg text-gray-700 leading-relaxed mb-6"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  Create &
-                  <br />
-                  Share
-                </h2>
-                <Button
-                  size="lg"
-                  className="text-lg px-8 py-6 bg-green-500 hover:bg-green-600 text-white shadow-lg rounded-full font-bold"
-                  data-testid="button-learn-more"
+                  A inteligência do histórIa transforma esse tema em uma narrativa única, com personagens, descobertas e lições escondidas nas entrelinhas.
+                </p>
+                <p
+                  className="text-base md:text-lg text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  LEARN MORE
-                </Button>
+                  Cada história termina com 10 perguntas especiais para pensar, imaginar e aprender de verdade.
+                </p>
               </div>
             </div>
           </Card>
