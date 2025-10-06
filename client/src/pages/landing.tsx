@@ -37,6 +37,7 @@ export default function Landing() {
   const parallaxRef = useRef<HTMLDivElement>(null);
   const [, setLocation] = useLocation();
   const [selectedStory, setSelectedStory] = useState(0);
+  const [currentSection, setCurrentSection] = useState("hero");
 
   const stories = [
     {
@@ -145,11 +146,53 @@ export default function Landing() {
         const yPos = scrolled * speed;
         (element as HTMLElement).style.transform = `translateY(${yPos}px)`;
       });
+
+      // Detect current section
+      const sections = [
+        { id: "hero", element: document.querySelector("#hero") },
+        { id: "apresentacao", element: document.querySelector("#apresentacao") },
+        { id: "proposito", element: document.querySelector("#proposito") },
+        { id: "como-funciona", element: document.querySelector("#como-funciona") },
+        { id: "trechos", element: document.querySelector("#trechos") },
+        { id: "testemunhos", element: document.querySelector("#testemunhos") },
+        { id: "comece", element: document.querySelector("#comece") },
+      ];
+
+      for (const section of sections) {
+        if (section.element) {
+          const rect = section.element.getBoundingClientRect();
+          if (rect.top <= 100 && rect.bottom >= 100) {
+            setCurrentSection(section.id);
+            break;
+          }
+        }
+      }
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const getNavbarColor = () => {
+    switch (currentSection) {
+      case "hero":
+        return "bg-sky-500";
+      case "apresentacao":
+        return "bg-orange-500";
+      case "proposito":
+        return "bg-emerald-500";
+      case "como-funciona":
+        return "bg-red-500";
+      case "trechos":
+        return "bg-purple-600";
+      case "testemunhos":
+        return "bg-yellow-500";
+      case "comece":
+        return "bg-cyan-600";
+      default:
+        return "bg-sky-500";
+    }
+  };
 
   const handleLogin = () => {
     setLocation("/login");
@@ -231,43 +274,70 @@ export default function Landing() {
         </svg>
       </div>
 
-      {/* Hero Section - FUNTYX Style */}
-      <section className="relative bg-gradient-to-br from-sky-400 to-sky-500 h-screen overflow-hidden">
-        {/* Header */}
-        <header className="relative z-20 container mx-auto px-6 py-6">
+      {/* Fixed Header */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${getNavbarColor()}`}
+      >
+        <div className="container mx-auto px-6 py-6">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             {/* Logo */}
-            <div
+            <a
+              href="#hero"
               className="text-white font-black text-3xl md:text-4xl tracking-tight"
               style={{ fontFamily: "Fredoka, sans-serif" }}
             >
               HISTOR<span className="text-cyan-300">IA</span>
-            </div>
+            </a>
 
             {/* Navigation */}
             <nav className="hidden md:flex items-center gap-8 text-white font-bold text-sm">
-              <a href="#" className="hover:opacity-80 transition-opacity">
+              <a
+                href="#hero"
+                className="hover:opacity-80 transition-opacity"
+                data-testid="link-home"
+              >
                 HOME
               </a>
               <a
                 href="#apresentacao"
                 className="hover:opacity-80 transition-opacity"
+                data-testid="link-apresentacao"
               >
                 APRESENTAÇÃO
               </a>
               <a
                 href="#proposito"
                 className="hover:opacity-80 transition-opacity"
+                data-testid="link-proposito"
               >
                 PROPÓSITO
               </a>
               <a
                 href="#como-funciona"
                 className="hover:opacity-80 transition-opacity"
+                data-testid="link-como-funciona"
               >
                 COMO FUNCIONA
               </a>
-              <a href="#comece" className="hover:opacity-80 transition-opacity">
+              <a
+                href="#trechos"
+                className="hover:opacity-80 transition-opacity"
+                data-testid="link-trechos"
+              >
+                EXEMPLOS
+              </a>
+              <a
+                href="#testemunhos"
+                className="hover:opacity-80 transition-opacity"
+                data-testid="link-testemunhos"
+              >
+                TESTEMUNHOS
+              </a>
+              <a
+                href="#comece"
+                className="hover:opacity-80 transition-opacity"
+                data-testid="link-comece"
+              >
                 COMECE AGORA
               </a>
             </nav>
@@ -297,7 +367,14 @@ export default function Landing() {
               </button>
             </div>
           </div>
-        </header>
+        </div>
+      </header>
+
+      {/* Hero Section - FUNTYX Style */}
+      <section
+        id="hero"
+        className="relative bg-gradient-to-br from-sky-400 to-sky-500 h-screen overflow-hidden"
+      >
 
         {/* Hero Content */}
         <div className="container mx-auto px-6 pt-32 pb-12 relative z-10 h-full">
@@ -980,93 +1057,152 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Final Message Section */}
+      {/* Call to Action Section */}
       <section
         id="comece"
-        className="relative bg-gradient-to-br from-green-500 via-yellow-500 to-green-600 py-20 md:py-28"
+        className="relative bg-gradient-to-br from-cyan-500 via-teal-500 to-cyan-600 py-20 md:py-28"
       >
         <div className="container mx-auto px-4 relative z-10">
-          {/* Badge, Título e Subtítulo */}
-          <div className="text-center mb-12">
-            <div
-              className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
-              data-testid="badge-comece"
-            >
-              <span
-                className="font-semibold"
-                style={{ fontFamily: "Nunito, sans-serif" }}
-              >
-                Feito com inteligência e imaginação
-              </span>
-            </div>
-            <h2
-              className="text-4xl md:text-6xl font-bold text-white mb-4"
-              style={{ fontFamily: "Fredoka, sans-serif" }}
-              data-testid="title-comece"
-            >
-              Onde cada tema vira uma história
-            </h2>
-            <p
-              className="text-xl text-white/90 max-w-3xl mx-auto"
-              style={{ fontFamily: "Nunito, sans-serif" }}
-              data-testid="subtitle-comece"
-            >
-              Escreva um assunto, descubra uma aventura e aprenda enquanto
-              imagina.
-            </p>
-          </div>
-
-          <Card className="max-w-7xl mx-auto bg-white shadow-2xl border-0 overflow-hidden">
-            <div className="relative h-72 md:h-96 overflow-hidden">
-              <img
-                src={finalImage}
-                alt="Crianças felizes aprendendo"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-purple-900/80 via-purple-900/40 to-transparent" />
-            </div>
-
-            <div className="p-8 md:p-12 text-center">
+          <div className="max-w-7xl mx-auto">
+            {/* Badge, Título e Subtítulo */}
+            <div className="text-center mb-12">
               <div
-                className="space-y-5 text-lg md:text-2xl text-gray-800 leading-relaxed font-semibold"
-                style={{ fontFamily: "Nunito, sans-serif" }}
+                className="inline-block bg-white/20 backdrop-blur-sm text-white px-6 py-2 rounded-full mb-4"
+                data-testid="badge-comece"
               >
-                <p>Todo conhecimento pode ser contado como uma boa história.</p>
-                <p>E toda boa história pode te ensinar algo novo.</p>
-                <p
-                  className="text-2xl md:text-4xl font-bold mt-8 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent"
-                  style={{ fontFamily: "Fredoka, sans-serif" }}
+                <span
+                  className="font-semibold"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  Escreva seu tema e descubra o que o histórIa vai te contar
-                  hoje.
-                </p>
+                  Comece Agora
+                </span>
               </div>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-10">
-                <Button
-                  size="lg"
-                  className="text-xl px-12 py-7 w-full sm:w-auto bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-xl transform hover:scale-105 transition-all"
-                  onClick={handleLogin}
-                  data-testid="button-cta-login"
-                >
-                  <LogIn className="mr-2 w-6 h-6" />
-                  Começar Agora
-                </Button>
-              </div>
+              <h2
+                className="text-4xl md:text-6xl font-bold text-white mb-6"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+                data-testid="title-comece"
+              >
+                Crie Sua Primeira História
+              </h2>
+              <p
+                className="text-xl text-white/90 max-w-3xl mx-auto mb-8"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+                data-testid="subtitle-comece"
+              >
+                Um tema, uma ideia e um toque de imaginação. Deixe a
+                inteligência do histórIa transformar o aprendizado em uma
+                aventura feita só pra você.
+              </p>
             </div>
-          </Card>
+
+            {/* Content Card */}
+            <Card className="max-w-4xl mx-auto bg-white p-8 md:p-12 shadow-2xl">
+              <div className="text-center space-y-6">
+                <p
+                  className="text-lg md:text-xl text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Porque seu filho merece aprender com significado, não por
+                  obrigação. No histórIa, cada tema vira uma aventura que
+                  desperta perguntas, risadas e descobertas reais. Aqui,
+                  aprender é sentir, imaginar e entender o mundo com brilho nos
+                  olhos — do jeito que toda infância deveria ser.
+                </p>
+                <p
+                  className="text-lg md:text-xl text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif" }}
+                >
+                  Cada história é um convite pra sonhar, descobrir e crescer.
+                  Porque o conhecimento é mais bonito quando vem com
+                  encantamento.
+                </p>
+
+                {/* CTA Buttons */}
+                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-10">
+                  <Button
+                    size="lg"
+                    className="text-xl px-12 py-7 w-full sm:w-auto bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 shadow-xl transform hover:scale-105 transition-all text-white"
+                    onClick={handleLogin}
+                    data-testid="button-cta-login"
+                  >
+                    <LogIn className="mr-2 w-6 h-6" />
+                    Entrar
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="text-xl px-12 py-7 w-full sm:w-auto border-2 border-cyan-600 text-cyan-700 hover:bg-cyan-50 shadow-xl transform hover:scale-105 transition-all"
+                    onClick={handleSignup}
+                    data-testid="button-cta-signup"
+                  >
+                    <UserPlus className="mr-2 w-6 h-6" />
+                    Cadastrar
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gradient-to-r from-purple-600 to-pink-600 py-8 text-center">
-        <p
-          className="text-white text-base md:text-lg font-medium"
-          style={{ fontFamily: "Nunito, sans-serif" }}
-        >
-          © 2025 HISTOR <span className="text-cyan-300">IA</span> — Aprender
-          com histórias feitas para você ✨
-        </p>
+      <footer className="bg-gray-100 py-12">
+        <div className="container mx-auto px-4">
+          <div className="max-w-7xl mx-auto text-center">
+            <div
+              className="text-gray-800 font-black text-3xl mb-4"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
+            >
+              HISTOR<span className="text-cyan-500">IA</span>
+            </div>
+            <p
+              className="text-gray-600 text-base mb-6"
+              style={{ fontFamily: "Nunito, sans-serif" }}
+            >
+              Aprender com histórias feitas para você
+            </p>
+            <div className="flex justify-center gap-4 mb-6">
+              <a
+                href="#hero"
+                className="text-gray-600 hover:text-cyan-600 transition-colors"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                Home
+              </a>
+              <span className="text-gray-400">•</span>
+              <a
+                href="#apresentacao"
+                className="text-gray-600 hover:text-cyan-600 transition-colors"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                Apresentação
+              </a>
+              <span className="text-gray-400">•</span>
+              <a
+                href="#proposito"
+                className="text-gray-600 hover:text-cyan-600 transition-colors"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                Propósito
+              </a>
+              <span className="text-gray-400">•</span>
+              <a
+                href="#comece"
+                className="text-gray-600 hover:text-cyan-600 transition-colors"
+                style={{ fontFamily: "Nunito, sans-serif" }}
+              >
+                Comece Agora
+              </a>
+            </div>
+            <p
+              className="text-gray-500 text-sm"
+              style={{ fontFamily: "Nunito, sans-serif" }}
+            >
+              © 2025 HISTOR<span className="text-cyan-500">IA</span>. Todos os
+              direitos reservados.
+            </p>
+          </div>
+        </div>
       </footer>
     </div>
   );
