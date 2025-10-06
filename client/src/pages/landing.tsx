@@ -314,14 +314,14 @@ export default function Landing() {
                 className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
                 data-testid="card-apresentacao-1"
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
                   <Sparkles className="w-8 h-8 text-white" />
                 </div>
                 <h3
                   className="text-2xl font-bold mb-3"
                   style={{
                     fontFamily: "Fredoka, sans-serif",
-                    color: "#4FC3F7",
+                    color: "#FB923C",
                   }}
                 >
                   Mundo Encantado
@@ -341,14 +341,14 @@ export default function Landing() {
                 className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
                 data-testid="card-apresentacao-2"
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
                   <Rocket className="w-8 h-8 text-white" />
                 </div>
                 <h3
                   className="text-2xl font-bold mb-3"
                   style={{
                     fontFamily: "Fredoka, sans-serif",
-                    color: "#4FC3F7",
+                    color: "#FB923C",
                   }}
                 >
                   Aprender Brincando
@@ -357,8 +357,8 @@ export default function Landing() {
                   className="text-gray-700 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  Tudo o que você quiser entender — matemática, ciências,
-                  sentimentos ou o mundo ao seu redor — se transforma em uma
+                  Tudo o que você quiser entender matemática, ciências,
+                  sentimentos ou o mundo ao seu redor, se transforma em uma
                   aventura feita sob medida para você e para o seu jeito de
                   aprender.
                 </p>
@@ -369,14 +369,14 @@ export default function Landing() {
                 className="bg-white rounded-lg p-6 shadow-lg flex flex-col items-center text-center"
                 data-testid="card-apresentacao-3"
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
                   <Lightbulb className="w-8 h-8 text-white" />
                 </div>
                 <h3
                   className="text-2xl font-bold mb-3"
                   style={{
                     fontFamily: "Fredoka, sans-serif",
-                    color: "#4FC3F7",
+                    color: "#FB923C",
                   }}
                 >
                   Escolha Livre
@@ -385,10 +385,9 @@ export default function Landing() {
                   className="text-gray-700 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  Basta escrever um tema. Pode ser planetas, amizade, floresta
-                  amazônica, frações, dinossauros, paciência ou qualquer outro
-                  assunto que desperte sua curiosidade e vontade de descobrir
-                  mais.
+                  Você escolhe o tema. Pode ser planetas, floresta amazônica,
+                  frações, dinossauros, ou qualquer outro assunto que desperte
+                  sua curiosidade e vontade de ter novas descobertas e aprender.
                 </p>
               </div>
 
@@ -404,7 +403,7 @@ export default function Landing() {
                   className="text-2xl font-bold mb-3"
                   style={{
                     fontFamily: "Fredoka, sans-serif",
-                    color: "#4FC3F7",
+                    color: "#FB923C",
                   }}
                 >
                   História Viva
@@ -413,10 +412,10 @@ export default function Landing() {
                   className="text-gray-700 leading-relaxed"
                   style={{ fontFamily: "Nunito, sans-serif" }}
                 >
-                  A inteligência do histórIa transforma esse tema em uma
-                  narrativa única, com personagens, descobertas e lições
-                  escondidas nas entrelinhas. No final, você recebe 10 perguntas
-                  especiais para pensar, imaginar e aprender de verdade.
+                  A inteligência transforma esse tema em uma narrativa única,
+                  com personagens, descobertas e lições. No final, você recebe
+                  10 perguntas especiais para pensar, imaginar e aprender de
+                  verdade.
                 </p>
               </div>
             </div>
